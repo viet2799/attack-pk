@@ -1,0 +1,16 @@
+{
+  "name": "@vd/game-server",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@colyseus/core": "0.16",
+    "@colyseus/ws-transport": "0.16",
+    "@colyseus/schema": "3",
+    "@vd/battle-core": "workspace:*",
+    "@vd/shared-types": "workspace:*",
+    "@vd/database": "workspace:*"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts"
+  }
+}

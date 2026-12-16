@@ -1,0 +1,192 @@
+import { kits, names, descriptions } from "@vd/game-data";
+import React, { useEffect, useState } from "react";
+import { createRoot } from "react-dom/client";
+import "./style.css";
+const mode = new URLSearchParams(location.search).get("practice") ?? "bot";
+const online = mode === "online";
+function App() {
+  const [status, setStatus] = useState(
+    online ? "Đang tìm đối thủ…" : "Tập offline",
+  );
+  const [history, setHistory] = useState<string[]>([]);
+  useEffect(() => {
+    import("./arena")
+      .then((m) => m.start(online, setStatus))
+      .catch((err) => {
+        console.error(err);
+        setStatus("Không tải được sân đấu");
+      });
+  }, []);
+  async function recent() {
+    try {
+      const rows = await (
+        await fetch("http://127.0.0.1:3010/api/matches")
+      ).json();
+      setHistory(
+        rows.length
+          ? rows
+              .slice(0, 5)
+              .map(
+                (r: {
+                  id: string;
+                  winner: number;
+                  reason: string;
+                  frames: number;
+                }) =>
+                  r.id +
+                  " · Đội " +
+                  (r.winner + 1) +
+                  " thắng · " +
+                  (r.reason === "ko" ? "Hạ gục" : "Đối thủ rời trận") +
+                  " · " +
+                  Math.round(r.frames / 60) +
+                  "s",
+              )
+          : ["Chưa có trận online"],
+      );
+    } catch {
+      setHistory(["API chưa chạy. Vẫn có thể tập offline."]);
+    }
+  }
+  return (
+    <>
+      <header>
+        <strong>
+          VÂN ĐÀI <i>3v3</i>
+        </strong>
+        <nav>
+          {[
+            ["bot", "Đấu bot"],
+            ["combo", "Combo"],
+            ["melee", "Cận chiến"],
+            ["shots", "Đạn thẳng"],
+            ["online", "PvP online"],
+          ].map(([id, label]) => (
+            <a
+              key={id}
+              aria-current={mode === id ? "page" : undefined}
+              href={"?practice=" + id}
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+        <button
+          onClick={() => {
+            recent();
+            document.querySelector<HTMLDialogElement>("#history")!.showModal();
+          }}
+        >
+          Lịch sử
+        </button>
+      </header>
+      <section role="status">{status}</section>
+      <main>
+        <canvas
+          id="arena"
+          width="1280"
+          height="720"
+          aria-label="Vân Đài. WASD di chuyển, Space né, Shift khóa mục tiêu, J nhẹ, K nặng, Q U O Z C V dùng chiêu, Esc tạm dừng."
+        ></canvas>
+      </main>
+      <dialog id="settings">
+        <h2>{online ? "PvP · Trận vẫn tiếp diễn" : "Đấu tập · Vân Đài"}</h2>
+        <label>
+          Đội của bạn
+          <select id="team" disabled={online}>
+            <option>Hỏa Ly · Lôi Miêu · Diệp Linh</option>
+            <option>Thủy Giáp · Thạch Nham · Nguyệt Long</option>
+          </select>
+        </label>
+        <label>
+          Hồi chiêu 1 giây
+          <input type="checkbox" id="quick" disabled={online} />
+        </label>
+        <label>
+          Đối thủ
+          <select id="bot" disabled={online}>
+            <option>Ác mộng</option>
+            <option>Tập đạn thẳng</option>
+            <option>Đứng yên</option>
+            <option>Tập cận chiến</option>
+            <option>Khó</option>
+            <option>Thường</option>
+          </select>
+        </label>
+        <label>
+          Di chuyển khi khóa
+          <select id="orbit">
+            <option>Theo đối thủ</option>
+            <option>Theo màn hình</option>
+          </select>
+        </label>
+        <label>
+          Vùng chết cần <output>15%</output>
+          <input type="range" min="3" max="40" defaultValue="15" />
+        </label>
+        <label>
+          Máu vô hạn
+          <input id="immortal" disabled={online} type="checkbox" />
+        </label>
+        <label>
+          Hồi đổi nhanh (1 giây)
+          <input id="fast" disabled={online} type="checkbox" />
+        </label>
+        <details>
+          <summary>Tra cứu 36 chiêu · thời gian hồi gốc</summary>
+          {kits.map((kit, id) => (
+            <details key={id}>
+              <summary>{names[id]}</summary>
+              {kit.map((k, i) => (
+                <p key={i}>
+                  <b>
+                    {
+                      ["B", "RT + X", "RT + Y", "RT + B", "RT + RB", "RT + LB"][
+                        i
+                      ]
+                    }{" "}
+                    · {k.name}
+                  </b>{" "}
+                  — {descriptions[k.kind]} · {k.cooldown}s
+                </p>
+              ))}
+            </details>
+          ))}
+        </details>
+        <p id="info"></p>
+        <p>
+          Cần trái di chuyển · Cần phải ngắm
+          <br />
+          Giữ LT để khóa hoặc nhấn R3 để bật/tắt.
+          <br />
+          X nhẹ · Y nặng (giữ 0,5 giây để tích lực) · A né · RB đỡ
+          <br />X → Y hất tung · X → X → Y phá thủ · X → X → X → Y kết liễu
+          <br />
+          Chiêu 1–6 • B, RT + X / Y / B / RB / LB
+          <br />
+          Bàn phím • J nhẹ, K nặng, Q U O Z C V dùng chiêu, H bắn
+          <br />
+          LB + X/Y hoặc D-pad trái/phải đổi quái (phím 1/2). Sau đổi chuẩn, nhấn
+          mới X/Y/B hoặc J/K/I trong 500 ms.
+          <br />
+          Đỡ và đổi chuẩn 150 ms · Né chuẩn ~180 ms
+          <br />
+          Start rồi Y để đấu lại · Phím P tạm dừng · R đấu lại · F toàn màn hình
+        </p>
+        <button id="reset">{online ? "Rời trận" : "Đấu lại"}</button>{" "}
+        <button id="resume">Tiếp tục</button>
+      </dialog>
+
+      <dialog id="history">
+        <h2>Trận online gần đây</h2>
+        {history.map((item, i) => (
+          <p key={i}>{item}</p>
+        ))}
+        <form method="dialog">
+          <button>Đóng</button>
+        </form>
+      </dialog>
+    </>
+  );
+}
+createRoot(document.getElementById("root")!).render(<App />);

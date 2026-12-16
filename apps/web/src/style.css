@@ -1,0 +1,91 @@
+#root {
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+main,
+header {
+  width: min(100vw, calc((100dvh - 88px) * 16 / 9));
+}
+header,
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+header {
+  padding: 0 12px;
+}
+strong {
+  letter-spacing: 2px;
+}
+i {
+  color: #ffcd81;
+  font-style: normal;
+}
+nav a,
+header button:last-child {
+  color: #bcd2df;
+  background: transparent;
+  text-decoration: none;
+  padding: 8px 12px;
+  font-weight: 600;
+  border-radius: 6px;
+}
+nav a[aria-current],
+nav a:hover,
+header button:hover {
+  background: #234255;
+  color: #ffe0a9;
+}
+section {
+  color: #8ddcd5;
+  min-height: 20px;
+  font-size: 13px;
+}
+dialog {
+  max-height: 90dvh;
+  overflow: auto;
+}
+main canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#arena {
+  pointer-events: auto;
+  z-index: 2;
+}
+@media (max-width: 720px), (max-height: 470px) {
+  header strong {
+    display: none;
+  }
+  header {
+    font-size: 12px;
+  }
+  nav a,
+  header button:last-child {
+    padding: 6px 3px;
+  }
+  nav {
+    gap: 2px;
+  }
+}
+#settings select {
+  max-width: 64%;
+}
+#settings details {
+  padding: 6px 0;
+}
+#settings details details {
+  margin-left: 14px;
+}
+#settings summary {
+  color: #ffda98;
+  cursor: pointer;
+}
+#settings details p {
+  margin: 6px 0;
+}

@@ -1,0 +1,7 @@
+{
+  "name": "@vd/shared-types",
+  "private": true,
+  "type": "module",
+  "dependencies": {},
+  "exports": "./src/index.ts"
+}

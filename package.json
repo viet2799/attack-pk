@@ -1,0 +1,22 @@
+{
+  "name": "van-dai",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "web": "pnpm --filter @vd/web dev",
+    "build": "tsc --noEmit && pnpm --filter @vd/web build",
+    "test": "tsx scripts/test.ts",
+    "test:online": "tsx scripts/online.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/pg": "^8",
+    "typescript": "~5.8.3",
+    "tsx": "^4",
+    "prettier": "3.8.4",
+    "colyseus.js": "^0.16.0",
+    "@vd/battle-core": "workspace:*",
+    "@vd/shared-types": "workspace:*"
+  }
+}

@@ -1,0 +1,31 @@
+export type Strike = {
+  x: number;
+  y: number;
+  a: number;
+  radius: number;
+  kind: "slash" | "beam" | "cone" | "nova" | "zone" | "trap" | "dash";
+  power: number;
+  stagger: number;
+  push: number;
+  breakGuard: boolean;
+  drain: boolean;
+  start: number;
+  impact: number;
+  end: number;
+  spent: boolean;
+  color: string;
+  origin: number;
+};
+export function covers(h: Strike, x: number, y: number) {
+  const dx = x - h.x,
+    dy = y - h.y,
+    forward = dx * Math.cos(h.a) + dy * Math.sin(h.a),
+    cross = Math.abs(dy * Math.cos(h.a) - dx * Math.sin(h.a));
+  if (h.kind === "beam" || h.kind === "dash")
+    return forward >= -24 && forward < h.radius + 24 && cross < 52;
+  const distance = Math.hypot(dx, dy);
+  if (distance > h.radius + 20) return false;
+  if (h.kind === "slash" || h.kind === "cone")
+    return forward >= distance * (h.kind === "slash" ? 0.25 : 0.6);
+  return true;
+}

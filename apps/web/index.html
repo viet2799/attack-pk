@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="vi">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Vân Đài • Đấu tập</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #081623;
+      color: #fff4d9;
+      font: 14px system-ui;
+      display: grid;
+      place-items: center;
+      height: 100dvh;
+      overflow: hidden;
+    }
+    main {
+      width: min(100vw, 177.7778dvh);
+      aspect-ratio: 16/9;
+      position: relative;
+    }
+    canvas {
+      width: 100%;
+      display: block;
+      cursor: crosshair;
+      user-select: none;
+    }
+    dialog {
+      background: #102738;
+      color: #fff2da;
+      border: 2px solid #cda868;
+      padding: 24px;
+      width: min(430px, 95vw);
+      border-radius: 12px;
+    }
+    dialog::backdrop {
+      background: #061323a8;
+    }
+    h2 {
+      margin: 0 0 16px;
+    }
+    label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 16px 0;
+    }
+    button,
+    select {
+      background: #234559;
+      border: none;
+      border-radius: 6px;
+      color: inherit;
+      font: inherit;
+      padding: 9px;
+      cursor: pointer;
+    }
+    button:last-child {
+      background: #ffd790;
+      color: #242b37;
+      font-weight: bold;
+      float: right;
+    }
+    input {
+      accent-color: #ffcd81;
+    }
+    p {
+      line-height: 1.65;
+      color: #b7d6df;
+    }
+  </style>
+<body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>

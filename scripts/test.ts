@@ -1,0 +1,338 @@
+import assert from "node:assert/strict";
+import {
+  createSide,
+  normal,
+  createDuel,
+  createBotMatch,
+} from "@vd/battle-core";
+import { neutral, type Input } from "@vd/shared-types";
+import { actions, stick } from "../apps/web/src/controls";
+const settings = { ...normal, bot: 2 };
+let battle = createSide(settings);
+function step(cmd: Partial<Input> = {}, n = 1) {
+  for (let i = 0; i < n; i++) battle.advance({ ...neutral, ...cmd });
+  return battle.view();
+}
+const pad = { axes: [0.1, 0, 0.55, 0] };
+assert.equal(stick(pad, 0, 0.15)[0], 0);
+const half = stick(pad, 2, 0.15)[0];
+assert(half > 0 && half < 1);
+assert(!step().active);
+assert(step({ x: half }).p.x > 400);
+assert(step({ x: 1, lock: true }).p.y > 0);
+assert(step({ dodge: true }).dash > 0);
+step({}, 15);
+assert(step({ shoot: true }).bullets.length);
+const buttons = (...pressed: number[]) => {
+  const down = (i: number) => pressed.includes(i);
+  return actions(new Set(), new Set(), false, down, down);
+};
+function fresh() {
+  battle = createSide(settings);
+  step({ lock: true });
+}
+function arrive() {
+  const { bullets, p } = battle.view();
+  bullets.push({
+    x: p.x + 46,
+    y: p.y,
+    bad: true,
+    r: 14,
+    s: 470,
+    a: Math.PI,
+    damage: 10,
+    reflect: false,
+    color: "#ffffff",
+  });
+}
+for (const [button, dmg] of [
+  [2, 14],
+  [3, 26],
+  [1, 18],
+]) {
+  fresh();
+  arrive();
+  const state = step(buttons(4, 2));
+  assert.equal(state.slot, 1);
+  assert.equal(state.p.hp, 100);
+  assert.equal(state.counterUntil, state.f + 30);
+  const held = actions(
+    new Set(),
+    new Set(),
+    false,
+    (i) => i === 4 || i === 2,
+    () => false,
+  );
+  assert.equal(step(held).bullets.length, 0);
+  assert.equal(step(buttons(button)).bullets[0].damage, dmg);
+  assert.equal(battle.view().counterUntil, 0);
+}
+fresh();
+arrive();
+step(buttons(15));
+assert.equal(step({}, 30).counterUntil, 0);
+for (const [delay, hp] of [
+  [8, 100],
+  [9, 90],
+]) {
+  fresh();
+  step(buttons(14));
+  step({}, delay - 1);
+  arrive();
+  assert.equal(step().p.hp, hp);
+}
+fresh();
+arrive();
+step();
+assert.equal(step(buttons(14)).slot, 0);
+fresh();
+arrive();
+assert(step(buttons(5)).bullets[0].reflect);
+assert.equal(step({}, 30).e.hp, 88);
+for (const button of [5, 0]) {
+  settings.bot = 3;
+  fresh();
+  for (
+    let i = 0;
+    i < 300 &&
+    !(battle.view().wind > 0 && battle.view().wind <= 1 / 60 + 0.00001);
+    i++
+  )
+    step();
+  const v = step(buttons(button));
+  assert.equal(v.p.hp, 100);
+  if (button === 5) assert.equal(v.stunUntil, v.f + 60);
+  else assert.equal(v.dc, 0);
+}
+settings.bot = 2;
+fresh();
+assert(step(buttons(0)).dc > 0);
+fresh();
+arrive();
+assert.equal(step(buttons(0)).dc, 0);
+fresh();
+assert.equal(step({ shoot: true, lock: true }, 1300).ending, 1);
+fresh();
+for (let i = 0; i < 30; i++) {
+  arrive();
+  step();
+}
+assert.equal(battle.view().ending, -1);
+const d = createDuel();
+for (let i = 0; i < 1300; i++)
+  d.step([neutral, { ...neutral, shoot: true, lock: true }]);
+assert.equal(d.snapshot(1).ending, 1);
+console.log(
+  "PASS analog, lock-on, dodge, parry, switch ±1 tick, counters, timeout, 3v3 and duel",
+);
+
+const combinations = [[1], [7, 2], [7, 3], [7, 1], [7, 5], [7, 4]];
+for (const [i, padKeys] of combinations.entries()) {
+  const action = buttons(...padKeys);
+  assert.equal(action.skill, i + 1);
+  assert.equal(action.request, -1);
+  assert(!action.block && !action.light && !action.heavy && !action.dodge);
+}
+assert(buttons(7, 0).dodge);
+assert(!buttons(4, 2).light && !buttons(4, 3).heavy);
+for (const side of [0, 1])
+  for (const slot of [0, 1, 2])
+    for (let skill = 1; skill <= 6; skill++) {
+      battle = createSide({ ...normal, bot: 2 }, side);
+      if (slot) {
+        step({ request: slot - 1 });
+        step({}, 30);
+      }
+      const before = battle.view();
+      before.e.x = before.p.x + 95;
+      before.p.hp = before.team[slot] = 50;
+      const start = step({
+        ...buttons(...combinations[skill - 1]),
+        lock: true,
+      });
+      assert.equal(start.slot, slot);
+      assert(start.cooldowns[skill - 1] > start.f);
+      const expiry = start.cooldowns[skill - 1];
+      step({}, 20);
+      assert.equal(step({ skill }).cooldowns[skill - 1], expiry);
+      const after = step({}, 18);
+      assert(
+        after.e.hp < 100 || after.shield || after.haste || after.p.hp > 50,
+        "No effect for " + [side, slot, skill],
+      );
+    }
+for (const [path, label] of [
+  ["LH", "Hất tung"],
+  ["LLH", "Phá thủ"],
+  ["LLLH", "Kết liễu"],
+  ["LLLL", "Đẩy lùi"],
+]) {
+  fresh();
+  battle.view().e.x = 530;
+  for (const key of path) step(key === "L" ? buttons(2) : buttons(3));
+  const v = step({}, path.length * 13);
+  assert(v.route.includes(label), path + " " + v.route);
+  assert(v.e.hp < 90);
+}
+fresh();
+step(buttons(3));
+step({ charging: true }, 32);
+assert(step().route.includes("Tích lực"));
+fresh();
+step(buttons(2));
+step(buttons(2));
+step(buttons(0));
+assert.equal(step({}, 15).chain, 0);
+fresh();
+step({ skill: 1 });
+const until = stageCooldown();
+step({ request: 0 });
+step({}, 29);
+assert.equal(stageCooldown(), 0);
+function stageCooldown() {
+  return battle.view().cooldowns[0];
+}
+assert(until > 0);
+const duel = createDuel();
+duel.snapshot(0).p.x = 760;
+duel.step([{ ...neutral, light: true }, neutral]);
+for (let n = 0; n < 4; n++)
+  duel.step([neutral, { ...neutral, block: n === 1 }]);
+assert(duel.snapshot(0).disabled > 50);
+assert.equal(duel.snapshot(1).p.hp, 100);
+console.log(
+  "PASS all 36 moves, individual cooldowns, controller chords, branching combos, charge, cancel, PvP melee parry",
+);
+fresh();
+const startX = battle.view().p.x;
+const firstX = step(buttons(0)).p.x;
+const secondX = step().p.x;
+assert(firstX - startX > secondX - firstX);
+const finished = step({}, 8);
+assert(Math.abs(finished.p.x - startX - 965 * 0.155) < 1e-6);
+assert.equal(finished.dash, 0);
+step({}, 55);
+assert.equal(step(buttons(0)).dash, 0);
+assert(step({}, 4).dash > 0);
+fresh();
+arrive();
+const perfect = step(buttons(0));
+assert.equal(perfect.p.perfectAt, perfect.f);
+assert.equal(perfect.dc, 0);
+assert.equal(perfect.p.hp, 100);
+const origin = perfect.p.fromX;
+step({}, 10);
+assert(step(buttons(0)).dash > 0);
+assert.equal(battle.view().p.fromX, origin);
+let seed = 197;
+const match = createBotMatch(
+  { ...normal },
+  0,
+  true,
+  () => (seed = (seed * 16807) % 2147483647) / 2147483647,
+);
+for (let i = 0; i < 120; i++) match.advance(neutral);
+assert.equal(match.view().f, 0);
+let defended = false;
+for (let i = 0; i < 1800 && !match.view().ending; i++) {
+  match.advance({ ...neutral, lock: true, shoot: true });
+  const v = match.view();
+  defended ||= v.enemyGuard || v.e.evadeStart > 0 || v.foe !== 0;
+}
+assert(defended);
+assert.equal(match.view().ending, -1);
+console.log(
+  "PASS dodge easing, distance, input buffer, perfect dodge and expert bot vs repeated fire",
+);
+
+// Perfect dodge opens a real-time attack window while the opponent slows down.
+fresh();
+arrive();
+assert.equal(step(buttons(0)).focus, 24);
+const follow = step(buttons(2));
+assert.equal(follow.chain, 1);
+assert.equal(follow.strikes[0].power, 6);
+assert.equal(follow.dash, 0);
+step({}, 9);
+arrive();
+assert.equal(step(buttons(0)).focus, 13);
+assert.equal(step({}, 13).focus, 0);
+for (const side of [0, 1]) {
+  for (const local of [true, false]) {
+    const game = createDuel({ ...normal }, local, side);
+    const play = (a: Partial<Input>, b: Partial<Input>) => {
+      const inputs = [
+        { ...neutral, ...a },
+        { ...neutral, ...b },
+      ];
+      game.step(side ? inputs.reverse() : inputs);
+      return game.snapshot(side);
+    };
+    const me = game.snapshot(side).p;
+    const dir = side ? -1 : 1;
+    game.snapshot(1 - side).p.x = me.x + dir * 100;
+    play({}, { light: true, lock: true });
+    play({}, {});
+    play({}, {});
+    const v = play({ dodge: true, y: 1 }, {});
+    assert.equal(v.p.perfectAt, v.f);
+    assert.equal(v.focus, local ? 24 : 0);
+    const x = v.e.x;
+    const next = play({ skill: 1, lock: true }, { x: dir });
+    assert(
+      Math.abs((next.e.x - x) * dir - (285 / 60) * (local ? 0.25 : 1)) < 1e-6,
+    );
+    assert.equal(next.cooldowns[0] > 0, local);
+  }
+}
+fresh();
+arrive();
+step(buttons(0));
+const shot = {
+  x: 800,
+  y: 100,
+  bad: true,
+  r: 14,
+  s: 600,
+  a: Math.PI,
+  damage: 10,
+  reflect: false,
+  color: "#ffffff",
+};
+battle.view().bullets.push(shot);
+step();
+assert.equal(shot.x, 797.5);
+step({}, 24);
+const beforeShot = shot.x;
+step();
+assert.equal(beforeShot - shot.x, 10);
+console.log(
+  "PASS slow motion, instant follow-up, repeat limit, projectiles, both teams and unchanged PvP",
+);
+
+import { record, sample, type Pose } from "../apps/web/src/motion";
+{
+  const path: Pose[] = [];
+  const actor = createSide(settings).view().p;
+  actor.face = Math.PI - 0.05;
+  record(path, actor, 0, 1);
+  actor.face = -Math.PI + 0.05;
+  actor.x += 10;
+  actor.move = 1;
+  actor.step = 1;
+  record(path, actor, 0, 3);
+  const mid = sample(path, 0.5);
+  assert.equal(mid.x, 405);
+  assert.equal(mid.frame, 2);
+  assert(Math.abs(mid.face - Math.PI) < 0.05);
+  assert(mid.stride > 0 && mid.stride < Math.sin(1));
+  assert.equal(actor.x, 410);
+  actor.x += 40;
+  record(path, actor, 1, 4);
+  assert.equal(sample(path, 0).x, 450);
+  assert.equal(path.length, 1);
+  actor.x = 400;
+  record(path, actor, 1, 0);
+  assert.equal(sample(path, 0.5).x, 400);
+  console.log("PASS interpolated motion, angle wrap, team switch and reset");
+}

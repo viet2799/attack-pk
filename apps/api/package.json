@@ -1,0 +1,17 @@
+{
+  "name": "@vd/api",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@nestjs/core": "10",
+    "@nestjs/common": "10",
+    "@nestjs/platform-fastify": "10",
+    "reflect-metadata": "0.2",
+    "rxjs": "7",
+    "@vd/game-data": "workspace:*",
+    "@vd/database": "workspace:*"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts"
+  }
+}

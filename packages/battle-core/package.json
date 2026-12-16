@@ -1,0 +1,10 @@
+{
+  "name": "@vd/battle-core",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@vd/game-data": "workspace:*",
+    "@vd/shared-types": "workspace:*"
+  },
+  "exports": "./src/index.ts"
+}
