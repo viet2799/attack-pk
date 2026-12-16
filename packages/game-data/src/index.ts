@@ -109,3 +109,4 @@ export const descriptions: Record<SkillKind, string> = {
   haste: "Tăng tốc chạy",
   drain: "Hút máu cận chiến",
 };
+export * from "./combos";

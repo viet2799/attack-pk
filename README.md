@@ -32,7 +32,18 @@ Khi chưa chạy pnpm dev, chỉ cần `pnpm web` để chạy Vite mà không c
 | Phản công nhanh, mạnh, đặc trưng | Nhấn mới X, Y, B | J, K, I |
 | Menu | Start | P hoặc Esc |
 
-X → Y hất tung, X → X → Y phá thủ, X → X → X → Y kết liễu, bốn X liên tiếp đẩy lùi. Các đòn nhẹ có thể nối trong 38 tick. Nhấn né hoặc đỡ để bỏ hàng chờ. Giữ RT trước khi bấm nút chiêu. Sau Perfect Switch, X/Y/B ưu tiên phản công.
+Mỗi nhân vật có 5 cách kết thúc chuỗi. Nhấn X để đánh nhẹ, nhấn rồi nhả Y để đánh nặng. Trên bàn phím dùng J và K, trên PlayStation dùng □ và △. Giữ Y ít nhất 0,5 giây để tích lực và kết thúc chuỗi. Mỗi lần ra đòn có 38 tick để nối tiếp. Mở P / Start → Combo 6 nhân vật để xem đầy đủ. Sân Combo hiển thị hai lựa chọn tiếp theo khi đang nối đòn.
+
+| Nhân vật | Chuỗi sở trường | Đòn cuối |
+| --- | --- | --- |
+| Hỏa Ly | X X X Y | Xoay người đẩy lùi |
+| Lôi Miêu | X X Y X | Hất tung rồi đấm liên hoàn 4 lần |
+| Diệp Linh | X Y X | Hút máu |
+| Thủy Giáp | Y X X | Đẩy lùi bằng sóng tầm xa |
+| Thạch Nham | Y X Y | Nện đất phá thủ |
+| Nguyệt Long | X Y Y X | Đấm thẳng phá thủ |
+
+Nhấn né hoặc đỡ để bỏ hàng chờ. Giữ RT trước khi bấm nút chiêu. Sau Perfect Switch, X/Y/B ưu tiên phản công.
 
 Nhấn một nút tay cầm khi tab game đang được chọn. Phòng thủ và đổi chuẩn có cửa sổ 9 tick, né chuẩn 11 tick, phản công sau đổi 30 tick. Mỗi giây mô phỏng có 60 tick. Chế độ tập có thể chỉnh vùng chết và cách di chuyển khi khóa.
 
@@ -54,10 +65,38 @@ Mở http://127.0.0.1:5173/?practice=online trong hai cửa sổ. Hai client cù
 
 ### Đấu bot và tập né
 
-Mở http://127.0.0.1:5173/?practice=bot để đấu Ác mộng. Vào menu bằng Start hoặc P, chọn Đối thủ để đổi sang Khó hoặc Thường. Đổi chế độ sẽ bắt đầu trận mới. Khó và Ác mộng dùng luật đấu 3v3 với độ trễ quan sát lần lượt là 12 và 7 tick. Bot chờ thao tác đầu tiên của bạn.
+Mở [Đấu bot](http://127.0.0.1:5173/?practice=bot), nhấn Start hoặc P và chọn **Độ khó / Bài tập**. Khi menu mở, D-pad trái/phải chuyển giữa ba mức. Đổi mức bắt đầu trận mới. Trình duyệt ghi nhớ lựa chọn, mặc định là Cực khó. Chuyển từ bài tập sang đấu bot sẽ tắt máu vô hạn và hồi nhanh.
+
+| Mức | Trễ quan sát | Cách đánh |
+| --- | --- | --- |
+| Dễ | 22 tick | Di chuyển chậm, ít đỡ, ngắm thẳng, chờ ít nhất 10 giây trước khi dùng chiêu 6 |
+| Khó | 12 tick | Bắn đón đầu, nối combo và đổi quái khi yếu |
+| Cực khó | 7 tick | Phòng thủ thường xuyên, ép sát sau cú né và canh đổi phản công |
+
+Cả ba mức dùng chung luật sát thương và hồi chiêu. Bot Thường cũ nằm trong bài Tập hỗn hợp.
 
 Gạt cần trái và bấm A (Xbox), ✕ (PlayStation) hoặc Space. Có thể chỉnh nhẹ hướng ở cuối cú né và bấm đón trước tối đa 100 ms khi sắp hồi. Vòng xanh báo né chuẩn. Vào http://127.0.0.1:5173/?practice=shots để tập với đạn thẳng.
 
 Chạy `pnpm exec tsx scripts/measure.ts` để so sánh ba mức bot với các kịch bản đứng yên, bắn liên tục và di chuyển ngang khi bắn. Mỗi kịch bản chạy 8 trận, tối đa 60 giây mỗi trận.
 
 Trong đấu bot và tập offline, Perfect Dodge làm đối thủ và đạn địch chậm còn 25% tốc độ rồi trở lại bình thường trong tổng cộng 0,4 giây. Vòng xanh đếm ngược thời gian phản công. Bấm đánh nhẹ, đánh nặng hoặc chiêu đã hồi để ngắt cú né ngay. Hiệu ứng chậm có thời gian hồi riêng 1,5 giây. Né chuẩn liên tiếp vẫn hồi né và cho đòn kế tiếp thêm 20% sát thương. PvP giữ tốc độ cũ.
+
+## Nhân vật 8 hướng
+
+Mở [sân Combo](http://127.0.0.1:5173/?practice=combo) để thử các động tác. Trong menu P / Start, mục Nhân vật cho phép đổi giữa Võ đài 8 hướng và Linh thú gốc ngay trong trận. Nhấn LB hoặc RB khi menu đang mở để đổi bộ hình. Lựa chọn được lưu trên trình duyệt và chỉ ảnh hưởng phần hiển thị.
+
+| Mẫu | Đội 1 | Đội 2 (đổi màu) | Né |
+| --- | --- | --- | --- |
+| Hiệp sĩ | Hỏa Ly | Thạch Nham | Trượt |
+| Võ sĩ | Lôi Miêu | Nguyệt Long | Lăn |
+| Pháp sư | Diệp Linh | Thủy Giáp | Lăn |
+
+Dùng chung một số động tác cho các chiêu khác nhau. Pháp sư phối hợp đòn quét và tung phép theo từng chuỗi. Võ sĩ dùng cú móc tay khi bắn chiêu. Hiệp sĩ có bộ bước ngang và lùi riêng. Hai mẫu còn lại dùng chuyển động chạy theo hướng nhìn khi khóa mục tiêu.
+
+Ba bộ miễn phí của [Hormelz](https://hormelz.itch.io/) theo [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) được đóng gói tại `apps/web/public/fighters`. Không cần tải thêm khi chạy game.
+
+- [8 Directional Knight](https://hormelz.itch.io/8-directional-knight) — Knight-Only, Basic, Advanced Combat và Extra Movement.
+- [8 Directional Businessman](https://hormelz.itch.io/8-directional-2d-businessman-character).
+- [8 Directional 2DHD Character](https://hormelz.itch.io/8-directional-char).
+
+Mỗi tệp JSON ánh xạ tên động tác sang 8 dãy khung, bắt đầu từ phải và quay theo chiều kim đồng hồ. Mỗi khung lưu [x, y, rộng, cao, lệch X, lệch Y] trong ảnh PNG cùng tên, tính độ lệch từ điểm đặt chân.

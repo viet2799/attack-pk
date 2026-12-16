@@ -1,8 +1,11 @@
+import { animation, drawFighter, loadFighters } from "./fighters";
 import { record, sample, type Pose } from "./motion";
 import { stick, actions } from "./controls";
 import {
   fire,
   kits,
+  styles,
+  notation,
   ice,
   gold,
   ivory,
@@ -16,6 +19,7 @@ import {
 } from "@vd/game-data";
 import { neutral, type Input } from "@vd/shared-types";
 import {
+  difficulties,
   FOCUS_TICKS,
   createBotMatch,
   createSide,
@@ -615,6 +619,16 @@ let mx = 0,
   pad: Gamepad | undefined,
   old: boolean[] = [],
   usingPad = false;
+const skin = $<HTMLSelectElement>("#skin");
+try {
+  if (localStorage.getItem("vandai.skin") === "classic") skin.value = "classic";
+} catch {}
+skin.onchange = () => {
+  try {
+    localStorage.setItem("vandai.skin", skin.value);
+  } catch {}
+};
+const useSprites = () => skin.value === "sprites";
 const bot = $<HTMLSelectElement>("#bot"),
   orbit = $<HTMLSelectElement>("#orbit"),
   dead = $<HTMLInputElement>("input[type=range]"),
@@ -681,14 +695,19 @@ const quick = $<HTMLInputElement>("#quick"),
 const fast = $<HTMLInputElement>("#fast");
 if (typeof location !== "undefined") {
   const practice = new URLSearchParams(location.search).get("practice");
+  let saved = null;
+  try {
+    saved = localStorage.getItem("vandai.difficulty");
+  } catch {}
+  bot.value = difficulties.find((level) => level === saved) ?? "expert";
   if (practice === "combo") {
     if (new URLSearchParams(location.search).get("team") === "2")
       teamPick.selectedIndex = 1;
-    bot.selectedIndex = 2;
+    bot.value = "combo";
     fast.checked = immortal.checked = quick.checked = true;
   }
   if (practice === "melee" || practice === "shots") {
-    bot.selectedIndex = practice === "melee" ? 3 : 1;
+    bot.value = practice;
     fast.checked = immortal.checked = true;
   }
 }
@@ -696,15 +715,30 @@ if (typeof location !== "undefined") {
 let online = false,
   notify: (s: string) => void;
 const settings = { ...normal };
+const levelDescriptions = {
+  easy: "Bot ra đòn chậm, ít đỡ và chưa bắn đón đầu.",
+  hard: "Bot bắn đón đầu, nối combo và đổi quái khi ít máu.",
+  expert: "Bot phản ứng nhanh, ép sát sau cú né và canh đổi quái phản công.",
+};
+const difficulty = () => difficulties.find((level) => level === bot.value);
 function newMatch() {
-  if (bot.selectedIndex === 0 || bot.selectedIndex === 4)
-    return createBotMatch(
-      settings,
-      teamPick.selectedIndex,
-      bot.selectedIndex === 0,
-    );
+  const level = difficulty();
+  const hint = document.getElementById("difficultyHint");
+  if (hint)
+    hint.textContent =
+      (level ? levelDescriptions[level] + " " : "") +
+      "D-pad ← / → chọn độ khó. Đổi lựa chọn sẽ bắt đầu trận mới.";
+  if (level) return createBotMatch(settings, teamPick.selectedIndex, level);
+  settings.bot =
+    bot.value === "shots"
+      ? 1
+      : bot.value === "combo"
+        ? 2
+        : bot.value === "melee"
+          ? 3
+          : 0;
   const game = createSide(settings, teamPick.selectedIndex);
-  if (bot.selectedIndex === 2) {
+  if (bot.value === "combo") {
     game.view().p.x = 565;
     game.view().e.x = 715;
   }
@@ -744,7 +778,23 @@ $("#reset").onclick = () => {
   reset();
   pause();
 };
-teamPick.onchange = bot.onchange = reset;
+teamPick.onchange = reset;
+let inDrill = !difficulty();
+function changeOpponent() {
+  const level = difficulty();
+  if (level) {
+    if (inDrill) {
+      fast.checked = immortal.checked = quick.checked = false;
+      quick.dispatchEvent(new Event("change"));
+    }
+    try {
+      localStorage.setItem("vandai.difficulty", level);
+    } catch {}
+  }
+  inDrill = !level;
+  reset();
+}
+bot.onchange = changeOpponent;
 function full() {
   if (document.fullscreenElement) document.exitFullscreen();
   else document.documentElement.requestFullscreen()?.catch(() => {});
@@ -829,7 +879,18 @@ function input(): Input | undefined {
   )
     usingPad = true;
   if (hit(9) && !$("#history").hasAttribute("open")) pause();
-  else if (!online && menu.open && hit(3)) {
+  else if (menu.open && (hit(4) || hit(5)) && !skin.options[0].disabled) {
+    skin.value = useSprites() ? "classic" : "sprites";
+    skin.dispatchEvent(new Event("change"));
+  } else if (!online && menu.open && (hit(14) || hit(15))) {
+    const level = difficulty();
+    const index = level ? difficulties.indexOf(level) : 0;
+    bot.value =
+      difficulties[
+        (index + (hit(15) ? 1 : -1) + difficulties.length) % difficulties.length
+      ];
+    changeOpponent();
+  } else if (!online && menu.open && hit(3)) {
     reset();
     pause();
   }
@@ -893,7 +954,7 @@ function tick() {
     send?.(cmd ?? neutral);
   } else if (cmd) {
     settings.quick = quick.checked;
-    settings.bot = bot.selectedIndex === 5 ? 0 : bot.selectedIndex;
+
     settings.fast = fast.checked;
     settings.immortal = immortal.checked;
     local.advance(cmd);
@@ -1031,7 +1092,15 @@ function evadeFX(u: Snapshot["p"], id: number, index: number, phase: number) {
       for (const a of samples) {
         if ((a.f - u.evadeStart + 1) % 3 !== 0) continue;
         g.globalAlpha = fade * max(0, 1 - (state.f - a.f) / 12) * 0.38;
-        fighter(id, a.x, Y + a.y * S, a.face, 0, state.t);
+        if (
+          !useSprites() ||
+          !drawFighter(g, id, a.x, Y + a.y * S, {
+            name: "evade",
+            angle: Math.atan2(y - origin.y, x - origin.x),
+            progress: (a.f - u.evadeStart + 1) / 10,
+          })
+        )
+          fighter(id, a.x, Y + a.y * S, a.face, 0, state.t);
       }
     }
     g.globalAlpha = fade * 0.55;
@@ -1146,8 +1215,8 @@ function render(now: number) {
     g.restore();
   } else if (wind > 0) {
     for (
-      let j = n % 3 === 2 && bot.selectedIndex === 5 ? -1 : 0;
-      j <= (n % 3 === 2 && bot.selectedIndex === 5 ? 1 : 0);
+      let j = n % 3 === 2 && bot.value === "mixed" ? -1 : 0;
+      j <= (n % 3 === 2 && bot.value === "mixed" ? 1 : 0);
       j++
     ) {
       let a = target + j * 0.28,
@@ -1165,6 +1234,8 @@ function render(now: number) {
     glow(e.x, Y + e.y * S - 42, 85, ice + "aa");
   }
   for (const h of [...state.strikes, ...state.foeStrikes]) {
+    if (h.motion === "flurry" && (h.impact - f > 6 || f - h.impact > 4))
+      continue;
     const col = h.color,
       progress = max(
         0,
@@ -1181,6 +1252,37 @@ function render(now: number) {
       line(0, 0, size, 0, live ? 68 : 22, col + (live ? "88" : "55"));
       line(0, 0, size, 0, live ? 17 : 3, ivory);
       line(0, 0, size * progress, 0, 7, col);
+    } else if (
+      h.motion &&
+      ["flurry", "jab", "punch", "palm", "upper", "hook"].includes(h.motion)
+    ) {
+      // Trace the fist above the ground marker. Only the current contact lights up.
+      const length = size * (0.35 + 0.65 * progress);
+      const lift = h.motion === "upper" ? progress * 30 : 0;
+      g.globalAlpha *= live ? 0.9 : 0.42;
+      g.beginPath();
+      g.arc(0, 0, size, -1.32, 1.32);
+      g.strokeStyle = col;
+      g.lineWidth = 2;
+      g.stroke();
+      g.restore();
+      g.save();
+      g.globalAlpha = h.spent ? max(0, 1 - (f - h.impact) / 6) : progress;
+      const ax = cos(h.a),
+        ay = sin(h.a) * S;
+      const tipX = h.x + ax * length * 0.76,
+        tipY = Y + h.y * S - 51 + ay * length * 0.76 - lift;
+      line(h.x + ax * 25, Y + h.y * S - 48 + ay * 25, tipX, tipY, 7, col);
+      line(h.x + ax * 35, Y + h.y * S - 48 + ay * 35, tipX, tipY, 2, ivory);
+      if (live)
+        oval(
+          tipX,
+          tipY,
+          8 + (f - h.impact) * 2,
+          8 + (f - h.impact) * 2,
+          ivory,
+          2,
+        );
     } else if (h.kind === "slash" || h.kind === "cone") {
       const span = h.kind === "cone" ? 0.93 : 1.32;
       g.beginPath();
@@ -1284,6 +1386,18 @@ function render(now: number) {
       x += cos(swing.a) * weight * 6;
       y += sin(swing.a) * weight * 4;
     }
+    const actor = bad ? opponent : own;
+    const pose = animation(
+      u,
+      actor,
+      u.combo && !online ? f + phase : visualFrame,
+      t,
+      bad ? state.enemyGuard : guard,
+      charge,
+      paths[bad ? 1 : 0],
+      endTicks,
+    );
+    if (useSprites()) lean *= 0.25;
     if (u.flash > 0) g.filter = "brightness(190%)";
     if (stage)
       stage.draw(
@@ -1295,12 +1409,14 @@ function render(now: number) {
         t,
         u.flash > 0,
         lean,
+        pose,
       );
     else {
       g.save();
       g.translate(x, y);
       g.rotate(lean);
-      fighter(bad ? opponent : own, 0, 0, pos.face, pos.stride, t);
+      if (!useSprites() || !drawFighter(g, actor, 0, 0, pose))
+        fighter(bad ? opponent : own, 0, 0, pos.face, pos.stride, t);
       g.restore();
     }
     g.filter = "none";
@@ -1366,7 +1482,18 @@ function render(now: number) {
       hp = bad ? e.hp : p.hp;
     panel(x - 35, 19, 72, 72);
     oval(x, 55, 32, 32, c + "35");
-    fighter(bad ? opponent : own, x, 79, PI / 2, 0, 0, 1.35);
+    if (
+      !useSprites() ||
+      !drawFighter(
+        g,
+        bad ? opponent : own,
+        x,
+        80,
+        { name: "idle", angle: bad ? 2.36 : 0.78, progress: 0 },
+        0.53,
+      )
+    )
+      fighter(bad ? opponent : own, x, 79, PI / 2, 0, 0, 1.35);
     let left = bad ? 709 : 112;
     text(
       names[bad ? opponent : own].toUpperCase(),
@@ -1411,6 +1538,15 @@ function render(now: number) {
     pad?.id || "",
   );
   const controller = pad && usingPad;
+  const keysFor = (path: string) =>
+    controller
+      ? ps
+        ? notation(path, "□", "△")
+        : notation(path)
+      : notation(path, "J", "K");
+  const style = styles[own];
+  const signature =
+    keysFor(style.signature) + "  ·  " + style.moves[style.signature].name;
   let binds = pad ? (ps ? ["L1+□", "L1+△"] : ["LB+X", "LB+Y"]) : ["1", "2"];
   for (let bad of [false, true]) {
     let hp = bad ? rivals : team,
@@ -1431,11 +1567,12 @@ function render(now: number) {
     });
   }
   if (f < stunUntil) {
-    panel(e.x - 67, Y + e.y * S - 142, 134, 29);
+    const lift = e.launchEnd > f ? 72 * sin((PI * (e.launchEnd - f)) / 26) : 0;
+    panel(e.x - 67, Y + e.y * S - 142 - lift, 134, 29);
     text(
       "Choáng " + ((stunUntil - f) / 60).toFixed(1) + "s",
       e.x,
-      Y + e.y * S - 121,
+      Y + e.y * S - 121 - lift,
       16,
       gold,
     );
@@ -1444,11 +1581,11 @@ function render(now: number) {
     panel(383, 508, 514, 72);
     text("Gạt cần trái hoặc nhấn WASD để bắt đầu", 640, 538, 19);
     text(
-      bot.selectedIndex === 2
-        ? "X → X → Y   /   J → J → K    ·    Phá thủ"
+      bot.value === "combo"
+        ? signature
         : fast.checked
           ? "Đổi nhanh 1s  ·  D-pad ← / →  hoặc  1 / 2"
-          : "P / Start  ·  Tập cận chiến, đạn thẳng hoặc đổi nhanh",
+          : "P / Start  ·  Chọn độ khó hoặc bài tập",
       640,
       565,
       16,
@@ -1541,11 +1678,31 @@ function render(now: number) {
   );
   if (state.routeEnd > f && f >= counterUntil && !ending) {
     panel(449, 82, 254, 40);
-    text(state.route, 576, 107, 16, color);
+    const title = state.route.replace(/^[LH](?: › [LH])*(?=  ·)/, (key) =>
+      keysFor(key.replaceAll(" › ", "")),
+    );
+    text(title, 576, 107, title.length > 22 ? 13 : 15, color);
     if (state.chainEnd > f)
       rect(460, 116, (232 * (state.chainEnd - f)) / 38, 3, gold);
   }
+  if (
+    !online &&
+    bot.value === "combo" &&
+    active &&
+    !ending &&
+    f >= until &&
+    f >= counterUntil
+  ) {
+    const next = state.path
+      ? ["L", "H"]
+          .map((k) => keysFor(k) + "  " + style.moves[state.path + k].name)
+          .join("     /     ")
+      : signature;
+    panel(408, 553, 464, 43);
+    text(next, 640, 580, 17, state.path ? gold : ice);
+  }
 }
+let endTicks = 0;
 let last = performance.now(),
   acc = 0;
 function frame(now: number) {
@@ -1555,6 +1712,7 @@ function frame(now: number) {
     (online || (!menu.open && !$("#history").hasAttribute("open")))
   )
     animationTime += elapsed;
+  endTicks = state.ending ? endTicks + elapsed * 60 : 0;
   acc += elapsed;
   last = now;
   while (acc >= 1 / 60) {
@@ -1568,14 +1726,21 @@ function frame(now: number) {
 export async function start(isOnline: boolean, setStatus: (s: string) => void) {
   online = isOnline;
   notify = setStatus;
+  void loadFighters().catch((err) => {
+    console.warn("Không tải được nhân vật 8 hướng", err);
+    skin.value = "classic";
+    skin.options[0].disabled = true;
+    skin.options[0].text = "8 hướng · Lỗi tải";
+  });
   stage = await initStage(
     bg,
     canvas,
-    (context, id, angle, step, time, flash) => {
+    (context, id, angle, step, time, flash, pose) => {
       const before = g;
       g = context;
       if (flash) g.filter = "brightness(190%)";
-      fighter(id, 96, 124, angle, step, time);
+      if (!useSprites() || !drawFighter(g, id, 160, 170, pose))
+        fighter(id, 160, 170, angle, step, time);
       g.filter = "none";
       g = before;
     },

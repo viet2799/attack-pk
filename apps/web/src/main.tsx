@@ -1,4 +1,12 @@
-import { kits, names, descriptions } from "@vd/game-data";
+import {
+  kits,
+  names,
+  descriptions,
+  styles,
+  notation,
+  continues,
+  effects,
+} from "@vd/game-data";
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./style.css";
@@ -92,6 +100,13 @@ function App() {
       <dialog id="settings">
         <h2>{online ? "PvP · Trận vẫn tiếp diễn" : "Đấu tập · Vân Đài"}</h2>
         <label>
+          Nhân vật · LB/RB
+          <select id="skin">
+            <option value="sprites">Võ đài 8 hướng</option>
+            <option value="classic">Linh thú gốc</option>
+          </select>
+        </label>
+        <label>
           Đội của bạn
           <select id="team" disabled={online}>
             <option>Hỏa Ly · Lôi Miêu · Diệp Linh</option>
@@ -103,16 +118,22 @@ function App() {
           <input type="checkbox" id="quick" disabled={online} />
         </label>
         <label>
-          Đối thủ
-          <select id="bot" disabled={online}>
-            <option>Ác mộng</option>
-            <option>Tập đạn thẳng</option>
-            <option>Đứng yên</option>
-            <option>Tập cận chiến</option>
-            <option>Khó</option>
-            <option>Thường</option>
+          Độ khó / Bài tập
+          <select id="bot" disabled={online} aria-describedby="difficultyHint">
+            <optgroup label="Đấu bot">
+              <option value="easy">Dễ</option>
+              <option value="hard">Khó</option>
+              <option value="expert">Cực khó</option>
+            </optgroup>
+            <optgroup label="Luyện tập">
+              <option value="shots">Tập đạn thẳng</option>
+              <option value="combo">Đứng yên</option>
+              <option value="melee">Tập cận chiến</option>
+              <option value="mixed">Tập hỗn hợp</option>
+            </optgroup>
           </select>
         </label>
+        {!online && <p id="difficultyHint" aria-live="polite"></p>}
         <label>
           Di chuyển khi khóa
           <select id="orbit">
@@ -132,6 +153,30 @@ function App() {
           Hồi đổi nhanh (1 giây)
           <input id="fast" disabled={online} type="checkbox" />
         </label>
+        <details>
+          <summary>Combo 6 nhân vật · X nhẹ / Y nặng</summary>
+          <p>
+            Bàn phím dùng J / K. PlayStation dùng □ / △. Bấm nhanh từng nút, giữ
+            nút nặng để tích lực và kết thúc chuỗi.
+          </p>
+          {styles.map((style, id) => (
+            <details key={id}>
+              <summary>
+                {names[id]} · {notation(style.signature)}
+              </summary>
+              {Object.entries(style.moves)
+                .filter(([path]) => !continues(style, path))
+                .map(([path, m]) => (
+                  <p key={path}>
+                    <b>{notation(path)}</b> · {m.name}
+                    {m.name !== effects[m.effect] && effects[m.effect]
+                      ? " · " + effects[m.effect]
+                      : ""}
+                  </p>
+                ))}
+            </details>
+          ))}
+        </details>
         <details>
           <summary>Tra cứu 36 chiêu · thời gian hồi gốc</summary>
           {kits.map((kit, id) => (
@@ -160,7 +205,8 @@ function App() {
           Giữ LT để khóa hoặc nhấn R3 để bật/tắt.
           <br />
           X nhẹ · Y nặng (giữ 0,5 giây để tích lực) · A né · RB đỡ
-          <br />X → Y hất tung · X → X → Y phá thủ · X → X → X → Y kết liễu
+          <br />
+          Xem chuỗi riêng trong mục Combo 6 nhân vật.
           <br />
           Chiêu 1–6 • B, RT + X / Y / B / RB / LB
           <br />

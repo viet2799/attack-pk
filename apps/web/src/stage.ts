@@ -1,3 +1,4 @@
+import type { Animation } from "./fighters";
 import { Application, Sprite, Texture } from "pixi.js";
 type Paint = (
   ctx: CanvasRenderingContext2D,
@@ -6,6 +7,7 @@ type Paint = (
   step: number,
   time: number,
   flash: boolean,
+  pose: Animation,
 ) => void;
 export async function initStage(
   bg: HTMLCanvasElement,
@@ -32,12 +34,12 @@ export async function initStage(
   app.stage.addChild(floor);
   const actors = Array.from({ length: 2 }, () => {
     const sheet = document.createElement("canvas");
-    sheet.width = 192;
-    sheet.height = 144;
+    sheet.width = 320;
+    sheet.height = 240;
     const context = sheet.getContext("2d")!;
     const sprite = new Sprite(Texture.from(sheet));
     sprite.texture.source.scaleMode = "nearest";
-    sprite.pivot.set(96, 124);
+    sprite.pivot.set(160, 170);
     app.stage.addChild(sprite);
     return { context, sprite };
   });
@@ -56,10 +58,11 @@ export async function initStage(
       time: number,
       flash: boolean,
       lean: number,
+      pose: Animation,
     ) {
       const { sprite, context } = actors[index++];
-      context.clearRect(0, 0, 192, 144);
-      paint(context, id, angle, step, time, flash);
+      context.clearRect(0, 0, context.canvas.width, context.canvas.height);
+      paint(context, id, angle, step, time, flash, pose);
       sprite.texture.source.update();
       sprite.position.set(x, y);
       sprite.rotation = lean;

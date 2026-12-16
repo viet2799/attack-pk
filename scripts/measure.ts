@@ -1,6 +1,6 @@
-import { createBotMatch, createSide, normal } from "@vd/battle-core";
+import { createBotMatch, difficulties, normal } from "@vd/battle-core";
 import { neutral } from "@vd/shared-types";
-for (const mode of ["normal", "hard", "expert"]) {
+for (const mode of difficulties) {
   for (const player of ["idle", "spam", "strafe"]) {
     let wins = 0,
       dmg = 0,
@@ -13,10 +13,7 @@ for (const mode of ["normal", "hard", "expert"]) {
     for (let seed = 1; seed <= 8; seed++) {
       let k = seed * 197;
       const random = () => (k = (k * 16807) % 2147483647) / 2147483647;
-      const game =
-        mode === "normal"
-          ? createSide({ ...normal })
-          : createBotMatch({ ...normal }, 0, mode === "expert", random);
+      const game = createBotMatch({ ...normal }, 0, mode, random);
       let v = game.view();
       for (let i = 0; i < 3600 && !v.ending; i++) {
         const prev = v;

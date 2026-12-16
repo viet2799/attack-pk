@@ -1,6 +1,7 @@
-import { createRival } from "./rival";
+import { createRival, type Difficulty } from "./rival";
+export { difficulties, type Difficulty } from "./rival";
 import { covers, type Strike } from "./strikes";
-import { kits } from "@vd/game-data";
+import { kits, styles, continues } from "@vd/game-data";
 import {
   fire,
   ice,
@@ -17,10 +18,26 @@ import {
 import { neutral, type Input } from "@vd/shared-types";
 const { sin, cos, PI, hypot, atan2, floor, round, min, max, abs } = Math,
   T = PI * 2;
+type Action =
+  | "idle"
+  | "light"
+  | "alt"
+  | "heavy"
+  | "cast"
+  | "ultimate"
+  | "evade"
+  | "guard"
+  | "parry"
+  | "hurt"
+  | "die";
 const unit = (x: number, y: number) => ({
   x,
   y,
   hp: 100,
+  action: "idle" as Action,
+  actionAt: -999,
+  combo: "",
+  actionFace: 0,
   face: x < 640 ? 0 : PI,
   evadeStart: -999,
   perfectAt: -999,
@@ -133,7 +150,8 @@ export function createSide(
     e = unit(400, 0);
   }
   const cooldowns = team.map(() => Array<number>(6).fill(0));
-  let chain = 0,
+  let path = "",
+    chain = 0,
     chainEnd = 0,
     recovery = 0,
     chargeStart = -1,
@@ -150,6 +168,7 @@ export function createSide(
     enemyCharge = 0;
   const current = () => slot + side * 3;
   function cancelChain() {
+    path = "";
     chain = 0;
     chainEnd = 0;
     chargeStart = -1;
@@ -190,38 +209,61 @@ export function createSide(
       spent: false,
       color: colors[current()],
       origin: slot,
+      motion:
+        kind === "slash" ? styles[current()].moves[p.combo]?.motion : undefined,
     });
   }
+  // Animation cues describe accepted actions, including attacks that miss.
+  function animate(u: typeof p, action: Action, facing = u.face) {
+    if (u === p && u.combo) {
+      // An interrupted windup cannot leave delayed contact frames behind.
+      strikes = strikes.filter((h) => h.kind !== "slash" || h.spent);
+    }
+    u.combo = "";
+    u.action = action;
+    u.actionFace = facing;
+    u.actionAt = f;
+  }
   function meleeAttack(heavy: boolean, charged = false) {
-    const count = chain,
-      finish = count === 3 || heavy;
-    const power = heavy ? [14, 16, 19, 25][count] : [5, 6, 8, 12][count];
-    const label = charged
-      ? "Tích lực"
-      : heavy
-        ? ["Đòn nặng", "Hất tung", "Phá thủ", "Kết liễu"][count]
-        : count === 3
-          ? "Đẩy lùi"
-          : "Đánh nhẹ";
-    route = "L › ".repeat(count) + (heavy ? "H" : "L") + "  ·  " + label;
+    const style = styles[current()];
+    const key = heavy ? "H" : "L";
+    const sequence = style.moves[path + key] ? path + key : key;
+    const move = style.moves[sequence],
+      finish = charged || !continues(style, sequence);
+    animate(p, move.clip);
+    p.combo = sequence;
+    route =
+      sequence.split("").join(" › ") +
+      "  ·  " +
+      (charged ? "Tích lực" : move.name);
     routeEnd = f + 43;
-    const a = p.face,
-      step = min(heavy ? 38 : 23, max(0, hypot(e.x - p.x, e.y - p.y) - 75));
-    p.x += cos(a) * step;
-    p.y += sin(a) * step;
+    const step = min(heavy ? 38 : 23, max(0, hypot(e.x - p.x, e.y - p.y) - 75));
+    p.x += cos(p.face) * step;
+    p.y += sin(p.face) * step;
     boundary(p);
-    strike(
-      "slash",
-      round((power + (charged ? 10 : 0)) * (bonus > f ? 1.2 : 1)),
-      heavy ? 176 : 142,
-      heavy ? 8 : 3,
-      heavy && count === 1 ? 26 : finish ? 12 : 0,
-      finish ? (heavy ? 83 : 60) : 0,
-      heavy && (count === 2 || charged),
+    const total = round(
+      (move.power + (charged ? 10 : 0)) * (bonus > f ? 1.2 : 1),
     );
-    recovery = f + (finish ? (heavy ? 28 : 22) : 13);
-    chain = finish ? 0 : count + 1;
-    chainEnd = f + 38;
+    for (const [i, delay] of move.hits.entries()) {
+      const last = i === move.hits.length - 1;
+      const power =
+        floor(total / move.hits.length) +
+        (i < total % move.hits.length ? 1 : 0);
+      strike(
+        "slash",
+        power,
+        move.range,
+        delay,
+        !last ? 0 : move.effect === "launch" ? 26 : finish ? 12 : 0,
+        !last ? 0 : move.effect === "push" ? 90 : finish ? 32 : 0,
+        charged || move.effect === "break",
+        move.effect === "drain",
+      );
+    }
+    recovery = f + move.ticks;
+    path = finish ? "" : sequence;
+    chain = path.length;
+    chainEnd = finish ? 0 : f + 38;
     bonus = 0;
     chargeStart = -1;
   }
@@ -237,6 +279,7 @@ export function createSide(
       );
       return;
     }
+    animate(p, index === 5 ? "ultimate" : k.kind === "dash" ? "alt" : "cast");
     cooldowns[slot][index] = f + (settings.quick ? 60 : k.cooldown * 60);
     cancelChain();
     recovery = f + 14;
@@ -304,7 +347,10 @@ export function createSide(
     routeEnd = f + 36;
   }
   function attack(input: Input, allowed: boolean) {
-    if (f >= chainEnd && chargeStart < 0) chain = 0;
+    if (f >= chainEnd && chargeStart < 0) {
+      chain = 0;
+      path = "";
+    }
     if (!allowed) {
       buffer.length = 0;
       chargeStart = -1;
@@ -320,22 +366,26 @@ export function createSide(
     while (buffer.length && buffer[0].expires < f) buffer.shift();
     // Preserve a rapid light-light-heavy input across recovery. Defense always cancels it.
     if (next && buffer.length < 3)
-      buffer.push({ key: next, expires: f + 14 + 13 * buffer.length });
+      buffer.push({ key: next, expires: f + 19 + 18 * buffer.length });
     if (chargeStart >= 0) {
       if (!input.charging || f - chargeStart >= 60) {
-        meleeAttack(true, f - chargeStart >= 30);
-        buffer.length = 0;
+        const charged = f - chargeStart >= 30;
+        meleeAttack(true, charged);
+        if (charged) buffer.length = 0;
       }
       return;
     }
     if (f < recovery || cd > 0) return;
     const action = buffer.shift()?.key;
     if (action === "H") {
-      if (input.charging) chargeStart = f;
-      else meleeAttack(true);
+      if (input.charging) {
+        chargeStart = f;
+        p.combo = path + "H";
+      } else meleeAttack(true);
     } else if (action === "L") meleeAttack(false);
     else if (action) cast(Number(action[1]) - 1);
     else if (input.shoot) {
+      animate(p, "cast");
       shot(p, p.face, false, 720, 10, bonus > f ? 6 : 5);
       cd = 0.29;
       bonus = 0;
@@ -386,7 +436,12 @@ export function createSide(
   function resolveStrikes(opponent?: typeof receiveStrike) {
     strikes = strikes.filter((h) => h.end > f);
     for (const h of strikes) {
-      if (h.spent || f < h.impact || ending) continue;
+      if (h.spent || ending) continue;
+      if (h.kind === "slash") {
+        h.x = p.x;
+        h.y = p.y;
+      }
+      if (f < h.impact) continue;
       let result = 0;
       if (opponent) result = opponent(h);
       else if (covers(h, e.x, e.y)) {
@@ -401,6 +456,10 @@ export function createSide(
       if (result < -1) {
         disabled = f - result;
         cancelChain();
+        if (h.kind === "slash") {
+          animate(p, "hurt");
+          break;
+        }
       }
       if (result === 1) {
         if (h.drain && team[h.origin] > 0) {
@@ -423,6 +482,7 @@ export function createSide(
       route,
       routeEnd,
       chain,
+      path,
       chainEnd,
       charge: chargeStart < 0 ? 0 : f - chargeStart + 1,
       enemyCharge,
@@ -490,6 +550,7 @@ export function createSide(
     team[slot] = p.hp;
     slot = next;
     p.hp = team[slot];
+    animate(p, "idle");
     p.launchEnd = 0;
     focusUntil = 0;
     p.evadeStart = p.perfectAt = dodgeQueued = -999;
@@ -512,6 +573,7 @@ export function createSide(
     rivals[foe] = e.hp;
     foe = next;
     e.hp = rivals[next];
+    animate(e, "idle");
     e.launchEnd = 0;
     e.flash = 0.12;
     spark(e.x, Y + e.y * S - 30, colors[foe + (1 - side) * 3], 38);
@@ -529,6 +591,8 @@ export function createSide(
       value -= absorbed;
     }
     if (!settings.immortal) u.hp = max(0, u.hp - value);
+    if (bad && value > 0 && !guard) cancelChain();
+    animate(u, !u.hp ? "die" : bad && guard ? "guard" : "hurt");
     u.flash = 0.1;
     shake = bad ? 4 : 2;
     spark(u.x, Y + u.y * S - 30, bad ? ice : fire, 20);
@@ -578,6 +642,7 @@ export function createSide(
       success("PERFECT SWITCH", "Chọn đòn phản công", gold);
     } else if (guard && f - guardAt < 9) {
       guardAt = -999;
+      animate(p, "parry");
       guardTime = gcd = 0;
       guard = false;
       if (b) {
@@ -610,6 +675,7 @@ export function createSide(
   function counter(choice: number) {
     let a = atan2(e.y - p.y, e.x - p.x);
     p.face = a;
+    animate(p, "ultimate");
     counterUntil = 0;
     ready = f + (settings.fast ? 60 : 360);
     cd = 0.32;
@@ -675,6 +741,10 @@ export function createSide(
 
   function advance(input: Input, scale = 1) {
     motionScale = scale;
+    if (scale < 1) {
+      p.actionAt += 1 - scale;
+      if (recovery > f) recovery += 1 - scale;
+    }
     const dt = scale / 60;
     const enemyDt = focusSpeed(focusUntil - f) / 60;
     // Delay pending attacks along with movement, without stretching hit stun.
@@ -769,6 +839,7 @@ export function createSide(
     if (f <= dodgeQueued && dc <= 1e-8 && dash <= 0) {
       isEvading = true;
       dodgeQueued = -999;
+      animate(p, "evade", dodgeAngle);
       p.evadeStart = f;
 
       cancelChain();
@@ -784,6 +855,7 @@ export function createSide(
     }
     if (block && gcd <= 0 && dash <= 0) {
       cancelChain();
+      animate(p, "guard");
       guardAt = f;
       guardTime = 0.5;
       gcd = 0.65;
@@ -876,6 +948,7 @@ export function createSide(
         wind -= enemyDt;
         if (wind <= 0.00001) {
           wind = 0;
+          animate(e, melee ? "heavy" : "cast", target);
           if (melee) {
             slash = f + 11;
             slashAngle = target;
@@ -1036,15 +1109,15 @@ export function createDuel(
   return { step, snapshot };
 }
 
-// Expert matches use two real player simulations. The drills retain their fixed patterns.
+// Bot matches use two real player simulations. The drills retain their fixed patterns.
 export function createBotMatch(
   settings: Settings,
   side: number,
-  expert: boolean,
+  level: Difficulty,
   random = Math.random,
 ) {
   const duel = createDuel(settings, true, side),
-    decide = createRival(expert, random);
+    decide = createRival(level, random);
   let started = false,
     drift = { ...neutral };
   function advance(cmd: Input) {

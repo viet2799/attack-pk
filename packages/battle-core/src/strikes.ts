@@ -1,3 +1,4 @@
+import type { Motion } from "@vd/game-data";
 export type Strike = {
   x: number;
   y: number;
@@ -15,6 +16,7 @@ export type Strike = {
   spent: boolean;
   color: string;
   origin: number;
+  motion?: Motion;
 };
 export function covers(h: Strike, x: number, y: number) {
   const dx = x - h.x,

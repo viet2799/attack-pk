@@ -1,4 +1,4 @@
-import { bench, kits } from "@vd/game-data";
+import { bench, kits, styles } from "@vd/game-data";
 import { neutral, type Input } from "@vd/shared-types";
 import { covers } from "./strikes";
 import type { Snapshot } from "./index";
@@ -15,8 +15,17 @@ function observe(s: Snapshot) {
     zones: s.foeStrikes.filter((h) => !h.spent).map((h) => ({ ...h })),
   };
 }
-export function createRival(expert = true, random = Math.random) {
-  const delay = expert ? 7 : 12;
+export const difficulties = ["easy", "hard", "expert"] as const;
+export type Difficulty = (typeof difficulties)[number];
+const profiles = {
+  easy: { delay: 22, defense: 0.24, spread: 0.42, interval: 48, jitter: 15 },
+  hard: { delay: 12, defense: 0.69, spread: 0.18, interval: 25, jitter: 8 },
+  expert: { delay: 7, defense: 0.91, spread: 0.09, interval: 17, jitter: 4 },
+};
+export function createRival(level: Difficulty, random = Math.random) {
+  const expert = level === "expert",
+    easy = level === "easy";
+  const { delay, defense, spread, interval, jitter } = profiles[level];
   const history: ReturnType<typeof observe>[] = [];
   let lastX = 0,
     lastY = 0,
@@ -24,7 +33,7 @@ export function createRival(expert = true, random = Math.random) {
     vy = 0,
     strafe = 1,
     turn = 0,
-    attackAt = 32,
+    attackAt = easy ? 75 : 32,
     defendAt = 0,
     switched = -100,
     lastSlot = 0,
@@ -76,11 +85,11 @@ export function createRival(expert = true, random = Math.random) {
       turn = f + 24 + Math.floor(random() * 38);
       strafe = random() < 0.7 ? -strafe : strafe;
       strafeWeight = 0.52 + random() * 0.56;
-      aimError = (random() - 0.5) * (expert ? 0.09 : 0.18);
-      if (random() < 0.45) closeUntil = f + 70;
+      aimError = (random() - 0.5) * spread;
+      if (random() < (easy ? 0.18 : 0.45)) closeUntil = f + 70;
     }
     const wantsClose =
-      vulnerable ||
+      (!easy && vulnerable) ||
       closeUntil > f ||
       id === 4 ||
       id === 1 ||
@@ -98,6 +107,10 @@ export function createRival(expert = true, random = Math.random) {
       }
     }
     steer(angle, radial, strafe * strafeWeight * (wantsClose ? 0.35 : 1));
+    if (easy) {
+      cmd.x *= 0.65;
+      cmd.y *= 0.65;
+    }
     cmd.aim = angle;
     // Predict where an observed bolt will cross our body, including observation lag.
     let impact = Infinity,
@@ -139,7 +152,7 @@ export function createRival(expert = true, random = Math.random) {
     const low = p.hp < 36 && s.team[best] > p.hp + 20;
     if (f >= defendAt && impact <= (expert ? 7 : 10) && !s.guard) {
       defendAt = f + 16;
-      if (random() < (expert ? 0.91 : 0.69)) {
+      if (random() < defense) {
         if (canSwitch && (low || (expert && random() < 0.18)))
           cmd.request = bench(s.team, slot).indexOf(best);
         else if (s.dc <= 0 && (area || s.gcd > 0 || random() < 0.58)) {
@@ -153,17 +166,26 @@ export function createRival(expert = true, random = Math.random) {
         }
       }
     }
-    if (impact < 19 && !area) steer(escape, 1, 0);
+    if (!easy && impact < 19 && !area) steer(escape, 1, 0);
     if (low && canSwitch && dist > 230 && impact > 32) {
       cmd.request = bench(s.team, slot).indexOf(best);
       return cmd;
     }
     if (f < attackAt || s.guard) return cmd;
     const lead = (projectileSpeed: number) => {
+      if (easy) return angle + aimError;
       const ticks = min(44, delay + (dist / projectileSpeed) * 60);
       return atan2(dy + vy * ticks, dx + vx * ticks) + aimError;
     };
+    const signature = styles[id].signature;
     if (
+      dist < 165 &&
+      (!s.chain || signature.startsWith(s.path)) &&
+      (s.chain || random() < 0.65)
+    ) {
+      if (signature[s.chain] === "H") cmd.heavy = true;
+      else cmd.light = true;
+    } else if (
       available(5) &&
       !s.shield &&
       (kit[4].kind === "heal"
@@ -174,6 +196,7 @@ export function createRival(expert = true, random = Math.random) {
     ) {
       cmd.skill = 5;
     } else if (
+      (!easy || f > 600) &&
       available(6) &&
       (vulnerable || dist < 190 || f > 200) &&
       (kit[5].kind === "fan"
@@ -217,8 +240,8 @@ export function createRival(expert = true, random = Math.random) {
     } else if (cmd.shoot) cmd.aim = lead(720);
     attackAt =
       f +
-      (cmd.light ? 14 : cmd.heavy ? 29 : expert ? 17 : 25) +
-      Math.floor(random() * (expert ? 4 : 8));
+      (easy ? interval : cmd.light ? 14 : cmd.heavy ? 29 : interval) +
+      Math.floor(random() * jitter);
     return cmd;
   };
 }
