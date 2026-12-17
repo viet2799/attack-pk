@@ -22,7 +22,7 @@ class Arena extends Room {
         cmd[k] ||= prev[k];
       if (cmd.request < 0) cmd.request = prev.request;
       cmd.choice ||= prev.choice;
-      cmd.skill ||= prev.skill;
+
       this.commands[i] = cmd;
       this.lastInput[i] = Date.now();
     });
@@ -44,7 +44,7 @@ class Arena extends Room {
         block: false,
         heavy: false,
         light: false,
-        skill: 0,
+
         request: -1,
         choice: 0,
       }));

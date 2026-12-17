@@ -22,10 +22,10 @@ assert(step({ x: half }).p.x > 400);
 assert(step({ x: 1, lock: true }).p.y > 0);
 assert(step({ dodge: true }).dash > 0);
 step({}, 15);
-assert(step({ shoot: true }).bullets.length);
+assert(step({ light: true }).strikes.length);
 const buttons = (...pressed: number[]) => {
   const down = (i: number) => pressed.includes(i);
-  return actions(new Set(), new Set(), false, down, down);
+  return actions(new Set(), new Set(), down, down);
 };
 function fresh() {
   battle = createSide(settings);
@@ -48,23 +48,23 @@ function arrive() {
 for (const [button, dmg] of [
   [2, 14],
   [3, 26],
-  [1, 18],
 ]) {
   fresh();
   arrive();
-  const state = step(buttons(4, 2));
+  const state = step(buttons(14));
   assert.equal(state.slot, 1);
   assert.equal(state.p.hp, 100);
   assert.equal(state.counterUntil, state.f + 30);
   const held = actions(
     new Set(),
     new Set(),
-    false,
     (i) => i === 4 || i === 2,
     () => false,
   );
   assert.equal(step(held).bullets.length, 0);
-  assert.equal(step(buttons(button)).bullets[0].damage, dmg);
+  const counter = step(buttons(button));
+  assert.equal(counter.bullets.length, 0);
+  assert.equal(counter.strikes[0].power, dmg);
   assert.equal(battle.view().counterUntil, 0);
 }
 fresh();
@@ -111,7 +111,10 @@ fresh();
 arrive();
 assert.equal(step(buttons(0)).dc, 0);
 fresh();
-assert.equal(step({ shoot: true, lock: true }, 1300).ending, 1);
+assert.equal(
+  step({ heavy: true, lock: true, x: 1, orbit: false }, 1300).ending,
+  1,
+);
 fresh();
 for (let i = 0; i < 30; i++) {
   arrive();
@@ -120,60 +123,32 @@ for (let i = 0; i < 30; i++) {
 assert.equal(battle.view().ending, -1);
 const d = createDuel();
 for (let i = 0; i < 1300; i++)
-  d.step([neutral, { ...neutral, shoot: true, lock: true }]);
+  d.step([
+    neutral,
+    { ...neutral, heavy: true, lock: true, x: -1, orbit: false },
+  ]);
 assert.equal(d.snapshot(1).ending, 1);
 console.log(
   "PASS analog, lock-on, dodge, parry, switch ±1 tick, counters, timeout, 3v3 and duel",
 );
 
-const combinations = [[1], [7, 2], [7, 3], [7, 1], [7, 5], [7, 4]];
-for (const [i, padKeys] of combinations.entries()) {
-  const action = buttons(...padKeys);
-  assert.equal(action.skill, i + 1);
-  assert.equal(action.request, -1);
-  assert(!action.block && !action.light && !action.heavy && !action.dodge);
+import { readInput } from "@vd/shared-types";
+assert.deepEqual(
+  readInput({ ...neutral, skill: 1, shoot: true, choice: 3 }),
+  neutral,
+);
+for (const code of ["Q", "U", "O", "Z", "C", "V", "H", "I"]) {
+  const a = actions(
+    new Set(["Key" + code]),
+    new Set(),
+    () => false,
+    () => false,
+  );
+  assert.deepEqual(a, buttons());
 }
-assert(buttons(7, 0).dodge);
-assert(!buttons(4, 2).light && !buttons(4, 3).heavy);
-for (const side of [0, 1])
-  for (const slot of [0, 1, 2])
-    for (let skill = 1; skill <= 6; skill++) {
-      battle = createSide({ ...normal, bot: 2 }, side);
-      if (slot) {
-        step({ request: slot - 1 });
-        step({}, 30);
-      }
-      const before = battle.view();
-      before.e.x = before.p.x + 95;
-      before.p.hp = before.team[slot] = 50;
-      const start = step({
-        ...buttons(...combinations[skill - 1]),
-        lock: true,
-      });
-      assert.equal(start.slot, slot);
-      assert(start.cooldowns[skill - 1] > start.f);
-      const expiry = start.cooldowns[skill - 1];
-      step({}, 20);
-      assert.equal(step({ skill }).cooldowns[skill - 1], expiry);
-      const after = step({}, 18);
-      assert(
-        after.e.hp < 100 || after.shield || after.haste || after.p.hp > 50,
-        "No effect for " + [side, slot, skill],
-      );
-    }
-for (const [path, label] of [
-  ["LH", "Hất tung"],
-  ["LLH", "Phá thủ"],
-  ["LLLH", "Kết liễu"],
-  ["LLLL", "Đẩy lùi"],
-]) {
-  fresh();
-  battle.view().e.x = 530;
-  for (const key of path) step(key === "L" ? buttons(2) : buttons(3));
-  const v = step({}, path.length * 13);
-  assert(v.route.includes(label), path + " " + v.route);
-  assert(v.e.hp < 90);
-}
+assert.deepEqual(buttons(1), buttons());
+assert(buttons(7, 5).block && buttons(7, 0).dodge);
+assert(buttons(7, 2).light && buttons(7, 3).heavy);
 fresh();
 step(buttons(3));
 step({ charging: true }, 32);
@@ -183,16 +158,6 @@ step(buttons(2));
 step(buttons(2));
 step(buttons(0));
 assert.equal(step({}, 15).chain, 0);
-fresh();
-step({ skill: 1 });
-const until = stageCooldown();
-step({ request: 0 });
-step({}, 29);
-assert.equal(stageCooldown(), 0);
-function stageCooldown() {
-  return battle.view().cooldowns[0];
-}
-assert(until > 0);
 const duel = createDuel();
 duel.snapshot(0).p.x = 760;
 duel.step([{ ...neutral, light: true }, neutral]);
@@ -201,7 +166,7 @@ for (let n = 0; n < 4; n++)
 assert(duel.snapshot(0).disabled > 50);
 assert.equal(duel.snapshot(1).p.hp, 100);
 console.log(
-  "PASS all 36 moves, individual cooldowns, controller chords, branching combos, charge, cancel, PvP melee parry",
+  "PASS two-button attacks, legacy inputs ignored, branching combos, charge, cancel, PvP melee parry",
 );
 fresh();
 const startX = battle.view().p.x;
@@ -234,15 +199,15 @@ const match = createBotMatch(
 for (let i = 0; i < 120; i++) match.advance(neutral);
 assert.equal(match.view().f, 0);
 let defended = false;
-for (let i = 0; i < 1800 && !match.view().ending; i++) {
-  match.advance({ ...neutral, lock: true, shoot: true });
+for (let i = 0; i < 3600 && !match.view().ending; i++) {
+  match.advance({ ...neutral, lock: true, light: i % 18 === 0 });
   const v = match.view();
   defended ||= v.enemyGuard || v.e.evadeStart > 0 || v.foe !== 0;
 }
 assert(defended);
 assert.equal(match.view().ending, -1);
 console.log(
-  "PASS dodge easing, distance, input buffer, perfect dodge and expert bot vs repeated fire",
+  "PASS dodge easing, distance, input buffer, perfect dodge and expert bot vs repeated light attacks",
 );
 
 // Perfect dodge opens a real-time attack window while the opponent slows down.
@@ -251,7 +216,10 @@ arrive();
 assert.equal(step(buttons(0)).focus, 24);
 const follow = step(buttons(2));
 assert.equal(follow.chain, 1);
-assert.equal(follow.strikes[0].power, 6);
+assert.equal(
+  follow.strikes[0].power,
+  Math.round(styles[0].moves.L.power * 1.2),
+);
 assert.equal(follow.dash, 0);
 step({}, 9);
 arrive();
@@ -272,17 +240,16 @@ for (const side of [0, 1]) {
     const dir = side ? -1 : 1;
     game.snapshot(1 - side).p.x = me.x + dir * 100;
     play({}, { light: true, lock: true });
-    play({}, {});
-    play({}, {});
+    for (let t = 1; t < styles[side ? 0 : 3].moves.L.impact; t++) play({}, {});
     const v = play({ dodge: true, y: 1 }, {});
     assert.equal(v.p.perfectAt, v.f);
     assert.equal(v.focus, local ? 24 : 0);
     const x = v.e.x;
-    const next = play({ skill: 1, lock: true }, { x: dir });
+    const next = play({ light: true, lock: true }, { x: dir });
     assert(
       Math.abs((next.e.x - x) * dir - (285 / 60) * (local ? 0.25 : 1)) < 1e-6,
     );
-    assert.equal(next.cooldowns[0] > 0, local);
+    assert.equal(next.p.combo === "L", local);
   }
 }
 fresh();
@@ -310,7 +277,7 @@ console.log(
   "PASS slow motion, instant follow-up, repeat limit, projectiles, both teams and unchanged PvP",
 );
 
-import { record, sample, type Pose } from "../apps/web/src/motion";
+import { record, renderFrame, sample, type Pose } from "../apps/web/src/motion";
 {
   const path: Pose[] = [];
   const actor = createSide(settings).view().p;
@@ -324,6 +291,10 @@ import { record, sample, type Pose } from "../apps/web/src/motion";
   const mid = sample(path, 0.5);
   assert.equal(mid.x, 405);
   assert.equal(mid.frame, 2);
+  for (const phase of [0, 0.25, 0.5, 0.75, 1]) {
+    assert.equal(renderFrame(0, phase, 1), 0);
+  }
+  assert.equal(renderFrame(3, 0.5, 2), mid.frame);
   assert(Math.abs(mid.face - Math.PI) < 0.05);
   assert(mid.stride > 0 && mid.stride < Math.sin(1));
   assert.equal(actor.x, 410);
@@ -357,45 +328,6 @@ import { readFileSync } from "node:fs";
 import { direction, animation } from "../apps/web/src/fighters";
 for (let i = -8; i < 8; i++)
   assert.equal(direction((i * Math.PI) / 4), (i + 8) % 8);
-for (const hero of ["knight", "boxer", "mage"]) {
-  const base = new URL(
-    "../apps/web/public/fighters/" + hero + ".json",
-    import.meta.url,
-  );
-  const clips = JSON.parse(readFileSync(base, "utf8")) as Record<
-    string,
-    number[][][]
-  >;
-  const png = readFileSync(new URL(hero + ".png", base));
-  for (const name of [
-    "idle",
-    "walk",
-    "run",
-    "light",
-    "guard",
-    "evade",
-    "hurt",
-    "die",
-  ])
-    assert(clips[name]);
-  for (const dirs of Object.values(clips)) {
-    assert.equal(dirs.length, 8);
-    for (const frames of dirs) {
-      assert(frames.length > 0);
-      assert.equal(frames.length, dirs[0].length);
-      for (const [x, y, w, h] of frames) {
-        assert(
-          x >= 0 &&
-            y >= 0 &&
-            w > 0 &&
-            h > 0 &&
-            x + w <= png.readUInt32BE(16) &&
-            y + h <= png.readUInt32BE(20),
-        );
-      }
-    }
-  }
-}
 fresh();
 arrive();
 assert.equal(step(buttons(0)).p.action, "evade");
@@ -404,70 +336,50 @@ fresh();
 arrive();
 assert.equal(step(buttons(5)).p.action, "parry");
 fresh();
-const castAt = step({ skill: 1 }).p.actionAt;
-step({}, 22);
-const blockedCast = step({ skill: 1 });
-assert.equal(blockedCast.p.actionAt, castAt);
 assert.equal(
-  animation(blockedCast.p, 0, blockedCast.f, 0, false, 0, [], 0).name,
-  "idle",
+  animation(step({ light: true }).p, 0, battle.view().f, 0, false, 0, [], 0)
+    .name,
+  "light",
 );
-console.log(
-  "PASS 8 directions, sprite atlas bounds, parry, evade cancel and cooldown cues",
-);
-
-import { styles, continues } from "../packages/game-data/src/combos";
+import { legends } from "../packages/game-data/src/legends";
+import {
+  styles,
+  continues,
+  pairs,
+  finishRoutes,
+} from "../packages/game-data/src/combos";
 import { comboProgress } from "../apps/web/src/fighters";
-assert.equal(new Set(styles.map((s) => s.signature)).size, 9);
+assert.equal(new Set(styles.slice(0, 9).map((s) => s.signature)).size, 9);
 let routes = 0;
 for (const [id, style] of styles.entries()) {
-  const hero = ["knight", "boxer", "mage", "mage", "knight", "boxer"][id];
-  const clips = !hero
-    ? null
-    : JSON.parse(
-        readFileSync(
-          new URL(
-            "../apps/web/public/fighters/" + hero + ".json",
-            import.meta.url,
-          ),
-          "utf8",
-        ),
-      );
+  for (const suffix of ["", "-face"]) {
+    const sheet = readFileSync(
+      new URL(
+        "../apps/web/public/fighters/legends/" +
+          legends[id].asset +
+          suffix +
+          ".webp",
+        import.meta.url,
+      ),
+    );
+    assert.equal(sheet.toString("ascii", 8, 12), "WEBP");
+    assert.equal(sheet.readUIntLE(24, 3) + 1, suffix ? 320 : 2560);
+    assert.equal(sheet.readUIntLE(27, 3) + 1, suffix ? 240 : 2400);
+  }
   for (const [seq, m] of Object.entries(style.moves)) {
-    if (clips) {
-      for (const dir of clips[m.clip]) assert.equal(dir.length, m.frames);
-    } else {
-      const weapon = ["Sword", "Cleaver", "Blaster"][id - 6];
-      const idx = ["light", "alt", "heavy"].indexOf(m.clip);
-      const clip =
-        id === 8
-          ? ["Shoot", "Burst", "ChargedShot"][idx]
-          : "Attack" + (idx + 1);
-      const png = readFileSync(
-        new URL(
-          "../apps/web/public/fighters/ducks/" + weapon + "_" + clip + ".png",
-          import.meta.url,
-        ),
-      );
-      assert.equal(png.readUInt32BE(16), 448 * 6);
-      assert.equal(png.readUInt32BE(20), 448 * Math.ceil(m.frames / 6));
-    }
+    assert(m.contact >= 0 && m.contact + 3 * (m.hits.length - 1) < m.frames);
     m.hits.forEach((tick, i) =>
       assert.equal(
         Math.floor(comboProgress(m, tick) * m.frames),
         m.contact + 3 * i,
       ),
     );
-    if (continues(style, seq)) {
-      assert(style.moves[seq + "H"] && style.moves[seq + "L"]);
-      continue;
-    }
     routes++;
     battle =
       id < 6
         ? createSide({ ...normal, bot: 2 }, Math.floor(id / 3))
         : createSide({ ...normal, bot: 2 }, 0, false, true, [
-            [6, 7, 8],
+            [id - (id % 3), id - (id % 3) + 1, id - (id % 3) + 2],
             [0, 1, 2],
           ]);
     if (id % 3) {
@@ -478,9 +390,11 @@ for (const [id, style] of styles.entries()) {
     before.e.x = before.p.x + 100;
     let dmg = 0;
     const hits: number[] = [];
-    let elapsed = seq.startsWith("H") ? 1 : 0;
+    let elapsed = 0;
+    const presses = new Map<number, string>();
     for (let j = 1; j <= seq.length; j++) {
       const move = style.moves[seq.slice(0, j)];
+      presses.set(elapsed, seq[j - 1]);
       dmg += move.power;
       hits.push(...move.hits.map((h) => h + elapsed));
       elapsed += move.ticks;
@@ -488,16 +402,16 @@ for (const [id, style] of styles.entries()) {
     const actual: number[] = [];
     for (let i = 0; i < elapsed; i++) {
       const hp = battle.view().e.hp;
-      const v = step(
-        i % 2 === 0 && i / 2 < seq.length
-          ? buttons(seq[i / 2] === "L" ? 2 : 3)
-          : {},
-      );
+      const v = step({
+        light: presses.get(i) === "L",
+        heavy: presses.get(i) === "H",
+        lock: true,
+      });
       if (v.e.hp < hp) actual.push(i);
     }
     assert.deepEqual(actual, hits, namesForTest(id, seq));
     assert.equal(battle.view().e.hp, 100 - dmg);
-    assert.equal(battle.view().chain, 0);
+    assert.equal(battle.view().chain, continues(style, seq) ? seq.length : 0);
     assert.equal(battle.view().p.combo, seq);
   }
 }
@@ -506,14 +420,14 @@ function namesForTest(id: number, seq: string) {
 }
 console.log("PASS", routes, "combo routes, contact frames, timing and damage");
 
-// Perfect parry on the first punch interrupts all remaining contacts.
+// Perfect parry on the first pulse interrupts all remaining contacts.
 {
   const fight = createDuel();
   fight.step([neutral, { ...neutral, request: 1 }]);
   for (let i = 0; i < 30; i++) fight.step([neutral, neutral]);
   fight.snapshot(1).p.x = 490;
   fight.step([neutral, { ...neutral, heavy: true, lock: true }]);
-  assert.equal(fight.snapshot(1).strikes.length, 4);
+  assert.equal(fight.snapshot(1).strikes.length, 2);
   for (let i = 1; i <= 26; i++)
     fight.step([{ ...neutral, block: i === 6 }, neutral]);
   assert.equal(fight.snapshot(0).p.hp, 100);
@@ -553,7 +467,7 @@ for (const weight of ["light", "heavy", "charged"] as const) {
   assert.equal(advance().f, frame + 1);
   if (weight === "light") {
     for (let i = 0; i < 35; i++) advance();
-    assert.equal(game.view().p.combo, "LLH");
+    assert.equal(game.view().p.combo, "LL");
   }
 }
 fresh();
@@ -625,4 +539,287 @@ console.log(
   console.log(
     "PASS mixed teams, independent inputs, ranged damage, simultaneous swaps and bot",
   );
+}
+
+// Use real collisions, not button counts, for automatic finishers.
+{
+  const setup = (id = 9) => {
+    battle = createSide({ ...normal, bot: 2 }, 0, false, true, [
+      [id, 1, 2],
+      [3, 4, 5],
+    ]);
+    battle.view().e.x = 510;
+  };
+  for (const heavy of [false, true]) {
+    setup();
+    for (let i = 0; i < 3; i++) {
+      const v = step({ heavy, light: !heavy, lock: true });
+      const m = styles[9].moves[v.p.combo];
+      step({}, m.ticks - 1);
+      assert.equal(battle.view().p.hits, i + 1);
+    }
+    assert(!step({}, 10).strikes.some((h) => h.finisher));
+    assert.equal(step({}, 40).p.hits, 0);
+  }
+  setup();
+  step({ light: true });
+  step({}, 14);
+  step({ heavy: true });
+  assert.equal(step({}, 12).p.hits, 0);
+  setup();
+  step({ light: true });
+  step({}, 14);
+  battle.view().e.x = 980;
+  step({ light: true });
+  assert.equal(step({}, 12).p.hits, 0);
+  for (const interrupt of [{ dodge: true }, { block: true }, { request: 0 }]) {
+    setup();
+    step({ light: true });
+    step({}, 9);
+    assert.equal(step(interrupt).p.hits, 0);
+  }
+  setup();
+  step({ heavy: true, charging: true });
+  step({ charging: true }, 31);
+  assert.equal(step({}, 15).p.hits, 0);
+  setup(5);
+  step(buttons(3));
+  assert.equal(step({}, 24).p.hits, 1);
+  setup();
+  battle.view().e.x = 620;
+  const start = battle.view().p.x;
+  step({ light: true });
+  const slash = step({}, 6);
+  assert(slash.p.x > start + 80 && slash.e.hp < 100 && !slash.bullets.length);
+  for (const defense of ["block", "dodge", "early"]) {
+    const arena = createDuel({ ...normal }, false, 0, [
+      [9, 6, 7],
+      [10, 1, 2],
+    ]);
+    arena.snapshot(1).p.x = 510;
+    const tick = (a: Partial<Input> = {}, b: Partial<Input> = {}) =>
+      arena.step([
+        { ...neutral, ...a },
+        { ...neutral, ...b },
+      ]);
+    tick({ light: true });
+    for (let i = 0; i < 14; i++)
+      tick({}, i === 11 ? (defense === "early" ? { block: true } : {}) : {});
+    assert.equal(arena.snapshot(0).p.hits, 1);
+    tick({ light: true }, { [defense]: true });
+    for (let i = 0; i < 8; i++) tick();
+    assert.equal(arena.snapshot(0).p.hits, 0, defense);
+  }
+  setup();
+  battle.view().e.hp = 1;
+  step(buttons(2));
+  const ko = step({}, 7);
+  assert.equal(ko.foe, 1);
+  assert.equal(ko.e.ko?.id, 3);
+  assert.equal(ko.p.hits, 0);
+  assert(ko.e.ko && ko.e.ko.effect >= 0 && ko.e.ko.effect < 7);
+  console.log(
+    "PASS XXX, YYY, multi-hit, mixed, timeout, miss, block, parry, dodge, slash lunge and forced KO",
+  );
+}
+import { names, finishers, poseFor } from "../packages/game-data/src/index";
+assert.equal(names.length, 36);
+assert.equal(new Set(styles.map((s) => s.signature)).size, 36);
+assert.equal(new Set(pairs).size, 18);
+assert.equal(new Set(finishers.map((s) => s.name)).size, 36);
+for (const [id, art] of finishers.entries()) {
+  const create = () => {
+    battle = createSide({ ...normal, bot: 2 }, 0, false, true, [
+      [id, 1, 2],
+      [3, 4, 5],
+    ]);
+    const { p, e } = battle.view();
+    p.x = 940;
+    e.x = 1030;
+  };
+  for (const path of pairs) assert(styles[id].moves[path]);
+  for (const seq of finishRoutes) {
+    create();
+    for (const [i, key] of [...seq].entries()) {
+      const v = step({ ...buttons(key === "H" ? 3 : 2), lock: true });
+      if (key === "H") step({ lock: true });
+      const m = styles[id].moves[v.p.combo];
+      assert.equal(v.p.combo, seq.slice(0, i + 1));
+      step({ lock: true }, m.ticks - 1);
+      assert.equal(battle.view().p.hits, i + 1, names[id] + " " + seq);
+    }
+    const start = step({ lock: true });
+    const label = names[id] + " " + art.name + seq;
+    assert.equal(start.p.action, poseFor(id, 3).clip, label);
+    const stages = start.strikes.filter((h) => h.finisher);
+    assert.deepEqual(
+      stages.map((h) => h.impact - start.f),
+      [0, ...art.follow].map((t) => t + art.impact),
+      label,
+    );
+    const hp = start.e.hp;
+    const end = step({ lock: true }, art.impact + (art.follow.at(-1) ?? 0));
+    assert.equal(hp - end.e.hp, 30, label);
+  }
+}
+console.log(
+  "PASS 36 signature routes, 18 shared combos per character and 72 finisher sequences",
+);
+
+// Every combo stops on exactly one skill. Pressing through a prefix must never
+// fire the shorter route's skill, even when it uses a projectile or a buff.
+import { closeWeapon } from "../packages/game-data/src/index";
+let endingCount = 0;
+for (const [id, style] of styles.entries()) {
+  const keys = new Set([...pairs, style.signature]);
+  const namesUsed = new Set<string>();
+  const slotsUsed = new Set<number>();
+  for (const seq of keys) {
+    const label = names[id] + " " + seq;
+    const k = style.moves[seq].skill!;
+    assert(k, label);
+    namesUsed.add(k.name);
+    slotsUsed.add(k.slot);
+    battle = createSide({ ...normal, bot: 2 }, 0, false, true, [
+      [id, 1, 2],
+      [3, 4, 5],
+    ]);
+    const { p, e, team } = battle.view();
+    p.hp = team[0] = 45;
+    e.x = p.x + 95;
+    for (let i = 0; i < seq.length; i++) {
+      const prefix = seq.slice(0, i + 1);
+      const v = step({
+        lock: true,
+        light: seq[i] === "L",
+        heavy: seq[i] === "H",
+      });
+      assert.equal(v.p.combo, prefix, label);
+      assert.equal(v.bullets.length, 0, label);
+      const m = style.moves[prefix];
+      if (prefix.length === 6) {
+        assert.equal(m.clip, k.cue.clip, label);
+        assert.equal(m.contact, k.cue.contact, label);
+        assert.equal(v.strikes.at(-1)?.skill, k.name, label);
+      } else assert(!v.strikes.some((h) => h.skill), label);
+      step({ lock: true }, m.ticks - 1);
+    }
+    endingCount++;
+    if (seq.length === 6) continue;
+    let v = battle.view();
+    for (let i = 0; i < 12 && !v.p.cue; i++) v = step({ lock: true });
+    const cue = v.p.cue;
+    assert(cue && v.route.includes(k.name), label);
+    assert.equal(v.p.action, k.cue.clip, label);
+    assert.equal(
+      Math.floor(
+        animation(v.p, id, v.f + cue.impact, 0, false, 0, [], 0).progress *
+          k.cue.frames,
+      ),
+      k.cue.contact,
+      label,
+    );
+    const hp = e.hp;
+    const before = step({}, cue.impact - 1);
+    assert.equal(before.e.hp, hp, label);
+    assert.equal(before.bullets.length, 0);
+    const after = step();
+    if (closeWeapon(id)) assert(!after.bullets.length, label);
+    switch (k.kind) {
+      case "fan":
+      case "bolt":
+        assert.equal(
+          after.bullets.length,
+          k.kind === "fan" ? k.extra : 1,
+          label,
+        );
+        break;
+      case "heal":
+        assert(after.p.hp > 45, label);
+        break;
+      case "haste":
+        assert(after.p.haste > 0, label);
+        break;
+      case "shield":
+        assert(after.p.shield > 0, label);
+        break;
+      default:
+        assert(after.e.hp < hp, label + " " + k.name);
+    }
+  }
+  assert.equal(namesUsed.size, keys.size, names[id]);
+  assert.equal(slotsUsed.size, 6, names[id]);
+}
+console.log(
+  "PASS",
+  endingCount,
+  "combo endings, all 216 original skills and contact poses",
+);
+
+// Dropping the final hit or interrupting its windup cannot leave delayed shots.
+for (const cancel of ["miss", "block", "dodge", "swap", "windup"]) {
+  fresh();
+  battle.view().e.x = 500;
+  step({ light: true });
+  step({}, styles[0].moves.L.ticks - 1);
+  if (cancel === "miss") battle.view().e.x = 1030;
+  step({ heavy: true });
+  const state = step({}, styles[0].moves.LH.impact);
+  assert.equal(!!state.pendingSkill, cancel !== "miss");
+  if (cancel === "windup") {
+    for (let i = 0; i < 30 && !battle.view().p.cue; i++) step();
+    assert(battle.view().p.cue);
+  }
+  step({
+    block: cancel === "block",
+    dodge: cancel === "dodge" || cancel === "windup",
+    request: cancel === "swap" ? 0 : -1,
+  });
+  for (let i = 0; i < 45; i++) assert.equal(step().bullets.length, 0, cancel);
+}
+console.log(
+  "PASS miss, defense, swap and interrupted release cancel combo skills",
+);
+
+import { arenas, chooseArena } from "../packages/game-data/src/index";
+import { floorOf } from "../packages/battle-core/src/floor";
+assert.equal(
+  chooseArena("sky", "sky", () => assert.fail()),
+  "sky",
+);
+assert.equal(
+  chooseArena("ember", "grove", () => 0.499),
+  "ember",
+);
+assert.equal(
+  chooseArena("ember", "grove", () => 0.5),
+  "grove",
+);
+for (const { id } of arenas) {
+  const f = floorOf(id)!;
+  for (const p of f.vertices) assert(Math.abs(f.pressure(p) - 1) < 1e-6);
+  const config = { ...normal, immortal: true, arena: id };
+  const duel = createDuel(config);
+  const bot = createBotMatch(config, 0, "expert", () => 0.5, undefined, true);
+  bot.advance(neutral);
+  assert.equal(bot.view().f, 1);
+  const spawn = duel.snapshot(0);
+  assert.equal(spawn.arena, id);
+  assert(Math.abs((spawn.p.x + spawn.e.x) / 2 - f.center.x) < 1e-6);
+  for (let i = 0; i < 1200; i++) {
+    const t = (Math.floor(i / 100) * Math.PI) / 6;
+    const move = {
+      ...neutral,
+      x: Math.cos(t),
+      y: Math.sin(t),
+      dodge: i % 74 === 0,
+    };
+    duel.step([move, move]);
+    bot.advance({ ...move, lock: true, heavy: i % 51 === 0 });
+    for (const { p, e } of [duel.snapshot(0), bot.view()]) {
+      for (const actor of [p, e])
+        assert(f.pressure(actor) <= 1 + 1e-6, id + " tick " + i);
+    }
+  }
+  console.log("PASS floor, dash and bot movement", id);
 }

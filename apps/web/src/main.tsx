@@ -1,11 +1,11 @@
 import {
-  kits,
+  finishers,
+  finishEffects,
+  finishShapes,
   names,
-  descriptions,
   styles,
   notation,
-  continues,
-  effects,
+  describeSkill,
 } from "@vd/game-data";
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -98,8 +98,8 @@ function App() {
       <section role="status">
         {picking
           ? local
-            ? "Đối kháng tại chỗ · Mỗi người chọn 3 tướng"
-            : "Đấu máy · Chọn 3 tướng của bạn"
+            ? "Đối kháng tại chỗ · Hai tay cầm"
+            : "Đấu máy · Đội hình 3 đấu 3"
           : status}
       </section>
       <main>
@@ -110,19 +110,12 @@ function App() {
             id="arena"
             width="1280"
             height="720"
-            aria-label="Vân Đài. WASD di chuyển, Space né, Shift khóa mục tiêu, J nhẹ, K nặng, Q U O Z C V dùng chiêu, Esc tạm dừng."
+            aria-label="Vân Đài. WASD di chuyển, Space né, Shift khóa mục tiêu, J nhẹ, K nặng, E đỡ, Esc tạm dừng."
           ></canvas>
         )}
       </main>
       <dialog id="settings">
         <h2>{online ? "PvP · Trận vẫn tiếp diễn" : "Đấu tập · Vân Đài"}</h2>
-        <label>
-          Ngoại hình · LB/RB
-          <select id="skin">
-            <option value="sprites">Võ đài</option>
-            <option value="classic">Linh thú gốc</option>
-          </select>
-        </label>
         <label>
           Đội của bạn
           <select id="team" disabled={online || draft}>
@@ -131,15 +124,11 @@ function App() {
             ) : (
               <>
                 {" "}
-                <option>Hỏa Ly · Lôi Miêu · Diệp Linh</option>
-                <option>Thủy Giáp · Thạch Nham · Nguyệt Long</option>
+                <option>{names.slice(0, 3).join(" · ")}</option>
+                <option>{names.slice(3, 6).join(" · ")}</option>
               </>
             )}
           </select>
-        </label>
-        <label>
-          Hồi chiêu 1 giây
-          <input type="checkbox" id="quick" disabled={online || local} />
         </label>
         <label style={local ? { display: "none" } : undefined}>
           Độ khó / Bài tập
@@ -182,47 +171,31 @@ function App() {
           <input id="fast" disabled={online || local} type="checkbox" />
         </label>
         <details>
-          <summary>Combo 9 nhân vật · X nhẹ / Y nặng</summary>
+          <summary>Combo {names.length} nhân vật · X nhẹ / Y nặng</summary>
           <p>
-            Bàn phím dùng J / K. PlayStation dùng □ / △. Bấm nhanh từng nút, giữ
-            nút nặng để tích lực và kết thúc chuỗi.
+            Bàn phím dùng J / K. PlayStation dùng □ / △. Dừng sau khi đòn cuối
+            trúng để tung chiêu. Bấm tiếp trong lúc ra đòn để nối chuỗi dài hơn.
+            Giữ nút nặng để tích lực sẽ ngắt chuỗi.
           </p>
           {styles.map((style, id) => (
             <details key={id}>
               <summary>
                 {names[id]} · {notation(style.signature)}
               </summary>
+              <p>
+                <b>Tất sát · {finishers[id].name}</b> ·{" "}
+                {finishers[id].follow.length + 1} nhịp ·{" "}
+                {finishShapes[finishers[id].shape]} ·{" "}
+                {finishEffects[finishers[id].effect]}
+              </p>
               {Object.entries(style.moves)
-                .filter(([path]) => !continues(style, path))
+                .filter(([, move]) => move.skill)
                 .map(([path, m]) => (
                   <p key={path}>
-                    <b>{notation(path)}</b> · {m.name}
-                    {m.name !== effects[m.effect] && effects[m.effect]
-                      ? " · " + effects[m.effect]
-                      : ""}
+                    <b>{notation(path)}</b> · {m.skill!.name} —{" "}
+                    {describeSkill(m.skill!)}
                   </p>
                 ))}
-            </details>
-          ))}
-        </details>
-        <details>
-          <summary>Tra cứu kỹ năng · thời gian hồi gốc</summary>
-          {kits.map((kit, id) => (
-            <details key={id}>
-              <summary>{names[id]}</summary>
-              {kit.map((k, i) => (
-                <p key={i}>
-                  <b>
-                    {
-                      ["B", "RT + X", "RT + Y", "RT + B", "RT + RB", "RT + LB"][
-                        i
-                      ]
-                    }{" "}
-                    · {k.name}
-                  </b>{" "}
-                  — {descriptions[k.kind]} · {k.cooldown}s
-                </p>
-              ))}
             </details>
           ))}
         </details>
@@ -234,14 +207,16 @@ function App() {
           <br />
           X nhẹ · Y nặng (giữ 0,5 giây để tích lực) · A né · RB đỡ
           <br />
-          Xem chuỗi riêng trong mục Combo 9 nhân vật.
+          Combo cơ bản · Bấm nhẹ 1–3 lần rồi nặng 1–3 lần, hoặc ngược lại.
           <br />
-          Chiêu 1–6 • B, RT + X / Y / B / RB / LB
+          Tất sát · Trúng đủ XXX YYY hoặc YYY XXX (JJJ KKK hoặc KKK JJJ). Đánh
+          hụt, bị chặn, bị đánh trúng, tích lực, né, đỡ hoặc đổi tướng sẽ ngắt
+          chuỗi.
           <br />
-          Bàn phím • J nhẹ, K nặng, Q U O Z C V dùng chiêu, H bắn
+          Bàn phím · J nhẹ, K nặng, E đỡ, Space né, Shift khóa.
           <br />
-          LB + X/Y hoặc D-pad trái/phải đổi quái (phím 1/2). Sau đổi chuẩn, nhấn
-          mới X/Y/B hoặc J/K/I trong 500 ms.
+          D-pad trái/phải hoặc 1/2 đổi tướng. Sau đổi chuẩn, nhấn X/Y hoặc J/K
+          trong 500 ms.
           <br />
           Đỡ và đổi chuẩn 150 ms · Né chuẩn ~180 ms
           <br />

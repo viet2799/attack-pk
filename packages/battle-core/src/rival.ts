@@ -1,4 +1,11 @@
-import { bench, kits, styles } from "@vd/game-data";
+import { floorOf } from "./floor";
+import {
+  closeWeapon,
+  rangedAttack,
+  bench,
+  finishRoutes,
+  styles,
+} from "@vd/game-data";
 import { neutral, type Input } from "@vd/shared-types";
 import { covers } from "./strikes";
 import type { Snapshot } from "./index";
@@ -11,6 +18,7 @@ function observe(s: Snapshot) {
     y: s.e.y,
     guard: s.enemyGuard,
     charge: s.enemyCharge,
+    swing: s.e.combo ? s.e.actionAt : -1,
     shots: s.bullets.filter((b) => b.bad).map((b) => ({ ...b })),
     zones: s.foeStrikes.filter((h) => !h.spent).map((h) => ({ ...h })),
   };
@@ -27,6 +35,9 @@ export function createRival(level: Difficulty, random = Math.random) {
     easy = level === "easy";
   const { delay, defense, spread, interval, jitter } = profiles[level];
   const history: ReturnType<typeof observe>[] = [];
+  let previous = -1,
+    period = 0,
+    repeat = 0;
   let lastX = 0,
     lastY = 0,
     vx = 0,
@@ -66,11 +77,19 @@ export function createRival(level: Difficulty, random = Math.random) {
     }
     lastX = foe.x;
     lastY = foe.y;
+    // Estimate the next attack from visible starts. Light attacks can be
+    // faster than the bot's observation delay, so react to repeated timing.
+    if (foe.swing > previous) {
+      const gap = foe.swing - previous;
+      repeat = gap <= 35 && Math.abs(period - gap) <= 3 ? repeat + 1 : 0;
+      period = gap;
+      previous = foe.swing;
+    }
     if (observingOnly) return cmd;
     if (s.counterUntil > f) {
       if (!answerAt) answerAt = f + delay;
       if (f >= answerAt) {
-        cmd.choice = dist < 170 ? 3 : dist < 330 ? 2 : 1;
+        cmd.choice = dist < 330 ? 2 : 1;
         answerAt = 0;
       }
       return cmd;
@@ -78,8 +97,7 @@ export function createRival(level: Difficulty, random = Math.random) {
     answerAt = 0;
     if (s.disabled > f || s.dash > 0 || f - switched < 27) return cmd;
     const id = s.roster[slot],
-      kit = kits[id];
-    const available = (i: number) => s.cooldowns[i - 1] <= f;
+      style = styles[id];
     const vulnerable = f < afterDodge || s.stunUntil > f || foe.charge > 8;
     if (f >= turn) {
       turn = f + 24 + Math.floor(random() * 38);
@@ -88,22 +106,22 @@ export function createRival(level: Difficulty, random = Math.random) {
       aimError = (random() - 0.5) * spread;
       if (random() < (easy ? 0.18 : 0.45)) closeUntil = f + 70;
     }
-    const wantsClose =
-      (!easy && vulnerable) ||
-      closeUntil > f ||
-      id === 4 ||
-      id === 1 ||
-      (kit[0].kind === "fan" && available(1));
-    const spacing = wantsClose ? 95 : available(3) ? 260 : 345;
+    const wantsClose = closeWeapon(id) || (easy && closeUntil > f);
+    const spacing = wantsClose
+      ? 95
+      : easy
+        ? 260
+        : min(style.moves.L.range - 38, 406);
     const radial = max(-1, min(1, (dist - spacing) / 85));
     function steer(a: number, forward: number, side: number) {
       cmd.x = cos(a) * forward - sin(a) * side;
       cmd.y = sin(a) * forward + cos(a) * side;
-      const edge = hypot((p.x - 640) / 481, p.y / 363);
+      const floor = floorOf(s.arena);
+      const edge = floor?.pressure(p) ?? hypot((p.x - 640) / 481, p.y / 363);
       if (edge > 0.76) {
         const pull = (edge - 0.76) * 7;
-        cmd.x += ((640 - p.x) / 481) * pull;
-        cmd.y -= (p.y / 363) * pull;
+        cmd.x += (((floor?.center.x ?? 640) - p.x) / 481) * pull;
+        cmd.y -= ((p.y - (floor?.center.y ?? 0)) / 363) * pull;
       }
     }
     steer(angle, radial, strafe * strafeWeight * (wantsClose ? 0.35 : 1));
@@ -142,9 +160,27 @@ export function createRival(level: Difficulty, random = Math.random) {
       impact = max(0, ticks);
       area = true;
       escape =
-        h.kind === "beam"
+        h.kind === "beam" || h.kind === "thrust"
           ? h.a + (strafe * Math.PI) / 2
           : atan2(p.y - h.y, p.x - h.x);
+    }
+    if (
+      expert &&
+      repeat >= 1 &&
+      f === previous + period &&
+      dist < styles[s.enemies[s.foe]].moves.L.range + 55 &&
+      random() < defense
+    ) {
+      if (s.gcd <= 0) {
+        cmd.block = true;
+        attackAt = f + 5;
+        return cmd;
+      }
+      if (s.dc <= 0) {
+        cmd.dodge = true;
+        steer(angle, 0, strafe);
+        return cmd;
+      }
     }
     const reserves = bench(s.team, slot);
     const best = reserves.sort((a, b) => s.team[b] - s.team[a])[0];
@@ -153,7 +189,7 @@ export function createRival(level: Difficulty, random = Math.random) {
     if (f >= defendAt && impact <= (expert ? 7 : 10) && !s.guard) {
       defendAt = f + 16;
       if (random() < defense) {
-        if (canSwitch && (low || (expert && random() < 0.18)))
+        if (canSwitch && (low || (expert && dist < 200 && random() < 0.18)))
           cmd.request = bench(s.team, slot).indexOf(best);
         else if (s.dc <= 0 && (area || s.gcd > 0 || random() < 0.58)) {
           steer(escape, 1, 0);
@@ -166,81 +202,35 @@ export function createRival(level: Difficulty, random = Math.random) {
         }
       }
     }
-    if (!easy && impact < 19 && !area) steer(escape, 1, 0);
+    if (!easy && impact < (expert ? 28 : 19) && !area) steer(escape, 1, 0);
     if (low && canSwitch && dist > 230 && impact > 32) {
       cmd.request = bench(s.team, slot).indexOf(best);
       return cmd;
     }
     if (f < attackAt || s.guard) return cmd;
-    const lead = (projectileSpeed: number) => {
-      if (easy) return angle + aimError;
-      const ticks = min(44, delay + (dist / projectileSpeed) * 60);
-      return atan2(dy + vy * ticks, dx + vx * ticks) + aimError;
-    };
-    const signature = styles[id].signature;
-    if (
-      dist < (id === 8 ? 460 : 165) &&
-      (!s.chain || signature.startsWith(s.path)) &&
-      (s.chain || random() < 0.65)
-    ) {
-      if (signature[s.chain] === "H") cmd.heavy = true;
-      else cmd.light = true;
-    } else if (
-      available(5) &&
-      !s.shield &&
-      (kit[4].kind === "heal"
-        ? p.hp < 75
-        : kit[4].kind === "haste"
-          ? dist > 210
-          : p.hp < 80 || dist < 270)
-    ) {
-      cmd.skill = 5;
-    } else if (
-      (!easy || f > 600) &&
-      available(6) &&
-      (vulnerable || dist < 190 || f > 200) &&
-      (kit[5].kind === "fan"
-        ? dist < 175
-        : kit[5].kind === "beam" || dist < 490)
-    ) {
-      cmd.skill = 6;
-    } else if (
-      available(4) &&
-      dist < (kit[3].kind === "nova" ? kit[3].range : 470) &&
-      !foe.guard
-    ) {
-      cmd.skill = 4;
-    } else if (
-      available(2) &&
-      dist > 135 &&
-      dist <= kit[1].range + 10 &&
-      wantsClose
-    ) {
-      cmd.skill = 2;
-      closeUntil = f + 55;
-    } else if (s.chain && dist < 190) {
-      if (s.chain >= 2) cmd.heavy = true;
-      else cmd.light = true;
-    } else if (
-      available(3) &&
-      dist < (kit[2].kind === "trap" ? 440 : kit[2].range - 10)
-    ) {
-      cmd.skill = 3;
-    } else if (dist < 158) {
-      cmd.light = true;
-      closeUntil = f + 55;
-    } else if (available(1) && (!foe.guard || dist < 200)) cmd.skill = 1;
-    else if (!foe.guard) cmd.shoot = true;
-    else closeUntil = f + 52;
-    if (cmd.skill) {
-      const k = kit[cmd.skill - 1];
-      if (k.kind === "zone" || k.kind === "trap") cmd.lock = true;
-      else if (k.kind === "bolt" || k.kind === "fan") cmd.aim = lead(k.range);
-      else if (k.kind === "beam") cmd.aim = lead(1500);
-    } else if (cmd.shoot) cmd.aim = lead(720);
+    const route = finishRoutes.find((r) => p.hits && r.startsWith(p.cleanPath));
+    const plan = expert && route ? route : style.signature;
+    // Stop at the selected signature to let its closing skill resolve.
+    if (s.pendingSkill && s.path === plan) return cmd;
+    const next = plan.startsWith(s.path) ? plan[s.chain] : undefined;
+    const key =
+      foe.guard || (vulnerable && !s.chain)
+        ? "H"
+        : (next ?? (random() < 0.5 ? "H" : "L"));
+    const move = style.moves[s.path + key] ?? style.moves[key];
+    if (dist > move.range + (closeWeapon(id) ? 55 : 5)) {
+      closeUntil = f + 35;
+      return cmd;
+    }
+    if (expert && rangedAttack(id)) {
+      const lead = delay + move.impact;
+      cmd.aim = atan2(dy + vy * lead, dx + vx * lead) + aimError;
+    }
+    cmd.heavy = key === "H";
+    cmd.light = !cmd.heavy;
     attackAt =
       f +
-      (easy ? interval : cmd.light ? 14 : cmd.heavy ? 29 : interval) +
+      (easy ? interval : expert ? move.ticks : Math.max(move.ticks, interval)) +
       Math.floor(random() * jitter);
     return cmd;
   };

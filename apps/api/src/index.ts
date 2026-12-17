@@ -3,7 +3,7 @@ import { Controller, Get, Module } from "@nestjs/common";
 import { NestFactory } from "@nestjs/core";
 import { FastifyAdapter } from "@nestjs/platform-fastify";
 import { initDB, ping, history } from "@vd/database";
-import { names, colors, specials, kits } from "@vd/game-data";
+import { names, colors, finishRoutes, styles, finishers } from "@vd/game-data";
 @Controller("api")
 class ArenaController {
   @Get("health") async health() {
@@ -16,8 +16,9 @@ class ArenaController {
       name,
       color: colors[id],
       hp: 100,
-      skills: kits[id],
-      special: specials[id % 3],
+      finishRoutes,
+      combo: styles[id],
+      finisher: finishers[id],
     }));
   }
   @Get("matches") matches() {

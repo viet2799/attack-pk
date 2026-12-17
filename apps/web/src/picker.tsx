@@ -1,20 +1,26 @@
+import { ArenaPicker } from "./arenaPicker";
+import type { ArenaId } from "@vd/game-data";
 import React, { useEffect, useRef, useState } from "react";
-import { names, colors } from "@vd/game-data";
-import { loadFighters, loadDucks, drawFighter } from "./fighters";
+import {
+  names,
+  colors,
+  legends,
+  roles as weaponRoles,
+  finishers,
+  notation,
+  styles,
+} from "@vd/game-data";
+import { loadLegends, drawFighter } from "./fighters";
 
-export type Match = { teams: number[][]; pads: number[]; local: boolean };
-const order = [6, 7, 8, 0, 1, 2, 3, 4, 5];
-const roles = [
-  "Kiếm lửa",
-  "Quyền sấm",
-  "Pháp sư",
-  "Thủy thuật",
-  "Trọng kiếm",
-  "Quyền ảnh",
-  "Kiếm nhanh",
-  "Phá thủ",
-  "Tầm xa",
-];
+export type Match = {
+  arena: ArenaId;
+  teams: number[][];
+  pads: number[];
+  local: boolean;
+};
+const order = legends.map((_, i) => i);
+const columns = 6;
+const roles = legends.map((h) => weaponRoles[h.weapon]);
 export function controllers() {
   try {
     return Array.from(navigator.getGamepads?.() ?? []).filter(
@@ -38,6 +44,7 @@ export function Picker({
   local: boolean;
   start: (m: Match) => void;
 }) {
+  const [selection, setSelection] = useState<Omit<Match, "arena">>();
   const [teams, setTeams] = useState<number[][]>([[], []]);
   const [cursor, setCursor] = useState([0, 2]);
   const [pads, setPads] = useState<number[]>([]);
@@ -51,12 +58,12 @@ export function Picker({
     teams[0].length === 3 &&
     (!local || (teams[1].length === 3 && pads.length >= 2));
   useEffect(() => {
-    Promise.all([loadFighters(), loadDucks([6, 7, 8], true)])
+    loadLegends(order, true)
       .then(() => setReady(true))
       .catch(() => setError("Lỗi tải hình tướng. Tải lại trang để thử lại."));
   }, []);
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || selection) return;
     const portraits = Array.from(root.current!.querySelectorAll("canvas"));
     let timer = 0;
     function paint() {
@@ -65,22 +72,22 @@ export function Picker({
         ctx.clearRect(0, 0, 180, 132);
         drawFighter(
           ctx,
-          order[i],
+          Number(canvas.dataset.hero),
           90,
-          121,
+          122,
           {
             name: "idle",
             angle: 0.72,
             progress: (performance.now() / 1400 + i * 0.12) % 1,
           },
-          1.14,
+          1.04,
         );
       });
       timer = window.setTimeout(paint, 100);
     }
     paint();
     return () => clearTimeout(timer);
-  }, [ready]);
+  }, [ready, cursor, selection]);
   function choose(side: number, id?: number) {
     setTeams((old) =>
       old.map((t, i) =>
@@ -101,8 +108,8 @@ export function Picker({
     setBusy(true);
     const draft = local ? teams : [teams[0], randomTeam()];
     try {
-      await loadDucks(draft.flat());
-      start({ teams: draft, pads, local });
+      await loadLegends(draft.flat());
+      setSelection({ teams: draft, pads, local });
     } catch {
       setError("Không tải được hoạt ảnh. Tải lại trang để thử lại.");
       setBusy(false);
@@ -134,8 +141,9 @@ export function Picker({
           setCursor((c) =>
             c.map((v, i) =>
               i === side
-                ? ((Math.floor(pos / 3) + dy + 3) % 3) * 3 +
-                  (((pos % 3) + dx + 3) % 3)
+                ? ((Math.floor(pos / columns) + dy + columns) % columns) *
+                    columns +
+                  (((pos % columns) + dx + columns) % columns)
                 : v,
             ),
           );
@@ -150,13 +158,17 @@ export function Picker({
       const delta: Record<string, number> = {
         ArrowLeft: -1,
         ArrowRight: 1,
-        ArrowDown: 3,
-        ArrowUp: -3,
+        ArrowDown: columns,
+        ArrowUp: -columns,
       };
       if (delta[e.code]) {
         e.preventDefault();
         setCursor((c) =>
-          c.map((v, i) => (i === active ? (v + delta[e.code] + 9) % 9 : v)),
+          c.map((v, i) =>
+            i === active
+              ? (v + delta[e.code] + order.length) % order.length
+              : v,
+          ),
         );
       } else if (e.code === "Space") {
         e.preventDefault();
@@ -175,8 +187,25 @@ export function Picker({
       window.removeEventListener("keydown", key);
     };
   });
+  if (selection)
+    return (
+      <ArenaPicker
+        draft={selection}
+        start={start}
+        back={() => {
+          for (const p of controllers())
+            previous.current.set(
+              p.index,
+              p.buttons.map((b) => b.pressed),
+            );
+          setBusy(false);
+          setSelection(undefined);
+        }}
+      />
+    );
   function lineup(side: number) {
     const cpu = side === 1 && !local;
+    const hero = order[cursor[side]];
     return (
       <div className={"lineup s" + side}>
         <h3>{cpu ? "Máy" : "Người chơi " + (side + 1)}</h3>
@@ -189,6 +218,19 @@ export function Picker({
                 ? "Nhấn nút trên tay cầm"
                 : "Chuột / bàn phím"}
         </small>
+        {cpu ? (
+          <div className="mystery">?</div>
+        ) : (
+          <div className="preview">
+            <canvas data-hero={hero} width="180" height="132" />
+            <b style={{ color: colors[hero] }}>{names[hero]}</b>
+            <small>
+              {roles[hero]}· {finishers[hero].name}
+              <br />
+              {notation(styles[hero].signature)}
+            </small>
+          </div>
+        )}
         {[0, 1, 2].map((n) => (
           <button
             key={n}
@@ -209,7 +251,7 @@ export function Picker({
     <div className="picker" ref={root}>
       <div className="draftTitle">
         <h2>Chọn đội hình</h2>
-        <span>3 đấu 3 · Tướng đầu tiên xuất trận</span>
+        <span>36 tướng · 3 đấu 3 · Tướng đầu tiên xuất trận</span>
       </div>
       <div className="draftBody">
         {lineup(0)}
@@ -218,15 +260,18 @@ export function Picker({
             <button
               key={id}
               disabled={busy}
+              onMouseEnter={() =>
+                setCursor((c) => c.map((v, s) => (s === active ? i : v)))
+              }
               onClick={() => {
                 setCursor((c) => c.map((v, s) => (s === active ? i : v)));
                 choose(active, id);
               }}
               style={{ "--color": colors[id] } as React.CSSProperties}
             >
-              <canvas width="180" height="132" />
+              <canvas data-hero={id} width="180" height="132" />
               <strong>{names[id]}</strong>
-              <small>{roles[id]}</small>
+
               {cursor.map(
                 (c, side) =>
                   (side === 0 || local) && (
@@ -253,11 +298,11 @@ export function Picker({
             (local && pads.length < 2
               ? "Cần hai tay cầm · Nhấn nút trên từng tay cầm"
               : !pads.length
-                ? "Nhấp vào tướng hoặc dùng phím mũi tên · Space chọn · Enter vào trận"
+                ? "Nhấp vào tướng hoặc dùng phím mũi tên · Space chọn · Enter chọn sân"
                 : "Cần trái / D-pad di chuyển · A chọn hoặc bỏ · B lùi")}
         </span>
         <button disabled={!ready || !full || busy} onClick={play}>
-          {busy ? "Đang tải…" : "Vào trận · Start"}
+          {busy ? "Đang tải…" : "Chọn sân · Start"}
         </button>
       </div>
     </div>

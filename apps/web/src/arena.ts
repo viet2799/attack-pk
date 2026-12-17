@@ -1,11 +1,15 @@
+import { atmosphere, loadArena } from "./environment";
+import { Knockouts, lightning, drawArt } from "./finish";
 import { controllers, type Match } from "./picker";
 import { ImpactFX } from "./impact";
-import { animation, drawFighter, loadFighters } from "./fighters";
-import { record, sample, type Pose } from "./motion";
+import { animation, drawFighter, loadLegends } from "./fighters";
+import { record, renderFrame, sample, type Pose } from "./motion";
 import { stick, actions } from "./controls";
 import {
+  arenas,
   fire,
-  kits,
+  comboWindow,
+  finishRoutes,
   styles,
   notation,
   ice,
@@ -14,7 +18,6 @@ import {
   ink,
   names,
   colors,
-  specials,
   bench,
   Y,
   S,
@@ -33,7 +36,7 @@ import {
 } from "@vd/battle-core";
 import { initStage } from "./stage";
 const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
-const canvas = $<HTMLCanvasElement>("canvas"),
+const canvas = $<HTMLCanvasElement>("#arena"),
   ctx = canvas.getContext("2d")!,
   menu = $<HTMLDialogElement>("dialog");
 const bg = document.createElement("canvas");
@@ -619,84 +622,16 @@ const keys = new Set<string>(),
   held = new Set<string>();
 let mx = 0,
   my = 0,
-  mouse = false,
   aimMouse = false,
   pad: Gamepad | undefined,
   old: boolean[] = [],
   usingPad = false;
-const skin = $<HTMLSelectElement>("#skin");
-try {
-  if (localStorage.getItem("vandai.skin") === "classic") skin.value = "classic";
-} catch {}
-skin.onchange = () => {
-  try {
-    localStorage.setItem("vandai.skin", skin.value);
-  } catch {}
-};
-const useSprites = () => skin.value === "sprites";
 const bot = $<HTMLSelectElement>("#bot"),
   orbit = $<HTMLSelectElement>("#orbit"),
   dead = $<HTMLInputElement>("input[type=range]"),
   immortal = $<HTMLInputElement>("#immortal");
 dead.oninput = () => ($("output").textContent = dead.value + "%");
-function fighter(
-  id: number,
-  x: number,
-  y: number,
-  a: number,
-  step: number,
-  time: number,
-  size = 3,
-) {
-  g.save();
-  g.translate(x, y);
-  g.scale(size, size);
-  if (id % 3 === 1) {
-    for (let k of [-1, 1])
-      poly(
-        ink,
-        0,
-        -12,
-        k * 20,
-        -29,
-        k * 16,
-        -17,
-        k * 26,
-        -20,
-        k * 12,
-        -5,
-        0,
-        -7,
-      );
-    for (let k of [-1, 1])
-      poly(
-        colors[id],
-        0,
-        -12,
-        k * 18,
-        -25,
-        k * 14,
-        -15,
-        k * 23,
-        -18,
-        k * 11,
-        -7,
-        0,
-        -8,
-      );
-  }
-  if (id % 3 === 2)
-    for (let k of [-1, 1]) {
-      let tip = -18 + round(3 * sin(time * 6));
-      poly(ink, 0, -8, k * 27, tip - 9, k * 23, tip + 4, k * 11, -4);
-      poly(colors[id], 0, -9, k * 25, tip - 7, k * 22, tip + 3, k * 11, -5);
-      poly(ivory, 0, -10, k * 22, tip - 3, k * 12, -10);
-    }
-  g.restore();
-  creature(x, y, a, id >= 3, step, time, size, id);
-}
-const quick = $<HTMLInputElement>("#quick"),
-  teamPick = $<HTMLSelectElement>("#team");
+const teamPick = $<HTMLSelectElement>("#team");
 const fast = $<HTMLInputElement>("#fast");
 if (typeof location !== "undefined") {
   const practice = new URLSearchParams(location.search).get("practice");
@@ -709,7 +644,7 @@ if (typeof location !== "undefined") {
     if (new URLSearchParams(location.search).get("team") === "2")
       teamPick.selectedIndex = 1;
     bot.value = "combo";
-    fast.checked = immortal.checked = quick.checked = true;
+    fast.checked = immortal.checked = true;
   }
   if (practice === "melee" || practice === "shots") {
     bot.value = practice;
@@ -720,10 +655,11 @@ if (typeof location !== "undefined") {
 let online = false,
   notify: (s: string) => void;
 const settings = { ...normal };
+let fighterScale = 1;
 const levelDescriptions = {
   easy: "Bot ra đòn chậm, ít đỡ và chưa bắn đón đầu.",
-  hard: "Bot bắn đón đầu, nối combo và đổi quái khi ít máu.",
-  expert: "Bot phản ứng nhanh, ép sát sau cú né và canh đổi quái phản công.",
+  hard: "Bot giữ cự ly, nối combo và đổi tướng khi ít máu.",
+  expert: "Bot đọc nhịp đánh lặp lại, canh phản đòn và nối tất sát.",
 };
 const difficulty = () => difficulties.find((level) => level === bot.value);
 let match: Match | undefined;
@@ -733,6 +669,9 @@ let pad2: Gamepad | undefined,
   old2: boolean[] = [],
   toggle2 = false;
 let cmd2: Input = neutral;
+const introMs = 3000,
+  fightBannerMs = 500;
+let countdown = -fightBannerMs;
 function newMatch() {
   if (match?.local) {
     duel = createDuel(settings, false, 0, match.teams);
@@ -758,6 +697,7 @@ function newMatch() {
       level,
       Math.random,
       match?.teams,
+      Boolean(match),
     );
   settings.bot =
     bot.value === "shots"
@@ -787,6 +727,7 @@ let local = newMatch(),
 let stage: Awaited<ReturnType<typeof initStage>> = null;
 let stop = new HitStop();
 const impactFX = new ImpactFX();
+let knockouts = new Knockouts();
 function reset() {
   if (online) {
     location.href = "?practice=bot";
@@ -794,18 +735,19 @@ function reset() {
   }
   stop = new HitStop();
   impactFX.hit = null;
+  knockouts = new Knockouts();
+  countdown = match && (match.local || difficulty()) ? introMs : -fightBannerMs;
   local = newMatch();
   state = local.view();
   remember(state);
   toggle = toggle2 = false;
   keys.clear();
   held.clear();
-  mouse = false;
 }
 function pause() {
   keys.clear();
   held.clear();
-  mouse = false;
+
   if (menu.open) menu.close();
   else {
     $("#info").textContent =
@@ -824,8 +766,8 @@ function changeOpponent() {
   const level = difficulty();
   if (level) {
     if (inDrill) {
-      fast.checked = immortal.checked = quick.checked = false;
-      quick.dispatchEvent(new Event("change"));
+      fast.checked = immortal.checked = false;
+      fast.dispatchEvent(new Event("change"));
     }
     try {
       localStorage.setItem("vandai.difficulty", level);
@@ -862,11 +804,10 @@ window.onkeydown = (a) => {
 };
 window.onkeyup = (a) => held.delete(a.code);
 window.onblur = () => {
-  if (state.active && !online && !menu.open) pause();
+  if ((state.active || countdown > 0) && !online && !menu.open) pause();
   if (online) send?.(neutral);
   held.clear();
   keys.clear();
-  mouse = false;
 };
 function pointer(a: MouseEvent) {
   let r = canvas.getBoundingClientRect();
@@ -890,11 +831,10 @@ canvas.onpointerdown = (a) => {
   usingPad = false;
   aimMouse = true;
   if (a.button === 0) {
-    mouse = true;
-    keys.add("KeyH");
+    keys.add("KeyJ");
   } else keys.add("KeyE");
 };
-window.onpointerup = () => (mouse = false);
+
 canvas.oncontextmenu = (a) => a.preventDefault();
 const emptyKeys = new Set<string>();
 function input(): Input | undefined {
@@ -913,10 +853,10 @@ function input(): Input | undefined {
     }
     const down2 = (i: number) => !!pad2?.buttons[i]?.pressed;
     const hit2 = (i: number) => down2(i) && !old2[i];
-    const buttons = actions(emptyKeys, emptyKeys, false, down2, hit2);
+    const buttons = actions(emptyKeys, emptyKeys, down2, hit2);
     const [x, y] = stick(pad2, 0, +dead.value / 100),
       [rx, ry] = stick(pad2, 2, +dead.value / 100);
-    if (!menu.open && buttons.swap) toggle2 = !toggle2;
+    if (countdown <= 0 && !menu.open && buttons.swap) toggle2 = !toggle2;
     cmd2 = {
       ...buttons,
       x,
@@ -944,7 +884,7 @@ function input(): Input | undefined {
       pads.find((v) => v.buttons.some((b) => b.pressed)) ||
       pads.find((v) => v.index === pad?.index) ||
       pads[0];
-    if (pad && !next && active && !menu.open) pause();
+    if (pad && !next && (active || countdown > 0) && !menu.open) pause();
     pad = next;
   }
   let down = (i: number) => !!pad?.buttons[i]?.pressed,
@@ -961,15 +901,7 @@ function input(): Input | undefined {
     return;
   }
   if (hit(9) && !$("#history").hasAttribute("open")) pause();
-  else if (
-    menu.open &&
-    (hit(4) || hit(5)) &&
-    !skin.disabled &&
-    !skin.options[0].disabled
-  ) {
-    skin.value = useSprites() ? "classic" : "sprites";
-    skin.dispatchEvent(new Event("change"));
-  } else if (!online && !match?.local && menu.open && (hit(14) || hit(15))) {
+  else if (!online && !match?.local && menu.open && (hit(14) || hit(15))) {
     const level = difficulty();
     const index = level ? difficulties.indexOf(level) : 0;
     bot.value =
@@ -981,19 +913,13 @@ function input(): Input | undefined {
     reset();
     pause();
   }
-  let {
-    dodge,
-    heavy,
-    block,
-    shoot,
-    swap,
-    choice,
-    request,
-    light,
-    charging,
-    skill,
-  } = actions(keys, held, mouse, down, hit);
-  if (!menu.open && swap) toggle = !toggle;
+  let { dodge, heavy, block, swap, choice, request, light, charging } = actions(
+    keys,
+    held,
+    down,
+    hit,
+  );
+  if (countdown <= 0 && !menu.open && swap) toggle = !toggle;
   if (!online && ending && hit(0)) {
     reset();
     dodge = false;
@@ -1025,11 +951,9 @@ function input(): Input | undefined {
     orbit: orbit.selectedIndex === 0,
     dodge,
     block,
-    shoot,
     heavy,
     light,
     charging,
-    skill,
     choice,
     request,
   };
@@ -1040,7 +964,10 @@ function tick() {
   if (online) {
     send?.(cmd ?? neutral);
   } else if (cmd && !state.ending) {
-    settings.quick = quick.checked;
+    // Keep polling both controllers during the intro, but discard combat
+    // presses before they can enter the hit-stop buffer or reach the AI.
+    if (countdown > 0) return;
+    settings.approachDummy = bot.value === "combo";
 
     settings.fast = fast.checked;
     settings.immortal = immortal.checked;
@@ -1126,6 +1053,7 @@ let lastShots: Snapshot["bullets"] = [],
   shotOffsets: { x: number; y: number }[] = [];
 let animationTime = 0;
 function remember(s: Snapshot) {
+  knockouts.remember(s);
   if (s.impact) impactFX.start(s.impact, pad, pad2);
   const last = paths[0].at(-1);
   interval = last ? min(5, max(1, s.f - last.f)) : 1;
@@ -1188,15 +1116,18 @@ function evadeFX(u: Snapshot["p"], id: number, index: number, phase: number) {
       for (const a of samples) {
         if ((a.f - u.evadeStart + 1) % 3 !== 0) continue;
         g.globalAlpha = fade * max(0, 1 - (state.f - a.f) / 12) * 0.38;
-        if (
-          !useSprites() ||
-          !drawFighter(g, id, a.x, Y + a.y * S, {
+        drawFighter(
+          g,
+          id,
+          a.x,
+          Y + a.y * S + (settings.arena ? 7 : 0),
+          {
             name: "evade",
             angle: Math.atan2(y - origin.y, x - origin.x),
             progress: (a.f - u.evadeStart + 1) / 10,
-          })
-        )
-          fighter(id, a.x, Y + a.y * S, a.face, 0, state.t);
+          },
+          fighterScale,
+        );
       }
     }
     g.globalAlpha = fade * 0.55;
@@ -1238,7 +1169,7 @@ function render(now: number) {
       : online
         ? max(0, min(1, ((now - receivedAt) * 0.06) / interval))
         : min(1, acc * 60);
-  const visualFrame = state.f - (1 - phase) * interval;
+  const visualFrame = renderFrame(state.f, phase, interval);
   const t = animationTime;
 
   const {
@@ -1288,11 +1219,13 @@ function render(now: number) {
   g.save();
   g.translate(cx, cy);
   if (!stage) g.drawImage(bg, 0, 0, 1280, 720);
-  for (let i = 0; i < 74; i++) {
-    let x = (i * 373 + t * 12) % 1280,
-      y = ((i * 97 + 690 - ((t * 9) % 690)) % 690) + sin(t + i) * 9;
-    rect(x, y, (i % 3) + 2, 3, "#ffda8690");
-  }
+  if (settings.arena) atmosphere(g, settings.arena, t);
+  else
+    for (let i = 0; i < 74; i++) {
+      let x = (i * 373 + t * 12) % 1280,
+        y = ((i * 97 + 690 - ((t * 9) % 690)) % 690) + sin(t + i) * 9;
+      rect(x, y, (i % 3) + 2, 3, "#ffda8690");
+    }
   if ((wind > 0 && melee) || f < slash) {
     const a = f < slash ? slashAngle : target;
     g.save();
@@ -1335,6 +1268,8 @@ function render(now: number) {
     glow(e.x, Y + e.y * S - 42, 85, ice + "aa");
   }
   for (const h of [...state.strikes, ...state.foeStrikes]) {
+    if ((h.finisher || h.skill) && h.impact - f > 10 && h.kind !== "zone")
+      continue;
     if (h.motion === "flurry" && (h.impact - f > 6 || f - h.impact > 4))
       continue;
     const col = h.color,
@@ -1345,11 +1280,18 @@ function render(now: number) {
       live = f >= h.impact;
     g.save();
     g.translate(h.x, Y + h.y * S);
+    if (h.motif) drawArt(g, h, visualFrame);
+    if (h.electric) lightning(g, h, visualFrame);
     g.scale(1, S);
     g.rotate(h.a);
     const size = h.radius;
     g.globalAlpha = h.spent ? max(0, min(1, (h.end - visualFrame) / 9)) : 1;
-    if (h.kind === "beam" || h.kind === "dash") {
+    if (h.kind === "thrust") {
+      const tip = size * progress;
+      line(0, 0, size, 0, 6, col + "70");
+      poly(col + "a0", 0, -4, tip - 40, -16, tip, 0, tip - 40, 16, 0, 4);
+      line(0, 0, tip, 0, live ? 6 : 2, ivory);
+    } else if (h.kind === "beam" || h.kind === "dash") {
       line(0, 0, size, 0, live ? 68 : 22, col + (live ? "88" : "55"));
       line(0, 0, size, 0, live ? 17 : 3, ivory);
       line(0, 0, size * progress, 0, 7, col);
@@ -1462,14 +1404,16 @@ function render(now: number) {
       oval(x, y - 43, 65, 64, "#fff3a838");
       oval(x, y - 43, 65, 64, gold, 4);
     }
-    const shieldHP = bad ? state.enemyShield : state.shield,
-      charge = bad ? state.enemyCharge : state.charge;
-    if (shieldHP) {
-      oval(x, y - 45, 65, 65, color + "33");
-      oval(x, y - 45, 65, 65, color, 4);
-      text("+" + shieldHP, x + 59, y - 97, 17, ivory);
+    if (u.shield > 0) {
+      oval(x, y - 49, 62, 68, color + "26");
+      oval(x, y - 49, 62, 68, color, 3);
+      text("Giáp " + u.shield, x, y - 121, 15, ivory);
     }
-    if (bad ? second?.haste : state.haste) oval(x, y, 60, 22, color, 3);
+    if (u.haste) {
+      for (let j = 0; j < 3; j++)
+        oval(x, y - 5 - j * 7, 46 + j * 3, 14, color + "aa", 2);
+    }
+    const charge = bad ? state.enemyCharge : state.charge;
     if (charge) {
       glow(x, y - 50, 85, color + "aa");
       rect(x - 45, y - 134, 90, 7, ink);
@@ -1483,7 +1427,9 @@ function render(now: number) {
     }
     const strikes = bad ? state.foeStrikes : state.strikes;
     const swing = strikes.find(
-      (h) => h.kind === "slash" && h.origin === (bad ? foe : slot),
+      (h) =>
+        (h.kind === "slash" || h.kind === "thrust") &&
+        h.origin === (bad ? foe : slot),
     );
     let lean = pos.lean;
     if (swing) {
@@ -1511,7 +1457,7 @@ function render(now: number) {
       paths[bad ? 1 : 0],
       endTicks,
     );
-    if (useSprites()) lean *= 0.25;
+    lean *= 0.25;
     if (u.flash > 0) g.filter = "brightness(190%)";
     if (stage)
       stage.draw(
@@ -1529,13 +1475,15 @@ function render(now: number) {
       g.save();
       g.translate(x, y);
       g.rotate(lean);
-      if (!useSprites() || !drawFighter(g, actor, 0, 0, pose))
-        fighter(bad ? opponent : own, 0, 0, pos.face, pos.stride, t);
+      if (pose.name === "die")
+        g.globalAlpha = Math.max(0, 1 - pose.progress * 1.8);
+      drawFighter(g, actor, 0, settings.arena ? 7 : 0, pose, fighterScale);
       g.restore();
     }
     g.filter = "none";
-    if (bad && duel) poly(ice, x - 9, y - 118, x + 9, y - 118, x, y - 107);
-    if (!bad) poly(gold, x - 9, y - 118, x + 9, y - 118, x, y - 107);
+    const markY = y - 135 * fighterScale;
+    if (bad && duel) poly(ice, x - 9, markY, x + 9, markY, x, markY + 11);
+    if (!bad) poly(gold, x - 9, markY, x + 9, markY, x, markY + 11);
     if (bad && wind > 0) {
       panel(x - 30, y - 133, 60, 26);
       text("!", x, y - 113, 20, "#ff9d7a");
@@ -1548,6 +1496,13 @@ function render(now: number) {
       y = Y + (b.y - offset.y * (1 - phase)) * S - 28,
       r = b.r;
     glow(x, y, r * 2.8, c + "b0");
+    if (b.gun) {
+      const dx = cos(b.a),
+        dy = sin(b.a) * S;
+      line(x - dx * 52, y - dy * 52, x + dx * 8, y + dy * 8, 10, c);
+      line(x - dx * 20, y - dy * 20, x + dx * 8, y + dy * 8, 4, ivory);
+      continue;
+    }
     for (let j = 5; j >= 0; j--)
       oval(
         x - j * cos(b.a) * 8,
@@ -1565,6 +1520,7 @@ function render(now: number) {
     g.fillRect(v.x - v.vx * lag, v.y - v.vy * lag, size, size);
   }
   impactFX.draw(g);
+  knockouts.draw(g, true);
   g.restore();
   stage?.finish();
   if (state.focus && !ending) {
@@ -1598,18 +1554,14 @@ function render(now: number) {
       hp = bad ? e.hp : p.hp;
     panel(x - 35, 19, 72, 72);
     oval(x, 55, 32, 32, c + "35");
-    if (
-      !useSprites() ||
-      !drawFighter(
-        g,
-        bad ? opponent : own,
-        x,
-        80,
-        { name: "idle", angle: bad ? 2.36 : 0.78, progress: 0 },
-        0.53,
-      )
-    )
-      fighter(bad ? opponent : own, x, 79, PI / 2, 0, 0, 1.35);
+    drawFighter(
+      g,
+      bad ? opponent : own,
+      x,
+      80,
+      { name: "idle", angle: bad ? 2.36 : 0.78, progress: 0 },
+      0.53,
+    );
     let left = bad ? 709 : 112;
     text(
       (duel ? (bad ? "P2 · " : "P1 · ") : "") +
@@ -1665,8 +1617,11 @@ function render(now: number) {
       : notation(path, "J", "K");
   const style = styles[own];
   const signature =
-    keysFor(style.signature) + "  ·  " + style.moves[style.signature].name;
-  let binds = pad ? (ps ? ["L1+□", "L1+△"] : ["LB+X", "LB+Y"]) : ["1", "2"];
+    keysFor(style.signature) +
+    "  ·  " +
+    (style.moves[style.signature].skill?.name ??
+      style.moves[style.signature].name);
+  const binds = pad ? ["←", "→"] : ["1", "2"];
   for (let bad of [false, true]) {
     let hp = bad ? rivals : team,
       ids = bench(hp, bad ? foe : slot);
@@ -1697,7 +1652,7 @@ function render(now: number) {
       gold,
     );
   }
-  if (!active && !online) {
+  if (countdown === -fightBannerMs && !active && !online) {
     panel(383, 508, 514, 72);
     text("Gạt cần trái hoặc nhấn WASD để bắt đầu", 640, 538, 19);
     text(
@@ -1713,14 +1668,14 @@ function render(now: number) {
     );
   }
   if (!duel && f < counterUntil) {
-    let prompts = controller
+    const prompts = controller
       ? ps
-        ? "□  Nhanh      △  Mạnh      ○  "
-        : "X  Nhanh      Y  Mạnh      B  "
-      : "J  Nhanh      K  Mạnh      I  ";
+        ? "□ nhanh     △ mạnh"
+        : "X nhanh     Y mạnh"
+      : "J nhanh     K mạnh";
     panel(344, 518, 592, 98);
     text("✦  PERFECT SWITCH  ✦", 640, 549, 22, gold);
-    text(prompts + specials[own % 3], 640, 582, 21);
+    text(prompts, 640, 582, 21);
     rect(368, 598, 544, 6, "#415165");
     rect(368, 598, (544 * (counterUntil - f)) / 30, 6, gold);
   } else if (!duel && f < until) {
@@ -1728,7 +1683,31 @@ function render(now: number) {
     text(feedback, 640, 560, 22, tint);
     if (detail) text(detail, 640, 586, 16);
   }
-  if (ending) {
+  if (!ending) {
+    for (const [i, u] of [p, e].entries()) {
+      if (!u.hits || f > u.expires) continue;
+      const target = finishRoutes.find((r) => r.startsWith(u.cleanPath));
+      if (!target) continue;
+      const x = i ? 880 : 277,
+        c = i ? ice : gold;
+      panel(x - 96, 122, 192, 35);
+      const symbols =
+        second || controller ? (ps ? ["□", "△"] : ["X", "Y"]) : ["J", "K"];
+      if (u.hits === target.length) text("TẤT SÁT", x, 145, 16, c);
+      else
+        [...target].forEach((k, j) =>
+          text(
+            symbols[k === "L" ? 0 : 1],
+            x - 70 + j * 28,
+            144,
+            16,
+            j < u.hits ? c : j === u.hits ? ivory : "#8398ad",
+          ),
+        );
+      rect(x - 90, 151, 180 * Math.max(0, (u.expires - f) / comboWindow), 2, c);
+    }
+  }
+  if (ending && endTicks > 25) {
     panel(430, 290, 420, 120);
     text(
       duel
@@ -1763,9 +1742,7 @@ function render(now: number) {
       if (!ending && (v.counterUntil > f || v.until > f)) {
         panel(x + 100, 538, 413, 52);
         text(
-          v.counterUntil > f
-            ? "Đổi chuẩn · X nhanh / Y mạnh / B đặc biệt"
-            : v.feedback,
+          v.counterUntil > f ? "Đổi chuẩn · X nhanh / Y mạnh" : v.feedback,
           x + 306,
           570,
           17,
@@ -1782,70 +1759,34 @@ function render(now: number) {
         Math.max(0, (v.ready - f) / 60).toFixed(1) +
         "s";
       text("P" + (i + 1) + "    " + info, x + 15, 639, 16, c, "left");
-      if (v.routeEnd > f) text(v.route, x + 599, 639, 14, ivory, "right");
-      kits[hero].forEach((k, j) => {
-        const left = x + 9 + j * 100,
-          wait = v.cooldowns[j] - f;
-        panel(left, 648, 95, 52, wait > 0 ? "#132438" : "#254659");
-        text(
-          ["B", "RT+X", "RT+Y", "RT+B", "RT+RB", "RT+LB"][j],
-          left + 47,
-          667,
-          14,
-          c,
+      if (v.routeEnd > f) {
+        const label = v.route.replace(/^[LH](?: › [LH])*(?=  ·)/, (key) =>
+          key.replaceAll(" › ", "").replaceAll("L", "X").replaceAll("H", "Y"),
         );
-        text(
-          wait > 0 ? (wait / 60).toFixed(1) + "s" : k.name,
-          left + 47,
-          688,
-          k.name.length > 10 ? 11 : 13,
-          ivory,
-        );
-      });
+        text(label, x + 599, 639, 14, ivory, "right");
+      }
+      text("X nhẹ    Y nặng    RB đỡ    A né", x + 16, 683, 16, ivory, "left");
+      text(
+        v.pendingSkill
+          ? "Dừng · " + v.pendingSkill
+          : notation(styles[hero].signature),
+        x + 599,
+        683,
+        16,
+        c,
+        "right",
+      );
     }
     return;
   }
-  const btn = controller
-    ? ps
-      ? ["○", "R2+□", "R2+△", "R2+○", "R2+R1", "R2+L1"]
-      : ["B", "RT+X", "RT+Y", "RT+B", "RT+RB", "RT+LB"]
-    : ["Q", "U", "O", "Z", "C", "V"];
-  const mod = controller && pad?.buttons[7]?.pressed;
   const color = colors[own];
-  panel(15, 612, 1250, 102);
-  kits[own].forEach((k, i) => {
-    const x = 26 + i * 205,
-      remaining = max(0, (state.cooldowns[i] - f) / 60);
-    const glowKey = mod ? i > 0 : i === 0;
-    panel(
-      x,
-      622,
-      195,
-      51,
-      remaining ? "#192a39" : glowKey ? "#315065" : "#1d3549",
-    );
-    text(btn[i], x + 35, 652, 16, remaining ? "#a2b4c1" : gold);
-    text(
-      remaining ? remaining.toFixed(1) + "s" : k.name,
-      x + 127,
-      652,
-      k.name.length > 11 ? 15 : 17,
-      remaining ? ivory : color,
-    );
-    rect(
-      x + 7,
-      666,
-      181 * max(0, 1 - remaining / (settings.quick ? 1 : k.cooldown)),
-      3,
-      remaining ? "#7596aa" : color,
-    );
-  });
+  panel(15, 651, 1250, 60);
   const base = controller
     ? ps
       ? "□ nhẹ   △ nặng   ✕ né   R1 đỡ   L2 khóa"
       : "X nhẹ   Y nặng   A né   RB đỡ   LT khóa"
     : "J nhẹ   K nặng   Space né   E đỡ   Shift khóa";
-  text(base, 38, 699, 16, ivory, "left");
+  text(base, 38, 687, 16, ivory, "left");
   text(
     [
       lock ? "Đã khóa" : "",
@@ -1856,26 +1797,32 @@ function render(now: number) {
       .filter(Boolean)
       .join("   ·   "),
     665,
-    699,
+    687,
     16,
     gold,
   );
   text(
     (pad ? "Tay cầm ✓" : "Chờ tay cầm") + "   ·   P / Start",
     1230,
-    699,
+    687,
     16,
     pad ? ice : ivory,
     "right",
   );
   if (state.routeEnd > f && f >= counterUntil && !ending) {
-    panel(449, 82, 254, 40);
+    panel(424, 82, 304, 40);
     const title = state.route.replace(/^[LH](?: › [LH])*(?=  ·)/, (key) =>
-      keysFor(key.replaceAll(" › ", "")),
+      keysFor(key.replaceAll(" › ", "")).replaceAll(" → ", " "),
     );
-    text(title, 576, 107, title.length > 22 ? 13 : 15, color);
+    text(
+      title,
+      576,
+      107,
+      title.length > 34 ? 11 : title.length > 22 ? 13 : 15,
+      color,
+    );
     if (state.chainEnd > f)
-      rect(460, 116, (232 * (state.chainEnd - f)) / 38, 3, gold);
+      rect(460, 116, (232 * (state.chainEnd - f)) / comboWindow, 3, gold);
   }
   if (
     !online &&
@@ -1885,14 +1832,51 @@ function render(now: number) {
     f >= until &&
     f >= counterUntil
   ) {
-    const next = state.path
-      ? ["L", "H"]
-          .map((k) => keysFor(k) + "  " + style.moves[state.path + k].name)
-          .join("     /     ")
-      : signature;
-    panel(408, 553, 464, 43);
-    text(next, 640, 580, 17, state.path ? gold : ice);
+    const next = state.pendingSkill
+      ? "Dừng để ra " + state.pendingSkill
+      : state.path
+        ? ["L", "H"]
+            .filter((k) => style.moves[state.path + k])
+            .map(
+              (k) =>
+                keysFor(k) +
+                "  " +
+                (style.moves[state.path + k].skill?.name ??
+                  style.moves[state.path + k].name),
+            )
+            .join("     /     ")
+        : signature;
+    panel(353, 553, 574, 43);
+    text(next, 640, 580, next.length > 46 ? 14 : 17, state.path ? gold : ice);
   }
+}
+function drawCountdown() {
+  const waiting = countdown > 0;
+  const progress = waiting
+    ? ((introMs - countdown) % 1000) / 1000
+    : -countdown / fightBannerMs;
+  const pulse = 1 + 0.22 * (1 - min(1, progress * 4)) ** 3;
+  g.save();
+  g.translate(640, 220);
+  g.scale(pulse, pulse);
+  if (!waiting) g.globalAlpha = min(1, (1 - progress) * 2);
+  g.shadowColor = "#07101f";
+  g.shadowBlur = 10;
+  const label = waiting ? String(Math.ceil(countdown / 1000)) : "ĐẤU!";
+  g.font = "900 " + (waiting ? 100 : 68) + "px system-ui";
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.lineJoin = "round";
+  g.lineWidth = 9;
+  g.strokeStyle = "#27180e";
+  g.strokeText(label, 0, 0);
+  g.shadowBlur = 0;
+  const fill = g.createLinearGradient(0, -32, 0, 32);
+  fill.addColorStop(0, "#fffdeb");
+  fill.addColorStop(1, "#ffb33c");
+  g.fillStyle = fill;
+  g.fillText(label, 0, 0);
+  g.restore();
 }
 let endTicks = 0;
 let last = performance.now(),
@@ -1900,7 +1884,11 @@ let last = performance.now(),
 function frame(now: number) {
   const elapsed = max(0, min(0.1, (now - last) / 1000));
   if (online || (!menu.open && !$("#history").hasAttribute("open"))) {
+    // Only physics uses the capped delta. A slow frame must not extend the intro.
+    if (countdown > -fightBannerMs)
+      countdown = max(-fightBannerMs, countdown - max(0, now - last));
     impactFX.update(elapsed);
+    knockouts.update(elapsed);
     if (!state.ending && !(state.impact && stopTicks[state.impact.weight]))
       animationTime += elapsed;
   }
@@ -1912,6 +1900,7 @@ function frame(now: number) {
     acc -= 1 / 60;
   }
   render(performance.now());
+  if (countdown > -fightBannerMs) drawCountdown();
   requestAnimationFrame(frame);
 }
 
@@ -1924,6 +1913,22 @@ export async function start(
   notify = setStatus;
   match = selection;
   if (match) {
+    settings.arena = match.arena;
+    fighterScale = 1.22;
+    const painting = await loadArena(match.arena);
+    bg.width = 1280;
+    bg.height = 720;
+    const floor = bg.getContext("2d")!;
+    floor.drawImage(painting, 0, 0, 1280, 720);
+    // Keep weapon trails and telegraphs legible over bright stone and lava.
+    const shade = floor.createLinearGradient(0, 0, 0, 720);
+    shade.addColorStop(0, "#07132299");
+    shade.addColorStop(0.25, "#07132219");
+    shade.addColorStop(0.5, "#07132245");
+    shade.addColorStop(0.85, "#07132221");
+    shade.addColorStop(1, "#071322aa");
+    floor.fillStyle = shade;
+    floor.fillRect(0, 0, 1280, 720);
     const pads = controllers();
     usingPad = match.pads.length > 0;
     old =
@@ -1934,31 +1939,34 @@ export async function start(
       pads
         .find((p) => p.index === match!.pads[1])
         ?.buttons.map((b) => b.pressed) ?? [];
-    if (match.teams.flat().some((id) => id >= 6)) {
-      skin.value = "sprites";
-      skin.disabled = true;
-    }
+    paths[0].length = paths[1].length = 0;
     reset();
   }
-  void loadFighters().catch((err) => {
-    console.warn("Không tải được nhân vật 8 hướng", err);
-    skin.value = "classic";
-    skin.options[0].disabled = true;
-    skin.options[0].text = "8 hướng · Lỗi tải";
-  });
+  await loadLegends(match?.teams.flat() ?? [0, 1, 2, 3, 4, 5]);
   stage = await initStage(
     bg,
     canvas,
     (context, id, angle, step, time, flash, pose) => {
       const before = g;
       g = context;
+      g.save();
+      if (pose.name === "die")
+        g.globalAlpha = Math.max(0, 1 - pose.progress * 1.8);
       if (flash) g.filter = "brightness(190%)";
-      if (!useSprites() || !drawFighter(g, id, 160, 170, pose))
-        fighter(id, 160, 170, angle, step, time);
+      if (settings.arena) {
+        g.shadowColor = "#08111c";
+        g.shadowBlur = 2;
+        g.shadowOffsetY = 1;
+      }
+      drawFighter(g, id, 160, settings.arena ? 176 : 170, pose);
       g.filter = "none";
+      g.restore();
       g = before;
     },
+    fighterScale,
   );
+  last = performance.now();
+  acc = 0;
   requestAnimationFrame(frame);
   if (online) {
     try {
@@ -2001,16 +2009,17 @@ export async function start(
     const update = () =>
       notify(
         [
-          duel ? "P1 vàng · P2 xanh · Đối kháng trên cùng máy" : "Offline",
+          arenas.find((a) => a.id === settings.arena)?.name,
+          duel ? "P1 vàng · P2 xanh" : "Offline",
           immortal.checked ? "Máu vô hạn" : "",
           fast.checked ? "Hồi đổi 1 giây" : "",
-          quick.checked ? "Chiêu hồi 1 giây" : "",
+
           "P / Start · Tùy chỉnh",
         ]
           .filter(Boolean)
           .join("  ·  "),
       );
-    quick.onchange = fast.onchange = immortal.onchange = update;
+    fast.onchange = immortal.onchange = update;
     update();
   }
 }

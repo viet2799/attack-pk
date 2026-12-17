@@ -1,6 +1,6 @@
 # Vân Đài 3v3
 
-[Tổng kết tính năng, kiến trúc và kiểm thử](docs/tong-ket.md) · [Tra cứu 30 combo và 36 kỹ năng](docs/chien-dau.md)
+[Tổng kết tính năng, kiến trúc và kiểm thử](docs/tong-ket.md) · [Sổ tay 36 tướng, combo và tất sát](docs/so-tay-tuong.md)
 
 ## Chạy project
 
@@ -61,13 +61,25 @@ Chạy `./run-project --offline` và mở [Đấu máy](http://127.0.0.1:5173/?p
 
 - Khi đấu máy, chọn bằng chuột hoặc phím mũi tên và Space, rồi nhấn Enter. Máy bốc ngẫu nhiên ba tướng khi vào trận.
 - Khi chơi hai người, nhấn một nút trên mỗi tay cầm để trình duyệt nhận thiết bị. P1 màu vàng, P2 màu xanh. Dùng cần trái hoặc D-pad để di chuyển, A chọn hoặc bỏ, B hoàn tác lựa chọn cuối. Nhấn Start khi cả hai đã chọn đủ. Nếu mất kết nối, trận sẽ tạm dừng. Cắm lại và nhấn Start.
-- Sau trận, A đấu lại với hai đội cũ, B trở về chọn đội. Khi đang đấu có thể nhấn Start rồi B để chọn lại.
-- Vịt Kiếm, Vịt Dao và Vịt Súng có combo riêng, dùng lần lượt bộ kỹ năng của Lôi Miêu, Thạch Nham và Thủy Giáp. Ảnh DuckWarriorPack chỉ có góc ngang. Mũi tên dưới chân biểu thị hướng ngắm thực tế.
+- Khi chọn sân, dùng cần trái hoặc D-pad trái/phải để xem trước, A hoặc Start để chốt, Y để chọn ngẫu nhiên và B để hủy. Trên bàn phím dùng ←/→, Enter, Y và Esc.
+- Khi chơi hai người, mỗi bên chốt một sân. Nếu chọn khác nhau, trò chơi bốc thăm với xác suất 50% cho mỗi bên. Sau màn VS, hai đội chờ đếm ngược 3 giây. Khi hiện “ĐẤU!”, trận bắt đầu ngay cả khi chưa gạt cần. Hiệu ứng môi trường chỉ dùng để trang trí.
+- Sau trận, A đấu lại với hai đội và sân cũ, B trở về chọn đội. Khi đang đấu có thể nhấn Start rồi B để chọn lại.
+- Mũi tên dưới chân biểu thị hướng ngắm thực tế.
 - Đấu hai người dùng luật PvP, có hit stop chung và tắt làm chậm sau né hoàn hảo. Các bài tập và phòng online vẫn dùng đội hình gốc.
+
+### Tướng và tất sát
+
+Cả 36 tướng dùng hai nút đánh. L là nhẹ (X hoặc J), H là nặng (Y hoặc K). Mỗi tướng có 18 chuỗi cơ bản và một chuỗi sở trường. Bấm nhẹ 1–3 lần rồi nặng 1–3 lần hoặc ngược lại. Ví dụ LH, LLH, HHLL.
+
+- Mỗi tướng có 6 chiêu gốc và 12 biến thể cho 18 combo cơ bản. Nếu chuỗi sở trường nằm ngoài bảng này, tướng có thêm một biến thể. Không cần bấm nút chiêu riêng.
+- Với Hồng Liên, bấm J K rồi dừng để bắn Hỏa tiễn khi đòn cuối trúng. Nếu bấm thêm K trong lúc nối đòn, chỉ biến thể Liên kích được tung. Né, đỡ hoặc đổi người trước lúc tung chiêu sẽ hủy chiêu đang chờ.
+- Tất sát tự nối sau khi trúng đủ **LLLHHH** hoặc **HHHLLL** trên cùng một đối thủ. Đòn nhiều nhịp chỉ tính một lần. Tất sát gây thêm tối đa 30 sát thương, có thể bị đỡ, né hoặc ngắt.
+- Đánh hụt, bị chặn, bị đánh trúng, đổi tướng, đổi mục tiêu, né, đỡ hoặc tích lực làm mất chuỗi. Có thể bấm đón một đòn trong lúc chờ hồi động tác. Xem các phím còn lại bên dưới thanh máu.
+- Khi một tướng bị hạ, game chọn ngẫu nhiên một trong bảy hiệu ứng gồm lửa nổ, khói, băng vỡ, xoáy tím, điểm ảnh tan, tia sáng và cánh hoa. Hiệu ứng tiếp tục khi đồng đội vào thay.
 
 ## Tập offline
 
-Khi chưa chạy pnpm dev, chỉ cần `pnpm web` để chạy Vite mà không cần Docker, API hay game server. Các bài tập có máu vô hạn và hồi đổi một giây. Trong sân Combo, hai quái đứng gần nhau và hồi chiêu trong một giây. Chọn đội tại P / Start → Đội của bạn.
+Khi chưa chạy pnpm dev, chỉ cần `pnpm web` để chạy Vite mà không cần Docker, API hay game server. Các bài tập có máu vô hạn và hồi đổi một giây. Trong sân Combo, hai quái đứng gần nhau. Chọn đội tại P / Start → Đội của bạn.
 
 - http://127.0.0.1:5173/?practice=combo
 - http://127.0.0.1:5173/?practice=combo&team=2
@@ -80,26 +92,26 @@ Khi chưa chạy pnpm dev, chỉ cần `pnpm web` để chạy Vite mà không c
 | Di chuyển, ngắm | Cần trái, cần phải | WASD, chuột |
 | Khóa giữ, khóa bật/tắt | LT, R3 | Shift, L |
 | Nhẹ, nặng (giữ 0,5 giây để tích lực) | X, Y | J, K |
-| Chiêu 1 | B | Q |
-| Chiêu 2–6 | Giữ RT rồi bấm X, Y, B, RB, LB tương ứng | U, O, Z, C, V |
-| Bắn thường | — | H hoặc chuột trái |
 | Né, đỡ | A, RB | Space, E |
-| Đổi dự bị | D-pad trái/phải hoặc LB + X/Y | 1, 2 |
-| Phản công nhanh, mạnh, đặc trưng | Nhấn mới X, Y, B | J, K, I |
+| Đổi dự bị | D-pad trái/phải | 1, 2 |
+| Phản công nhanh, mạnh | Nhấn mới X, Y | J, K |
 | Menu | Start | P hoặc Esc |
 
-Mỗi nhân vật có 5 cách kết thúc chuỗi. Nhấn X để đánh nhẹ, nhấn rồi nhả Y để đánh nặng. Trên bàn phím dùng J và K, trên PlayStation dùng □ và △. Giữ Y ít nhất 0,5 giây để tích lực và kết thúc chuỗi. Mỗi lần ra đòn có 38 tick để nối tiếp. Mở P / Start → Combo 6 nhân vật để xem đầy đủ. Sân Combo hiển thị hai lựa chọn tiếp theo khi đang nối đòn.
+Mỗi nhân vật có nhiều nhánh kết thúc chuỗi. Nhấn X để đánh nhẹ, nhấn rồi nhả Y để đánh nặng. Trên bàn phím dùng J và K, trên PlayStation dùng □ và △. Giữ Y ít nhất 0,5 giây để tích lực và kết thúc chuỗi. Cửa sổ nối đòn tối đa 38 tick. Khi đòn cuối đã trúng và còn nhánh dài hơn, hãy bấm tiếp trong lúc đánh hoặc trong 8 tick sau động tác để nối tiếp. Mở P / Start → Combo 36 nhân vật để xem đầy đủ. Sân Combo hiện tên chiêu sắp tung khi dừng nối đòn.
 
-| Nhân vật | Chuỗi sở trường | Đòn cuối |
+| Nhân vật | Chuỗi sở trường | Động tác trước chiêu kết |
 | --- | --- | --- |
-| Hỏa Ly | X X X Y | Xoay người đẩy lùi |
-| Lôi Miêu | X X Y X | Hất tung rồi đấm liên hoàn 4 lần |
-| Diệp Linh | X Y X | Hút máu |
-| Thủy Giáp | Y X X | Đẩy lùi bằng sóng tầm xa |
-| Thạch Nham | Y X Y | Nện đất phá thủ |
-| Nguyệt Long | X Y Y X | Đấm thẳng phá thủ |
+| Hồng Liên | X X X Y | Sen lửa nở |
+| Thiên Kiếm | X X Y X | Kim quang nhất trảm |
+| Mộc Linh | X Y X | Hoa ăn hồn |
+| Hải Nguyệt | Y X X | Triều rút |
+| Thiết Trảo | Y X Y | Vồ mồi |
+| Huyết Ảnh | X Y Y X | Đoạt phách |
+| Phong Kiếm | X X Y | Phong lôi đoạn |
+| Nhật Thương | Y Y | Xuyên nhật |
+| Tinh Cơ | X X X | Liên tinh |
 
-Nhấn né hoặc đỡ để bỏ hàng chờ. Giữ RT trước khi bấm nút chiêu. Sau Perfect Switch, X/Y/B ưu tiên phản công.
+Nhấn né hoặc đỡ để bỏ hàng chờ. Sau Perfect Switch, X/Y ưu tiên phản công.
 
 Nhấn một nút tay cầm khi tab game đang được chọn. Phòng thủ và đổi chuẩn có cửa sổ 9 tick, né chuẩn 11 tick, phản công sau đổi 30 tick. Mỗi giây mô phỏng có 60 tick. Chế độ tập có thể chỉnh vùng chết và cách di chuyển khi khóa.
 
@@ -125,37 +137,23 @@ Mở [Đấu bot](http://127.0.0.1:5173/?practice=bot), nhấn Start hoặc P v�
 
 | Mức | Trễ quan sát | Cách đánh |
 | --- | --- | --- |
-| Dễ | 22 tick | Di chuyển chậm, ít đỡ, ngắm thẳng, chờ ít nhất 10 giây trước khi dùng chiêu 6 |
-| Khó | 12 tick | Bắn đón đầu, nối combo và đổi quái khi yếu |
+| Dễ | 22 tick | Di chuyển chậm, ít đỡ, ngắm thẳng |
+| Khó | 12 tick | Giữ khoảng cách, nối combo và đổi quái khi yếu |
 | Cực khó | 7 tick | Phòng thủ thường xuyên, ép sát sau cú né và canh đổi phản công |
 
 Cả ba mức dùng chung luật sát thương và hồi chiêu. Bot Thường cũ nằm trong bài Tập hỗn hợp.
 
 Gạt cần trái và bấm A (Xbox), ✕ (PlayStation) hoặc Space. Có thể chỉnh nhẹ hướng ở cuối cú né và bấm đón trước tối đa 100 ms khi sắp hồi. Vòng xanh báo né chuẩn. Vào http://127.0.0.1:5173/?practice=shots để tập với đạn thẳng.
 
-Chạy `pnpm exec tsx scripts/measure.ts` để so sánh ba mức bot với các kịch bản đứng yên, bắn liên tục và di chuyển ngang khi bắn. Mỗi kịch bản chạy 8 trận, tối đa 60 giây mỗi trận.
+Chạy `pnpm exec tsx scripts/measure.ts` để so sánh ba mức bot với các kịch bản đứng yên, đánh nhẹ liên tục và di chuyển ngang khi đánh nhẹ. Mỗi kịch bản chạy 8 trận, tối đa 60 giây mỗi trận.
 
-Trong đấu bot và tập offline, Perfect Dodge làm đối thủ và đạn địch chậm còn 25% tốc độ rồi trở lại bình thường trong tổng cộng 0,4 giây. Vòng xanh đếm ngược thời gian phản công. Bấm đánh nhẹ, đánh nặng hoặc chiêu đã hồi để ngắt cú né ngay. Hiệu ứng chậm có thời gian hồi riêng 1,5 giây. Né chuẩn liên tiếp vẫn hồi né và cho đòn kế tiếp thêm 20% sát thương. PvP giữ tốc độ cũ.
+Trong đấu bot và tập offline, Perfect Dodge làm đối thủ và đạn địch chậm còn 25% tốc độ rồi trở lại bình thường trong tổng cộng 0,4 giây. Vòng xanh đếm ngược thời gian phản công. Bấm đánh nhẹ hoặc đánh nặng để ngắt cú né ngay. Hiệu ứng chậm có thời gian hồi riêng 1,5 giây. Né chuẩn liên tiếp vẫn hồi né và cho đòn kế tiếp thêm 20% sát thương. PvP giữ tốc độ cũ.
 
-## Nhân vật 8 hướng
+## Hoạt ảnh nhân vật
 
-Mở [sân Combo](http://127.0.0.1:5173/?practice=combo) để thử các động tác. Trong menu P / Start, mục Nhân vật cho phép đổi giữa Võ đài 8 hướng và Linh thú gốc ngay trong trận. Nhấn LB hoặc RB khi menu đang mở để đổi bộ hình. Lựa chọn được lưu trên trình duyệt và chỉ ảnh hưởng phần hiển thị.
+Cả 36 tướng dùng ảnh WebP từ bộ Animated 2D Characters v1.0. Mỗi tướng có một ảnh chân dung và một bảng 80 khung tại `apps/web/public/fighters/legends`. Hình nhân vật quay trái hoặc phải theo hướng ngắm. Di chuyển và vùng trúng đòn dùng góc thực tế.
 
-| Mẫu | Đội 1 | Đội 2 (đổi màu) | Né |
-| --- | --- | --- | --- |
-| Hiệp sĩ | Hỏa Ly | Thạch Nham | Trượt |
-| Võ sĩ | Lôi Miêu | Nguyệt Long | Lăn |
-| Pháp sư | Diệp Linh | Thủy Giáp | Lăn |
-
-Dùng chung một số động tác cho các chiêu khác nhau. Pháp sư phối hợp đòn quét và tung phép theo từng chuỗi. Võ sĩ dùng cú móc tay khi bắn chiêu. Hiệp sĩ có bộ bước ngang và lùi riêng. Hai mẫu còn lại dùng chuyển động chạy theo hướng nhìn khi khóa mục tiêu.
-
-Ba bộ miễn phí của [Hormelz](https://hormelz.itch.io/) theo [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) được đóng gói tại `apps/web/public/fighters`. Không cần tải thêm khi chạy game.
-
-- [8 Directional Knight](https://hormelz.itch.io/8-directional-knight) — Knight-Only, Basic, Advanced Combat và Extra Movement.
-- [8 Directional Businessman](https://hormelz.itch.io/8-directional-2d-businessman-character).
-- [8 Directional 2DHD Character](https://hormelz.itch.io/8-directional-char).
-
-Mỗi tệp JSON ánh xạ tên động tác sang 8 dãy khung, bắt đầu từ phải và quay theo chiều kim đồng hồ. Mỗi khung lưu [x, y, rộng, cao, lệch X, lệch Y] trong ảnh PNG cùng tên, tính độ lệch từ điểm đặt chân.
+Tra [sổ tay tướng](docs/so-tay-tuong.md) để xem chiêu kết, sát thương và tất sát. Chạy `pnpm exec tsx scripts/guide.ts` để cập nhật sổ tay sau khi sửa dữ liệu.
 
 ### Hiệu ứng trúng đòn và hit stop
 

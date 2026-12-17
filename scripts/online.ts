@@ -27,13 +27,18 @@ try {
   await wait(() => left?.foe === 1 && right?.slot === 1);
   a.send("input", { ...neutral, light: true, lock: true });
   await wait(() => left?.chain === 1 && (right?.f ?? 0) > 34);
-  b.send("input", { ...neutral, skill: 5 });
-  await wait(() => !!right?.shield && !!left?.enemyShield);
-  a.send("input", { ...neutral, skill: 1, lock: true });
-  await wait(() => !!left?.cooldowns[0]);
+  b.send("input", { ...neutral, block: true });
+  await wait(() => !!right?.guard && !!left?.enemyGuard);
   timer = setInterval(
-    () => a.send("input", { ...neutral, shoot: true, lock: true }),
-    70,
+    () =>
+      a.send("input", {
+        ...neutral,
+        heavy: true,
+        lock: true,
+        x: 1,
+        orbit: false,
+      }),
+    250,
   );
   await wait(() => left?.ending === 1 && right?.ending === -1);
   assert.deepEqual(left!.rivals, [0, 0, 0]);

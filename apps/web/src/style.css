@@ -151,7 +151,7 @@ main canvas {
 }
 .lineup button {
   text-align: left;
-  padding: 1.2cqw;
+  padding: 0.8cqw;
   font-size: 1.36cqw;
   font-weight: 600;
 }
@@ -167,17 +167,17 @@ main canvas {
 }
 .cards {
   display: grid;
-  width: 49%;
+  width: 53%;
   height: 100%;
-  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
-  gap: 0.65cqw;
+  grid-template: repeat(6, 1fr) / repeat(6, 1fr);
+  gap: 0.36cqw;
 }
 .cards button {
   display: flex;
   align-items: center;
   justify-content: end;
   flex-direction: column;
-  padding: 0.7cqw;
+  padding: 0.12cqw;
   background: radial-gradient(
     ellipse at 50% 65%,
     color-mix(in srgb, var(--color) 20%, #132a3d),
@@ -187,12 +187,12 @@ main canvas {
 .cards canvas {
   position: absolute;
   top: 0;
-  height: 70%;
+  height: 78%;
   width: auto;
   pointer-events: none;
 }
 .cards strong {
-  font-size: 1.36cqw;
+  font-size: 0.97cqw;
   letter-spacing: 0;
   color: var(--color);
 }
@@ -211,7 +211,7 @@ main canvas {
 .cursor,
 .badge {
   position: absolute;
-  top: 0.55cqw;
+  top: 0.16cqw;
   font-size: 1.1cqw;
   font-weight: 800;
   color: #0e1a25;
@@ -221,11 +221,42 @@ main canvas {
 }
 .badge {
   top: auto;
-  bottom: 0.6cqw;
+  bottom: 1.4cqw;
 }
 .cards .s0 {
-  left: 0.55cqw;
+  left: 0.1cqw;
 }
 .cards .s1 {
-  right: 0.55cqw;
+  right: 0.1cqw;
+}
+.preview,
+.mystery {
+  display: grid;
+  place-items: center;
+  position: relative;
+  height: 16cqw;
+  background: radial-gradient(
+    ellipse closest-side,
+    color-mix(in srgb, var(--team) 14%, transparent),
+    transparent
+  );
+}
+.preview canvas {
+  width: auto;
+  height: 10.4cqw;
+  position: relative;
+  cursor: default;
+}
+.preview b {
+  font-size: 1.5cqw;
+}
+.preview small {
+  text-align: center;
+  line-height: 1.35;
+  font-size: 1cqw;
+}
+.mystery {
+  font-size: 8cqw;
+  color: var(--team);
+  font-weight: 800;
 }

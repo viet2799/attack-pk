@@ -27,8 +27,8 @@ export class HitStop {
       const queue = (this.queues[i] ??= []);
       if (!stopped && !queue.length) return input;
       const defense = input.dodge || input.block || input.request >= 0;
-      const attack = input.light || input.heavy || input.skill || input.choice;
-      if (defense || attack || (input.shoot && !queue.at(-1)?.shoot)) {
+      const attack = input.light || input.heavy || input.choice;
+      if (defense || attack) {
         if (defense) queue.length = 0;
         if (queue.length < 4) queue.push(input);
       }

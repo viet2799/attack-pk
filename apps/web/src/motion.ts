@@ -10,6 +10,12 @@ function turn(a: number, b: number) {
   return atan2(sin(b - a), cos(b - a));
 }
 
+// Before the first input there is no previous tick to interpolate from.
+// Negative time would make an unset launchEnd (0) look like a knock-up.
+export function renderFrame(tick: number, phase: number, interval: number) {
+  return max(0, tick - (1 - phase) * interval);
+}
+
 // Copy the mutable simulation values once per tick. Never feed a drawn pose back into collision.
 export function record(path: Pose[], u: Unit, id: number, f: number) {
   let prev = path.at(-1);

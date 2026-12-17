@@ -1,9 +1,23 @@
+import { floorOf } from "./floor";
+import type { ArenaId } from "@vd/game-data";
 import { stopTicks, type Impact, type Weight } from "./hitstop";
 export * from "./hitstop";
 import { createRival, type Difficulty } from "./rival";
 export { difficulties, type Difficulty } from "./rival";
 import { covers, type Strike } from "./strikes";
-import { defaultTeams, kits, styles, continues } from "@vd/game-data";
+import {
+  closeWeapon,
+  weaponOf,
+  rangedAttack,
+  finishers,
+  poseFor,
+  finishRoutes,
+  comboWindow,
+  type ComboSkill,
+  defaultTeams,
+  styles,
+  continues,
+} from "@vd/game-data";
 import {
   fire,
   ice,
@@ -12,7 +26,6 @@ import {
   ink,
   names,
   colors,
-  specials,
   bench,
   Y,
   S,
@@ -36,8 +49,29 @@ const unit = (x: number, y: number) => ({
   x,
   y,
   hp: 100,
+  shield: 0,
+  shieldUntil: 0,
+  haste: 0,
+  hasteUntil: 0,
+  hits: 0,
+  cleanPath: "",
+  expires: 0,
+  ko: null as null | {
+    tick: number;
+    x: number;
+    y: number;
+    id: number;
+    face: number;
+    effect: number;
+  },
   action: "idle" as Action,
   actionAt: -999,
+  cue: null as null | {
+    frames: number;
+    contact: number;
+    impact: number;
+    ticks: number;
+  },
   combo: "",
   actionFace: 0,
   face: x < 640 ? 0 : PI,
@@ -57,7 +91,12 @@ type Bullet = {
   bad: boolean;
   s: number;
   r: number;
+  gun?: boolean;
   damage: number;
+  push?: number;
+  breakGuard?: boolean;
+  drain?: boolean;
+  origin?: number;
   reflect: boolean;
   color: string;
 };
@@ -66,7 +105,8 @@ export type Settings = {
   bot: number;
   immortal: boolean;
   fast: boolean;
-  quick?: boolean;
+  approachDummy?: boolean;
+  arena?: ArenaId;
 };
 export const normal: Settings = { bot: 0, immortal: false, fast: false };
 // Real-time ticks stay synchronized for collision, input and network snapshots.
@@ -94,8 +134,14 @@ export function createSide(
     rumble = 0,
     disabled = 0;
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  let p = unit(400, 0),
-    e = unit(880, 0),
+  const platform = floorOf(settings.arena);
+  const center = platform?.center ?? { x: 640, y: 0 };
+  const distanceFromCenter =
+    settings.arena === "sky" ? 179 : settings.arena === "grove" ? 182 : 240;
+  const offset =
+    side === 1 && online ? -distanceFromCenter : distanceFromCenter;
+  let p = unit(center.x - offset, center.y),
+    e = unit(center.x + offset, center.y),
     active = false,
     lock = false,
     toggle = false,
@@ -148,11 +194,6 @@ export function createSide(
     slash = 0,
     slashAngle = 0;
 
-  if (side === 1 && online) {
-    p = unit(880, 0);
-    e = unit(400, 0);
-  }
-  const cooldowns = team.map(() => Array<number>(6).fill(0));
   let path = "",
     chain = 0,
     chainEnd = 0,
@@ -161,13 +202,8 @@ export function createSide(
     route = "",
     routeEnd = 0;
   const buffer: { key: string; expires: number }[] = [];
-  let shield = 0,
-    shieldEnd = 0,
-    haste = 0,
-    hasteEnd = 0;
   let strikes: Strike[] = [],
     foeStrikes: Strike[] = [],
-    enemyShield = 0,
     enemyCharge = 0;
   let impact: Impact | null = null;
   function contact(
@@ -184,7 +220,19 @@ export function createSide(
   const roster = teams[side],
     enemies = teams[1 - side];
   const current = () => roster[slot];
+  let pending: ComboSkill | undefined;
+  let release: { beats: number[]; fire: () => void } | undefined;
+  let brokenSwing = false;
+  let lunge = 0,
+    lungeAngle = 0;
+  function resetStreak() {
+    p.hits = p.expires = 0;
+    p.cleanPath = "";
+  }
   function cancelChain() {
+    resetStreak();
+    pending = undefined;
+    lunge = 0;
     path = "";
     chain = 0;
     chainEnd = 0;
@@ -229,15 +277,32 @@ export function createSide(
       origin: slot,
       weight,
       motion:
-        kind === "slash" ? styles[current()].moves[p.combo]?.motion : undefined,
+        kind === "slash"
+          ? weaponOf(current()) === "power"
+            ? "punch"
+            : styles[current()].moves[p.combo]?.motion
+          : undefined,
     });
   }
   // Animation cues describe accepted actions, including attacks that miss.
+
   function animate(u: typeof p, action: Action, facing = u.face) {
-    if (u === p && u.combo) {
+    if (u === p) {
+      pending = undefined;
+      release = undefined;
       // An interrupted windup cannot leave delayed contact frames behind.
-      strikes = strikes.filter((h) => h.kind !== "slash" || h.spent);
+      strikes = strikes.filter(
+        (h) =>
+          !(
+            h.kind === "slash" ||
+            h.kind === "thrust" ||
+            (h.skill && !["zone", "trap"].includes(h.kind)) ||
+            h.basic ||
+            h.finisher
+          ) || h.spent,
+      );
     }
+    u.cue = null;
     u.combo = "";
     u.action = action;
     u.actionFace = facing;
@@ -247,19 +312,26 @@ export function createSide(
     const style = styles[current()];
     const key = heavy ? "H" : "L";
     const sequence = style.moves[path + key] ? path + key : key;
+    if (sequence.length === 1 || charged) resetStreak();
     const move = style.moves[sequence],
       finish = charged || !continues(style, sequence);
     animate(p, move.clip);
     p.combo = sequence;
+    if (p.hits) p.expires = f + comboWindow;
     route =
       sequence.split("").join(" › ") +
       "  ·  " +
       (charged ? "Tích lực" : move.name);
     routeEnd = f + 43;
-    const step = min(heavy ? 38 : 23, max(0, hypot(e.x - p.x, e.y - p.y) - 75));
-    p.x += cos(p.face) * step;
-    p.y += sin(p.face) * step;
-    boundary(p);
+    brokenSwing = false;
+    const melee = closeWeapon(current());
+    const sixth =
+      !charged && finishRoutes.includes(sequence) ? move.skill : undefined;
+    const distance = max(0, hypot(e.x - p.x, e.y - p.y) - 75);
+    lunge = melee ? min(heavy ? 66 : 102, distance) : 0;
+    if (sixth?.kind === "dash") lunge = min(sixth.range, distance);
+    lungeAngle = p.face;
+
     const total = round(
       (move.power + (charged ? 10 : 0)) * (bonus > f ? 1.2 : 1),
     );
@@ -269,7 +341,11 @@ export function createSide(
         floor(total / move.hits.length) +
         (i < total % move.hits.length ? 1 : 0);
       strike(
-        current() === 8 ? "beam" : "slash",
+        rangedAttack(current())
+          ? "beam"
+          : weaponOf(current()) === "pole" && move.clip === "light"
+            ? "thrust"
+            : "slash",
         power,
         move.range,
         delay,
@@ -279,92 +355,203 @@ export function createSide(
         move.effect === "drain",
         !last ? "rapid" : charged ? "charged" : heavy ? "heavy" : "light",
       );
+      const swing = strikes[strikes.length - 1];
+      swing.basic = key;
+      swing.lastHit = last;
+      if (sixth) {
+        // The sixth button already has a dedicated animation before the ultimate.
+        swing.skill = sixth.name;
+        swing.motif = finishers[current()].motif;
+        const shape = sixth.shape;
+        if (shape === "trap") swing.kind = "zone";
+        else if (
+          shape !== "shield" &&
+          shape !== "heal" &&
+          shape !== "haste" &&
+          shape !== "bolt" &&
+          shape !== "fan"
+        )
+          swing.kind = shape;
+        swing.radius = sixth.kind === "dash" ? move.range : sixth.range;
+        if (swing.kind === "zone") {
+          const reach = min(530, distance + 75);
+          swing.x = p.x + cos(swing.a) * reach;
+          swing.y = p.y + sin(swing.a) * reach;
+        }
+        swing.breakGuard ||= sixth.breakGuard;
+        swing.stagger = sixth.stagger;
+      }
+      if (charged) brokenSwing = true;
+      if ((heavy && (finish || melee)) || move.effect !== "none")
+        swing.motif = finishers[current()].motif;
+      swing.electric = swing.motif === "bolt";
     }
     recovery = f + move.ticks;
     path = finish ? "" : sequence;
     chain = path.length;
-    chainEnd = finish ? 0 : f + 38;
+    chainEnd = finish ? 0 : f + comboWindow;
     bonus = 0;
     chargeStart = -1;
   }
-  function cast(index: number) {
-    const k = kits[current()][index],
-      readyAt = cooldowns[slot][index];
-    if (readyAt > f) {
-      message(
-        k.name,
-        "Hồi sau " + ((readyAt - f) / 60).toFixed(1) + "s",
-        ivory,
-        20,
+  function perform(
+    cue: ReturnType<typeof poseFor>,
+    impact: number,
+    ticks: number,
+  ) {
+    animate(p, cue.clip);
+    p.cue = { frames: cue.frames, contact: cue.contact, impact, ticks };
+  }
+  function unleash() {
+    const total = 30,
+      id = current(),
+      art = finishers[id];
+    cancelChain();
+    p.face = atan2(e.y - p.y, e.x - p.x);
+    const distance = hypot(e.x - p.x, e.y - p.y);
+    lungeAngle = p.face;
+    lunge = min(art.travel, max(0, distance - 85));
+    const beats = [0, ...art.follow];
+    const duration = art.impact + beats[beats.length - 1] + 15;
+    perform(poseFor(id, 3), art.impact, duration);
+    for (const [i, beat] of beats.entries()) {
+      const last = i === beats.length - 1;
+      const amount =
+        floor(total / beats.length) + Number(i < total % beats.length);
+      const stun =
+        art.effect === "stun"
+          ? 42
+          : art.effect === "launch"
+            ? 26
+            : art.effect === "shock"
+              ? 33
+              : 18;
+      strike(
+        art.shape,
+        amount,
+        art.range,
+        art.impact + beat,
+        last ? stun : 3,
+        last ? (art.effect === "push" ? 142 : 54) : 0,
+        art.effect === "break" && last,
+        art.effect === "drain",
+        last ? "charged" : "rapid",
       );
+      const h = strikes[strikes.length - 1];
+      h.finisher = true;
+      h.motif = art.motif;
+      h.electric = art.motif === "bolt";
+      if (art.shape === "zone") {
+        h.x = e.x;
+        h.y = e.y;
+      }
+    }
+    recovery = f + duration;
+    route = "TẤT SÁT · " + art.name;
+    routeEnd = f + 48;
+    success("TẤT SÁT", art.name, colors[id]);
+  }
+  // A short route can be the start of a longer one. Resolve its ending only
+  // once the player stops extending it, and only on a confirmed last hit.
+  function castEnding(k: ComboSkill) {
+    const seq = p.combo;
+    cancelChain();
+    const id = current();
+    const distance = hypot(e.x - p.x, e.y - p.y);
+    p.face = lock ? atan2(e.y - p.y, e.x - p.x) : p.actionFace;
+    const impact = Math.max(k.kind === "dash" ? 9 : 4, k.cue.contact + 2);
+    const beats = [0, ...k.echoes];
+    const duration =
+      impact + Math.max(k.cue.frames - k.cue.contact, beats.at(-1)! + 5);
+    perform(k.cue, impact, duration);
+    route = seq.split("").join(" › ") + "  · " + k.name;
+    routeEnd = f + 44;
+    recovery = f + duration;
+    if (k.kind === "dash") {
+      lungeAngle = p.face;
+      lunge = min(k.range, max(0, distance - 75));
+    }
+    const shape = k.shape;
+    if (shape === "bolt" || shape === "fan") {
+      const count = shape === "fan" ? k.extra : 1;
+      let volley = 0;
+      release = {
+        beats,
+        fire: () => {
+          const amount =
+            floor(k.power / beats.length) +
+            Number(volley++ < k.power % beats.length);
+          for (let i = 0; i < count; i++) {
+            shot(
+              p,
+              p.actionFace + (i - (count - 1) / 2) * 0.16,
+              false,
+              k.range,
+              count > 1 ? 12 : 15,
+              amount,
+            );
+            Object.assign(bullets.at(-1)!, {
+              gun: weaponOf(id) === "gun",
+              push: k.push,
+              breakGuard: k.breakGuard,
+              drain: k.drain,
+              origin: slot,
+            });
+          }
+          spark(p.x, Y + p.y * S - 40, colors[id], 10);
+        },
+      };
       return;
     }
-    animate(p, index === 5 ? "ultimate" : k.kind === "dash" ? "alt" : "cast");
-    cooldowns[slot][index] = f + (settings.quick ? 60 : k.cooldown * 60);
-    cancelChain();
-    recovery = f + 14;
-    let power = k.power;
-    if (!["heal", "shield", "haste"].includes(k.kind) && bonus > f) {
-      power = round(power * 1.2);
-      bonus = 0;
+    const support = shape === "shield" || shape === "haste" || shape === "heal";
+    if (support) {
+      release = {
+        beats: [0],
+        fire: () => {
+          if (shape === "shield") {
+            p.shield = k.power;
+            p.shieldUntil = f + k.extra;
+          } else if (shape === "haste") {
+            p.haste = k.power;
+            p.hasteUntil = f + k.extra;
+          } else p.hp = team[slot] = min(100, p.hp + k.power);
+          spark(p.x, Y + p.y * S - 40, colors[id], 20);
+        },
+      };
+      if (k.variant !== "Phản chấn") return;
     }
-    switch (k.kind) {
-      case "bolt":
-        shot(p, p.face, false, k.range, 15, power);
-        break;
-      case "fan":
-        for (let i = 0; i < k.extra; i++)
-          shot(
-            p,
-            p.face + (i - (k.extra - 1) / 2) * 0.15,
-            false,
-            k.range,
-            13,
-            power,
-          );
-        break;
-      case "dash": {
-        strike("dash", power, k.range, 1, k.extra, 22);
-        dx = cos(p.face);
-        dy = sin(p.face);
-        isEvading = false;
-        dash = k.range / 965;
-        dodgeAt = -999;
-        break;
+    const kind = support ? "nova" : shape;
+    const radius = support
+      ? 192
+      : k.kind === "dash" && closeWeapon(id)
+        ? 175
+        : k.range;
+    for (const [i, delay] of beats.entries()) {
+      const last = i === beats.length - 1;
+      const power = support
+        ? 7
+        : floor(k.power / beats.length) + Number(i < k.power % beats.length);
+      strike(
+        kind,
+        power,
+        radius,
+        impact + delay,
+        last ? k.stagger : 3,
+        last ? (k.variant === "Phản chấn" ? 75 : k.push) : 0,
+        k.breakGuard,
+        k.drain,
+        last ? "heavy" : "rapid",
+      );
+      const hit = strikes.at(-1)!;
+      hit.skill = k.name;
+      hit.motif = finishers[id].motif;
+      hit.electric = hit.motif === "bolt";
+      if (k.kind === "upper") hit.motion = "upper";
+      if (kind === "zone" || kind === "trap") {
+        const reach = min(distance, 530);
+        hit.x = p.x + cos(hit.a) * reach;
+        hit.y = p.y + sin(hit.a) * reach;
       }
-      case "heal":
-        p.hp = team[slot] = min(100, p.hp + power);
-        break;
-      case "shield":
-        shield = power;
-        shieldEnd = f + k.extra;
-        break;
-      case "haste":
-        haste = power;
-        hasteEnd = f + k.extra;
-        break;
-      case "drain":
-        strike("cone", power, k.range, 6, 0, 0, false, true);
-        break;
-      default:
-        strike(
-          k.kind,
-          power,
-          k.range,
-          k.kind === "zone"
-            ? 32
-            : k.kind === "trap"
-              ? 20
-              : k.kind === "beam"
-                ? 14
-                : 7,
-          k.extra,
-          k.kind === "nova" ? 60 : 0,
-        );
     }
-    spark(p.x, Y + p.y * S - 25, colors[current()], 22);
-    route = k.name;
-    routeEnd = f + 36;
   }
   function attack(input: Input, allowed: boolean) {
     if (f >= chainEnd && chargeStart < 0) {
@@ -376,17 +563,14 @@ export function createSide(
       chargeStart = -1;
       return;
     }
-    const next = input.skill
-      ? "S" + input.skill
-      : input.heavy
-        ? "H"
-        : input.light
-          ? "L"
-          : "";
+    if (finishRoutes.includes(p.cleanPath)) {
+      if (f >= recovery) unleash();
+      return;
+    }
+    const next = input.heavy ? "H" : input.light ? "L" : "";
     while (buffer.length && buffer[0].expires < f) buffer.shift();
-    // Preserve a rapid light-light-heavy input across recovery. Defense always cancels it.
-    if (next && buffer.length < 3)
-      buffer.push({ key: next, expires: f + 19 + 18 * buffer.length });
+    // Buffer only one follow-up so a flurry of taps cannot queue an ultimate.
+    if (next && !buffer.length) buffer.push({ key: next, expires: f + 26 });
     if (chargeStart >= 0) {
       if (!input.charging || f - chargeStart >= 60) {
         const charged = f - chargeStart >= 30;
@@ -396,26 +580,29 @@ export function createSide(
       return;
     }
     if (f < recovery || cd > 0) return;
+    if (pending) {
+      const key = buffer[0]?.key;
+      if (key && path && styles[current()].moves[path + key])
+        pending = undefined;
+      else if (!path || key || f >= recovery + 8) {
+        castEnding(pending);
+        return;
+      } else return;
+    }
     const action = buffer.shift()?.key;
     if (action === "H") {
       if (input.charging) {
         chargeStart = f;
-        p.combo = path + "H";
+        p.combo = styles[current()].moves[path + "H"] ? path + "H" : "H";
       } else meleeAttack(true);
     } else if (action === "L") meleeAttack(false);
-    else if (action) cast(Number(action[1]) - 1);
-    else if (input.shoot) {
-      animate(p, "cast");
-      shot(p, p.face, false, 720, 10, bonus > f ? 6 : 5);
-      cd = 0.29;
-      bonus = 0;
-    }
   }
   function pushUnit(u: typeof p, h: Strike) {
-    if (h.kind === "slash" && h.stagger === 26) u.launchEnd = f + 26;
+    if (h.stagger === 26) u.launchEnd = f + 26;
     const a = atan2(u.y - h.y, u.x - h.x);
-    u.x += cos(a) * h.push;
-    u.y += sin(a) * h.push;
+    const push = max(h.push, -max(0, hypot(u.x - h.x, u.y - h.y) - 70));
+    u.x += cos(a) * push;
+    u.y += sin(a) * push;
     boundary(u);
   }
   function receiveStrike(h: Strike) {
@@ -437,6 +624,7 @@ export function createSide(
       incoming();
       return -1;
     }
+    const defended = guard || p.shield >= h.power;
     if (h.breakGuard && guard) {
       guardTime = 0;
       guard = false;
@@ -445,23 +633,28 @@ export function createSide(
     }
     const before = p.hp;
     damage(true, h.power);
-    if (p.hp < before) {
+    if (p.hp < before && p.hp > 0 && p.ko?.tick !== f) {
       pushUnit(p, h);
       disabled = max(disabled, f + h.stagger);
       hitUntil = f + 5;
       chargeStart = -1;
     }
-    return 1;
+    return defended ? 2 : 1;
   }
   function resolveStrikes(opponent?: typeof receiveStrike) {
     strikes = strikes.filter((h) => h.end > f);
     for (const h of strikes) {
       if (h.spent || ending) continue;
-      if (h.kind === "slash") {
+      if (
+        h.kind === "slash" ||
+        h.kind === "thrust" ||
+        ((h.finisher || h.skill) && (h.kind === "nova" || h.kind === "dash"))
+      ) {
         h.x = p.x;
         h.y = p.y;
       }
       if (f < h.impact) continue;
+      const targetSlot = foe;
       const hitX = e.x,
         hitY = e.y;
       let result = 0;
@@ -475,15 +668,50 @@ export function createSide(
       if (!result && h.kind === "trap") continue;
       h.spent = true;
       h.end = f + 10;
+      // One press can generate several contacts. Credit it only on the last, clean hit.
+      if (h.basic && foe === targetSlot) {
+        if (result !== 1) {
+          brokenSwing = true;
+          resetStreak();
+        } else if (h.lastHit && !brokenSwing && h.origin === slot && !ending) {
+          const seq = p.combo;
+          if (!finishRoutes.includes(seq) && e.ko?.tick !== f) {
+            pending = styles[current()].moves[seq]?.skill;
+            if (pending && path) chainEnd = min(chainEnd, recovery + 9);
+          }
+          // A multi-contact attack contributes once, only after all contacts land.
+          if (
+            seq === p.cleanPath + h.basic &&
+            finishRoutes.some((r) => r.startsWith(seq))
+          ) {
+            p.cleanPath = seq;
+            p.hits = seq.length;
+            p.expires = p.actionAt + comboWindow;
+          } else resetStreak();
+        }
+      }
       if (result < -1) {
         disabled = f - result;
         cancelChain();
-        if (h.kind === "slash") {
+        if (
+          h.kind === "slash" ||
+          h.kind === "thrust" ||
+          h.finisher ||
+          h.skill ||
+          h.basic
+        ) {
           animate(p, "hurt");
           break;
         }
       }
-      if (result === 1) {
+      if (
+        h.finisher &&
+        (result !== 1 || foe !== targetSlot || e.ko?.tick === f)
+      ) {
+        strikes = strikes.filter((other) => !other.finisher || other.spent);
+        if (result <= 0) break;
+      }
+      if (result > 0) {
         if (h.drain && team[h.origin] > 0) {
           team[h.origin] = min(100, team[h.origin] + round(h.power / 2));
           p.hp = team[slot];
@@ -498,11 +726,12 @@ export function createSide(
   function view() {
     return {
       impact,
+
+      arena: settings.arena,
+      pendingSkill: pending?.name,
       focus: max(0, focusUntil - f),
       enemyGuard,
-      shield,
-      enemyShield,
-      haste,
+
       route,
       routeEnd,
       chain,
@@ -510,7 +739,7 @@ export function createSide(
       chainEnd,
       charge: chargeStart < 0 ? 0 : f - chargeStart + 1,
       enemyCharge,
-      cooldowns: cooldowns[slot],
+
       strikes,
       foeStrikes,
       p,
@@ -572,7 +801,8 @@ export function createSide(
       return;
     }
     cancelChain();
-    shield = haste = recovery = cd = disabled = 0;
+    recovery = cd = disabled = 0;
+    p.shield = p.haste = 0;
     team[slot] = p.hp;
     slot = next;
     p.hp = team[slot];
@@ -596,6 +826,8 @@ export function createSide(
     );
   }
   function switchEnemy(next: number) {
+    resetStreak();
+    pending = undefined;
     rivals[foe] = e.hp;
     foe = next;
     e.hp = rivals[next];
@@ -611,10 +843,11 @@ export function createSide(
   }
   function damage(bad: boolean, value: number) {
     const u = bad ? p : e;
-    if (bad && shield > 0) {
-      const absorbed = min(shield, value);
-      shield -= absorbed;
+    if (bad && p.shield > 0) {
+      const absorbed = min(p.shield, value);
+      p.shield -= absorbed;
       value -= absorbed;
+      if (!value) return;
     }
     if (!settings.immortal) u.hp = max(0, u.hp - value);
     if (bad && value > 0 && !guard) cancelChain();
@@ -626,6 +859,14 @@ export function createSide(
       i = bad ? slot : foe;
     hp[i] = u.hp;
     if (!u.hp) {
+      u.ko = {
+        tick: f,
+        x: u.x,
+        y: u.y,
+        face: u.face,
+        id: bad ? current() : enemies[foe],
+        effect: floor(Math.random() * 7),
+      };
       let replacement = hp.findIndex((v) => v > 0);
       if (replacement < 0) ending = bad ? -1 : 1;
       else if (bad) switchPlayer(replacement, true);
@@ -678,7 +919,7 @@ export function createSide(
         stun(60);
         success("PERFECT PARRY", "Đối thủ choáng 1 giây", gold);
       }
-    } else if (guard) {
+    } else if (guard && !b?.breakGuard) {
       damage(true, 1);
       message(
         "Đỡ thường",
@@ -703,7 +944,17 @@ export function createSide(
         b ? "spark" : "heavy",
         b?.color ?? colors[enemies[foe]],
       );
+      if (b?.breakGuard && guard) {
+        guard = false;
+        guardTime = 0;
+        disabled = f + 30;
+      }
       damage(true, b?.damage ?? 10);
+      if (b?.push) {
+        p.x += cos(b.a) * b.push;
+        p.y += sin(b.a) * b.push;
+        boundary(p);
+      }
     }
   }
   function counter(choice: number) {
@@ -713,17 +964,29 @@ export function createSide(
     counterUntil = 0;
     ready = f + (settings.fast ? 60 : 360);
     cd = 0.32;
-    if (choice === 1) shot(p, a, false, 1250, 11, 14);
-    else if (choice === 2) shot(p, a, false, 610, 28, 26);
-    else if (current() % 3 === 0) {
-      for (let i = -2; i <= 2; i++) shot(p, a + i * 0.11, false, 780, 14, 8);
-    } else if (current() % 3 === 1) {
-      shot(p, a, false, 1550, 16, 18, true);
-    } else {
-      for (let i = -1; i <= 1; i++) shot(p, a + i * 0.08, false, 860, 19, 9);
-    }
+    if (closeWeapon(current())) {
+      strike(
+        "slash",
+        choice === 1 ? 14 : 26,
+        choice === 1 ? 210 : 270,
+        choice === 1 ? 3 : 7,
+        16,
+        65,
+        false,
+        false,
+        choice === 1 ? "light" : "heavy",
+      );
+      if (choice !== 1) {
+        const hit = strikes[strikes.length - 1];
+        hit.motif = finishers[current()].motif;
+        hit.electric = hit.motif === "bolt";
+      }
+      lungeAngle = a;
+      lunge = min(155, max(0, hypot(e.x - p.x, e.y - p.y) - 75));
+    } else if (choice === 1) shot(p, a, false, 1250, 11, 14);
+    else shot(p, a, false, 610, 28, 26);
     message(
-      ["", "Phản nhanh", "Phản mạnh", specials[current() % 3]][choice],
+      choice === 1 ? "Phản nhanh" : "Phản mạnh",
       names[current()],
       colors[current()],
       38,
@@ -745,6 +1008,7 @@ export function createSide(
     }
   }
   function boundary(u: typeof p) {
+    if (platform) return platform.constrain(u);
     let r = hypot((u.x - 640) / 481, u.y / 363);
     if (r > 1) {
       u.x = 640 + (u.x - 640) / r;
@@ -793,14 +1057,14 @@ export function createSide(
       }
     t += dt;
     if (ending) return;
-    let { x, y, dodge, heavy, block, shoot, request, choice } = input;
+    let { x, y, dodge, heavy, block, request, choice } = input;
     lock = input.lock;
     if (online) active = true;
     if (f < disabled) {
       x = y = 0;
       request = -1;
       choice = 0;
-      dodge = block = shoot = heavy = false;
+      dodge = block = heavy = false;
     }
     let len = max(1, hypot(x, y));
     x /= len;
@@ -815,22 +1079,14 @@ export function createSide(
     if (lock) p.face = toward;
     else if (input.aim !== null) p.face = input.aim;
     else if (move > 0.01) p.face = atan2(y, x);
-    if (
-      input.light ||
-      input.skill ||
-      request >= 0 ||
-      move ||
-      shoot ||
-      heavy ||
-      block ||
-      dodge ||
-      lock
-    )
+    if (input.light || request >= 0 || move || heavy || block || dodge || lock)
       active = true;
     if (!active) return;
     f++;
-    if (f >= shieldEnd) shield = 0;
-    if (f >= hasteEnd) haste = 0;
+    if (f >= p.shieldUntil) p.shield = 0;
+    if (f >= p.hasteUntil) p.haste = 0;
+    if (p.hits && f >= p.expires) resetStreak();
+
     const choosing = f < counterUntil;
     clock += enemyDt;
     dc -= dt;
@@ -842,8 +1098,8 @@ export function createSide(
     p.flash -= dt;
     if (!online) e.flash -= dt;
     if (f < counterUntil) {
-      if (choice) counter(choice);
-      shoot = heavy = dodge = block = false;
+      if (choice === 1 || choice === 2) counter(choice);
+      heavy = dodge = block = false;
       request = -1;
     } else if (counterUntil) {
       counterUntil = 0;
@@ -863,7 +1119,7 @@ export function createSide(
     }
     let age = f - switchAt;
     if (age === 9) message("Đổi thường", "Đang vào sân", ivory, 22);
-    if (age < 27 || f < hitUntil) shoot = heavy = block = dodge = false;
+    if (age < 27 || f < hitUntil) heavy = block = dodge = false;
     // Keep a tap through the last 100 ms of cooldown or an ongoing dash.
     if (dodge && dc <= 0.1 && !choosing && f >= disabled) {
       dodgeQueued = f + 6;
@@ -901,18 +1157,17 @@ export function createSide(
         ? 0
         : guard
           ? 135
-          : (chargeStart >= 0 ? 115 : 285) * (1 + haste / 100);
-    // A deliberate follow-up can cancel the remaining dodge, never a skill dash.
+          : chargeStart >= 0
+            ? 115
+            : 285 * (1 + p.haste / 100);
+    // A deliberate follow-up can cancel the remaining dodge, only during perfect dodge.
     if (
       allowFocus &&
       isEvading &&
       !dodge &&
       f - p.perfectAt <= 10 &&
       p.perfectAt >= p.evadeStart &&
-      (input.light ||
-        heavy ||
-        shoot ||
-        (input.skill && cooldowns[slot][input.skill - 1] <= f))
+      (input.light || heavy)
     ) {
       dash = 0;
       isEvading = false;
@@ -946,6 +1201,13 @@ export function createSide(
       p.x += x * dt * speed;
       p.y += y * dt * speed;
     }
+    if (lunge > 0) {
+      const travel = min(lunge, dt * 1580);
+      p.x += cos(lungeAngle) * travel;
+      p.y += sin(lungeAngle) * travel;
+      lunge -= travel;
+      spark(p.x, Y + p.y * S - 12, colors[current()], 3);
+    }
     p.move = move;
     p.step += dt * move * 16;
     boundary(p);
@@ -959,12 +1221,22 @@ export function createSide(
         !guard &&
         request < 0,
     );
+    if (release && p.cue && f - p.actionAt >= p.cue.impact + release.beats[0]) {
+      release.fire();
+      release.beats.shift();
+      if (!release.beats.length) release = undefined;
+    }
     if (online) return;
     let dist = hypot(p.x - e.x, p.y - e.y),
       a = atan2(p.y - e.y, p.x - e.x);
     e.face = wind > 0 ? target : a;
     e.move = 0;
-    if (settings.bot === 2 && settings.quick && f >= stunUntil && dist > 170) {
+    if (
+      settings.bot === 2 &&
+      settings.approachDummy &&
+      f >= stunUntil &&
+      dist > 170
+    ) {
       const shift = min(6, dist - 150);
       e.x += cos(a) * shift;
       e.y += sin(a) * shift;
@@ -1041,14 +1313,20 @@ export function createSide(
     resolveStrikes();
     resolve();
   }
+  function absorb(b: Bullet) {
+    if (b.origin === undefined || team[b.origin] <= 0) return;
+    team[b.origin] = min(100, team[b.origin] + round(b.damage / 2));
+    p.hp = team[slot];
+  }
   function intercept(b: Bullet) {
     if (f - dodgeAt < 11 && hypot(b.x - ghostX, b.y - ghostY) < b.r + 29) {
       perfectDodge();
       return true;
     }
     if (hypot(b.x - p.x, b.y - p.y) >= b.r + 29) return false;
+    const hp = p.hp;
     if (dash <= 0) incoming(b);
-    return true;
+    return b.drain && p.hp < hp ? "drain" : true;
   }
   function resolve(opponent?: typeof intercept) {
     // Newly reflected shots enter the next simulation tick.
@@ -1061,12 +1339,25 @@ export function createSide(
       b.x += cos(b.a) * travel;
       b.y += sin(b.a) * travel;
 
-      if (b.bad ? intercept(b) : opponent ? opponent(b) : false) continue;
+      const result = b.bad ? intercept(b) : opponent?.(b);
+      if (result === "drain") absorb(b);
+      if (result) continue;
       if (!b.bad && !opponent && hypot(b.x - e.x, b.y - e.y) < b.r + 29) {
         if (b.reflect) stun(60);
         contact(1 - side, e.x, e.y, b.a, "spark", b.color);
         damage(false, b.damage);
-      } else if (hypot((b.x - 640) / 540, b.y / 420) < 1) bullets.push(b);
+        if (b.drain) absorb(b);
+        if (b.push) {
+          e.x += cos(b.a) * b.push;
+          e.y += sin(b.a) * b.push;
+          boundary(e);
+        }
+      } else if (
+        platform
+          ? platform.pressure(b) < 1.18
+          : hypot((b.x - 640) / 540, b.y / 420) < 1
+      )
+        bullets.push(b);
     }
     fx = fx.filter((v) => {
       v.x += v.vx * dt;
@@ -1078,10 +1369,14 @@ export function createSide(
 
   function sync(other: ReturnType<typeof view>) {
     foeStrikes = other.strikes;
-    enemyShield = other.shield;
+
     enemyCharge = other.charge;
     enemyGuard = other.guard;
     e = other.p;
+    if (foe !== other.slot) {
+      resetStreak();
+      pending = undefined;
+    }
     foe = other.slot;
     rivals = other.team;
     stunUntil = other.disabled;
@@ -1104,6 +1399,7 @@ export function createDuel(
   player = 0,
   teams = defaultTeams,
 ) {
+  const platform = floorOf(settings.arena);
   const sides = [0, 1].map((i) =>
     createSide(settings, i, true, local && i === player, teams),
   );
@@ -1125,6 +1421,8 @@ export function createDuel(
       a.y += sin(angle) * push;
       b.x -= cos(angle) * push;
       b.y -= sin(angle) * push;
+      platform?.constrain(a);
+      platform?.constrain(b);
     }
     for (let i = 0; i < 2; i++)
       sides[i].resolveStrikes(sides[1 - i].receiveStrike);
@@ -1160,10 +1458,11 @@ export function createBotMatch(
   level: Difficulty,
   random = Math.random,
   teams = defaultTeams,
+  autoStart = false,
 ) {
   const duel = createDuel(settings, true, side, teams),
     decide = createRival(level, random);
-  let started = false,
+  let started = autoStart,
     drift = { ...neutral };
   function advance(cmd: Input) {
     if (!started) {
@@ -1174,8 +1473,6 @@ export function createBotMatch(
         cmd.block ||
         cmd.light ||
         cmd.heavy ||
-        cmd.skill ||
-        cmd.shoot ||
         cmd.lock ||
         cmd.request >= 0
       );

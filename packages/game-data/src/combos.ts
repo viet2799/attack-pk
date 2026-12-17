@@ -1,4 +1,7 @@
-// Source contacts are zero-based indices in the eight-direction atlases.
+import { comboSkill, type ComboSkill } from "./skills";
+import { poseFor } from "./arts";
+import { rangedAttack } from "./legends";
+// Source contacts are zero-based indices in the animation sheets.
 // The first contact lands on "impact" and recovery ends on "ticks".
 export const motions = {
   cut: ["light", 3, 8],
@@ -49,121 +52,513 @@ function move(
     hits,
   };
 }
-export type Move = ReturnType<typeof move>;
+export type Move = { skill?: ComboSkill } & Omit<
+  ReturnType<typeof move>,
+  "contact" | "frames"
+> & {
+    contact: number;
+    frames: number;
+  };
 export type Style = { signature: string; moves: Record<string, Move> };
-export const styles: Style[] = [
-  {
-    signature: "LLLH",
-    moves: {
-      L: move("Thăm dò", "punch", 5, 3, 13),
-      LL: move("Đá ngang", "kick", 7, 6, 13),
-      LLL: move("Hỏa chưởng", "palm", 8, 4, 13),
-      H: move("Xoáy lửa", "spin", 14, 9, 27, "push", 168),
-      LH: move("Hất tung", "kick", 16, 7, 24, "launch", 155),
-      LLH: move("Phá thủ", "slam", 20, 12, 27, "break", 170),
-      LLLH: move("Kết liễu", "spin", 24, 9, 27, "push", 188),
-      LLLL: move("Đẩy lùi", "kick", 12, 6, 20, "push", 155),
-    },
-  },
-  {
-    signature: "LLHL",
-    moves: {
-      L: move("Chớp trái", "jab", 4, 4, 10),
-      LL: move("Móc phải", "hook", 5, 5, 11),
-      LLH: move("Lôi quyền", "upper", 9, 6, 15, "launch"),
-      H: move("Thăng long", "upper", 13, 7, 25, "launch"),
-      LH: move("Giật sét", "hook", 15, 6, 21, "break"),
-      LLL: move("Chớp kép", "jab", 10, 4, 17, "push"),
-      LLHL: move("Liên hoàn sét", "flurry", 20, 6, 30, "push", 160),
-      LLHH: move("Sấm dội", "hook", 18, 8, 23, "break", 158),
-    },
-  },
-  {
-    signature: "LHL",
-    moves: {
-      L: move("Lá lướt", "sweep", 5, 4, 12),
-      H: move("Cành gai", "wave", 14, 12, 26, "break", 216),
-      LL: move("Lá xoay", "sweep", 7, 5, 12),
-      LH: move("Dây leo", "wave", 10, 10, 18, "none", 200),
-      LLL: move("Gió cuốn", "sweep", 12, 5, 20, "launch", 155),
-      LLH: move("Mưa gai", "wave", 17, 10, 23, "push", 220),
-      LHL: move("Hút nhựa", "sweep", 15, 5, 22, "drain", 168),
-      LHH: move("Tán lá", "wave", 18, 12, 26, "break", 205),
-    },
-  },
-  {
-    signature: "HLL",
-    moves: {
-      L: move("Vỗ nước", "sweep", 5, 3, 12),
-      H: move("Tụ sóng", "wave", 10, 11, 18, "none", 200),
-      LL: move("Sóng đôi", "wave", 12, 9, 20, "push", 219),
-      LH: move("Nước dâng", "wave", 16, 12, 23, "launch", 196),
-      HL: move("Triều rút", "sweep", 8, 5, 13, "none", 175),
-      HH: move("Đập đê", "wave", 18, 13, 28, "break", 214),
-      HLL: move("Triều cường", "wave", 18, 10, 25, "push", 242),
-      HLH: move("Vòi rồng", "sweep", 16, 7, 21, "launch", 170),
-    },
-  },
-  {
-    signature: "HLH",
-    moves: {
-      L: move("Thiết cước", "kick", 7, 6, 15),
-      H: move("Chấn quyền", "punch", 11, 7, 16),
-      LL: move("Đá tảng", "palm", 12, 6, 20, "push", 162),
-      LH: move("Quét đất", "spin", 16, 11, 25, "push", 188),
-      HL: move("Gối đá", "kick", 9, 7, 15),
-      HH: move("Nện đất", "slam", 19, 14, 30, "launch", 175),
-      HLL: move("Địa xoáy", "spin", 16, 10, 25, "push", 195),
-      HLH: move("Vỡ núi", "slam", 22, 14, 31, "break", 182),
-    },
-  },
-  {
-    signature: "LHHL",
-    moves: {
-      L: move("Trăng khuyết", "hook", 6, 5, 12),
-      H: move("Long quyền", "flurry", 16, 7, 30, "push", 155),
-      LL: move("Trăng đôi", "jab", 10, 4, 17, "push"),
-      LH: move("Móc nguyệt", "upper", 9, 7, 15, "launch"),
-      LHL: move("Đoạt khí", "hook", 14, 6, 22, "drain", 155),
-      LHH: move("Long trảo", "hook", 9, 6, 14),
-      LHHL: move("Xuyên nguyệt", "jab", 17, 4, 20, "break", 164),
-      LHHH: move("Rồng bay", "upper", 19, 8, 25, "push", 162),
-    },
-  },
-  {
-    signature: "LLH",
-    moves: {
-      L: move("Kiếm nhanh", "cut", 5, 3, 12),
-      LL: move("Chém ngược", "reverse", 7, 5, 14),
-      LLL: move("Kiếm phong", "cut", 11, 4, 18, "push", 160),
-      LLH: move("Thiên kiếm", "cleave", 18, 10, 26, "launch", 175),
-      LH: move("Phá thế", "reverse", 14, 7, 21, "break"),
-      H: move("Trảm", "cleave", 15, 10, 25, "push", 170),
-    },
-  },
-  {
-    signature: "HH",
-    moves: {
-      L: move("Vung dao", "cut", 8, 6, 17),
-      LL: move("Quét ngang", "reverse", 12, 8, 20, "push", 160),
-      LH: move("Bổ dọc", "cleave", 19, 13, 30, "break", 180),
-      H: move("Đại đao", "reverse", 14, 10, 20, "none", 165),
-      HL: move("Hất ngược", "cut", 12, 6, 19, "launch", 155),
-      HH: move("Địa phá", "cleave", 22, 15, 32, "push", 190),
-    },
-  },
-  {
-    signature: "LLL",
-    moves: {
-      L: move("Bắn nhanh", "shoot", 4, 4, 16, "none", 460),
-      LL: move("Bắn đôi", "burst", 6, 6, 18, "none", 495),
-      LLL: move("Liên thanh", "burst", 9, 7, 23, "push", 530),
-      LH: move("Xuyên giáp", "chargedShot", 13, 14, 31, "break", 620),
-      H: move("Pháo kích", "chargedShot", 12, 15, 32, "push", 660),
-      LLH: move("Đại pháo", "chargedShot", 16, 14, 34, "push", 690),
-    },
-  },
+export const styles: Style[] = [];
+// Each signature defines a branching tree. The other button at each depth
+// exits early. Clips are explicit because some third attacks are defensive.
+function school(
+  signature: string,
+  clips: string,
+  reach: number,
+  tempo: number,
+  effect: Effect,
+  light: string,
+  alt: string,
+  heavy: string,
+  finale: string,
+) {
+  return { signature, clips, reach, tempo, effect, light, alt, heavy, finale };
+}
+const schools = [
+  school(
+    "LLLH",
+    "0102",
+    401,
+    -1,
+    "launch",
+    "Mồi lửa",
+    "Tạt lửa",
+    "Hỏa trụ",
+    "Sen lửa nở",
+  ),
+  school(
+    "LLHL",
+    "0120",
+    179,
+    0,
+    "break",
+    "Rút kiếm",
+    "Đảo kiếm",
+    "Trấn kiếm",
+    "Kim quang nhất trảm",
+  ),
+  school(
+    "LHL",
+    "021",
+    484,
+    0,
+    "drain",
+    "Chồi biếc",
+    "Gió rừng",
+    "Gai nhọn",
+    "Hoa ăn hồn",
+  ),
+  school(
+    "HLL",
+    "210",
+    438,
+    0,
+    "push",
+    "Bọt nước",
+    "Vỗ sóng",
+    "Thủy châu",
+    "Triều rút",
+  ),
+  school(
+    "HLH",
+    "201",
+    142,
+    1,
+    "launch",
+    "Vả móng",
+    "Đập đất",
+    "Gầm thét",
+    "Vồ mồi",
+  ),
+  school(
+    "LHHL",
+    "0121",
+    396,
+    0,
+    "drain",
+    "Móng đỏ",
+    "Vọng âm",
+    "Huyết ấn",
+    "Đoạt phách",
+  ),
+  school(
+    "LLH",
+    "012",
+    170,
+    -1,
+    "push",
+    "Tuốt gió",
+    "Vút cao",
+    "Chém ngang",
+    "Phong lôi đoạn",
+  ),
+  school(
+    "HH",
+    "12",
+    218,
+    1,
+    "break",
+    "Điểm thương",
+    "Quét cán",
+    "Vung kích",
+    "Xuyên nhật",
+  ),
+  school(
+    "LLL",
+    "012",
+    460,
+    0,
+    "push",
+    "Đạn sao",
+    "Tia xanh",
+    "Kích nổ",
+    "Liên tinh",
+  ),
+
+  school(
+    "LLHH",
+    "0121",
+    154,
+    0,
+    "push",
+    "Gió lướt",
+    "Lật gió",
+    "Bạt phong",
+    "Phong đao kép",
+  ),
+  school(
+    "LHLH",
+    "0120",
+    192,
+    -1,
+    "launch",
+    "Vân đâm",
+    "Vũ xoáy",
+    "Thương vũ",
+    "Phi long kích",
+  ),
+  school(
+    "HHL",
+    "210",
+    167,
+    1,
+    "break",
+    "Tạt kiếm",
+    "Ảnh đâm",
+    "Kiếm bổ",
+    "Ám xuyên",
+  ),
+  school(
+    "HLLH",
+    "1012",
+    136,
+    2,
+    "launch",
+    "Quyền thép",
+    "Móc hàm",
+    "Dậm đất",
+    "Thiên quyền",
+  ),
+  school(
+    "LHLL",
+    "0210",
+    159,
+    -1,
+    "drain",
+    "Ảnh đâm",
+    "Âm trảm",
+    "Quỷ bổ",
+    "Đoạt phách",
+  ),
+  school(
+    "LHH",
+    "011",
+    148,
+    -2,
+    "push",
+    "Lụa đỏ",
+    "Hồng đâm",
+    "Rút kiếm",
+    "Yến phản",
+  ),
+  school(
+    "LLHLH",
+    "01021",
+    181,
+    -1,
+    "break",
+    "Tuốt kiếm",
+    "Xuyên vân",
+    "Kiếm trận",
+    "Vô ảnh kiếm",
+  ),
+  school(
+    "HHLL",
+    "2101",
+    174,
+    2,
+    "push",
+    "Vung đao",
+    "Cắt vòng",
+    "Kim bổ",
+    "Hoàng luân",
+  ),
+  school(
+    "HLHL",
+    "1021",
+    164,
+    0,
+    "launch",
+    "Tuyết vũ",
+    "Băng lướt",
+    "Tuyết nổ",
+    "Hàn phong",
+  ),
+  school(
+    "LLHLL",
+    "00110",
+    194,
+    -1,
+    "push",
+    "Côn xoay",
+    "Côn dập",
+    "Chống gậy",
+    "Hầu vương vũ",
+  ),
+  school(
+    "LHLHL",
+    "01210",
+    207,
+    0,
+    "drain",
+    "Nha kích",
+    "Thanh quét",
+    "Long vĩ",
+    "Bích long vũ",
+  ),
+  school(
+    "HHLH",
+    "2012",
+    197,
+    2,
+    "break",
+    "Cứa nanh",
+    "Quét xương",
+    "Gầm nộ",
+    "Thú vương phá",
+  ),
+  school(
+    "HLHH",
+    "1012",
+    216,
+    1,
+    "launch",
+    "Mũi kỵ",
+    "Tảo quân",
+    "Thương giáng",
+    "Phá trận",
+  ),
+  school(
+    "HHLLH",
+    "21012",
+    498,
+    2,
+    "push",
+    "Đạn lục",
+    "Cầu độc",
+    "Nện nòng",
+    "Đại bác kép",
+  ),
+  school(
+    "HLLL",
+    "2010",
+    145,
+    1,
+    "launch",
+    "Quai búa",
+    "Tạt rượu",
+    "Nện thùng",
+    "Túy liên hoàn",
+  ),
+  school(
+    "LLHHL",
+    "01020",
+    150,
+    -2,
+    "drain",
+    "Rìu trái",
+    "Rìu phải",
+    "Song bổ",
+    "Tàn phong",
+  ),
+  school(
+    "HLLHL",
+    "20120",
+    171,
+    1,
+    "drain",
+    "Rìu máu",
+    "Cắt gân",
+    "Xoáy đỏ",
+    "Huyết luân",
+  ),
+  school(
+    "HLHLL",
+    "10101",
+    153,
+    0,
+    "break",
+    "Kiếm vệ",
+    "Khiên đẩy",
+    "Khiên nện",
+    "Phá giáp trận",
+  ),
+  school(
+    "HLHHL",
+    "20120",
+    636,
+    1,
+    "break",
+    "Ngắm bắn",
+    "Báng súng",
+    "Nạp đạn",
+    "Tử điểm",
+  ),
+  school(
+    "HHLLL",
+    "12010",
+    456,
+    -2,
+    "push",
+    "Đạn hồng",
+    "Bắn lia",
+    "Khai hỏa",
+    "Song tinh",
+  ),
+  school(
+    "LHHLH",
+    "01210",
+    443,
+    -1,
+    "launch",
+    "Hỏa cầu",
+    "Lửa quét",
+    "Lửa rơi",
+    "Hồng liên",
+  ),
+  school(
+    "LHHLL",
+    "02110",
+    506,
+    0,
+    "drain",
+    "Lục chú",
+    "Ấn thư",
+    "Quỷ cầu",
+    "Hắc ấn",
+  ),
+  school(
+    "HHLHL",
+    "21010",
+    492,
+    1,
+    "launch",
+    "Băng tiễn",
+    "Giá buốt",
+    "Băng trụ",
+    "Bạch dạ",
+  ),
+  school(
+    "LHHH",
+    "0122",
+    141,
+    -1,
+    "break",
+    "Hồng quyền",
+    "Hổ vồ",
+    "Long quyền",
+    "Xích long nộ",
+  ),
+  school(
+    "HLLHH",
+    "20112",
+    155,
+    2,
+    "push",
+    "Tay gấu",
+    "Sơn chấn",
+    "Chùy xanh",
+    "Đại địa quyền",
+  ),
+  school(
+    "HLHLH",
+    "20102",
+    522,
+    1,
+    "launch",
+    "Pháo nhỏ",
+    "Mồi nổ",
+    "Đạn cối",
+    "Pháo tầm cao",
+  ),
+  school(
+    "LHLHH",
+    "01212",
+    548,
+    0,
+    "drain",
+    "Tàn lửa",
+    "Ấn đỏ",
+    "Chú ngôn",
+    "Vong hồn",
+  ),
 ];
+// One to three strikes, then one to three of the other type.
+export const finishRoutes = ["LLLHHH", "HHHLLL"];
+export const comboWindow = 38;
+export const pairs = ["L", "H"].flatMap((first) =>
+  [1, 2, 3].flatMap((n) =>
+    [1, 2, 3].map(
+      (m) => first.repeat(n) + (first === "L" ? "H" : "L").repeat(m),
+    ),
+  ),
+);
+for (const [id, s] of schools.entries()) {
+  const moves: Style["moves"] = {},
+    ranged = rangedAttack(id);
+  const routes = [...pairs, s.signature];
+  const paths = new Set(
+    routes.flatMap((route) =>
+      Array.from(route, (_, i) => route.slice(0, i + 1)),
+    ),
+  );
+  for (const path of paths) {
+    const depth = path.length - 1,
+      heavy = path.endsWith("H"),
+      last = path === s.signature,
+      main = s.signature.startsWith(path),
+      end = !paths.has(path + "L") && !paths.has(path + "H");
+    const skill = comboSkill(id, path, s.signature);
+    const sixth = finishRoutes.includes(path) ? skill : undefined;
+    const index = sixth
+      ? sixth.clip
+      : main
+        ? Number(s.clips[depth])
+        : heavy
+          ? 2
+          : depth % 2;
+    const timing = poseFor(id, index);
+    const name = sixth
+      ? sixth.name
+      : last
+        ? s.finale
+        : [s.light, s.alt, s.heavy][index];
+    const motion: Motion = ranged
+      ? (["shoot", "burst", "chargedShot"] as const)[index]
+      : (["cut", "reverse", "cleave"] as const)[index];
+    const mixed = path.includes("L") && path.includes("H");
+    const power =
+      (heavy ? 10 : 6) +
+      Math.min(2, depth) +
+      (last ? 3 : mixed ? 1 : 0) -
+      Number(ranged) * 2 +
+      Math.min(1, s.tempo);
+    const ticks = (heavy ? (end ? 24 : 19) : 14) + s.tempo;
+    const impact = heavy ? 10 + s.tempo : Math.max(3, timing.contact + s.tempo);
+    const effect = finishRoutes.includes(path)
+      ? "none"
+      : last
+        ? s.effect
+        : end
+          ? heavy
+            ? "break"
+            : "push"
+          : path === "LH"
+            ? "launch"
+            : path === "LLH"
+              ? "break"
+              : path === "HL"
+                ? "push"
+                : "none";
+    moves[path] = {
+      ...move(
+        name,
+        motion,
+        power,
+        impact,
+        ticks,
+        effect,
+        s.reach + (heavy ? (ranged ? 136 : 47) : 0),
+      ),
+      ...timing,
+      skill,
+      ...(id === 5 && path === "H" ? { hits: [impact, impact + 4] } : {}),
+    };
+  }
+  styles.push({ signature: s.signature, moves });
+}
 export function continues(style: Style, path: string) {
   return !!(style.moves[path + "L"] || style.moves[path + "H"]);
 }

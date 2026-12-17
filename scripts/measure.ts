@@ -20,7 +20,7 @@ for (const mode of difficulties) {
         game.advance({
           ...neutral,
           lock: true,
-          shoot: player !== "idle",
+          light: player !== "idle" && i % 18 === 0,
           x: player === "strafe" ? Math.sign(Math.sin(i / 55)) : 0,
         });
         v = game.view();
