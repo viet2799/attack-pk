@@ -418,18 +418,40 @@ console.log(
 
 import { styles, continues } from "../packages/game-data/src/combos";
 import { comboProgress } from "../apps/web/src/fighters";
-assert.equal(new Set(styles.map((s) => s.signature)).size, 6);
+assert.equal(new Set(styles.map((s) => s.signature)).size, 9);
 let routes = 0;
 for (const [id, style] of styles.entries()) {
   const hero = ["knight", "boxer", "mage", "mage", "knight", "boxer"][id];
-  const clips = JSON.parse(
-    readFileSync(
-      new URL("../apps/web/public/fighters/" + hero + ".json", import.meta.url),
-      "utf8",
-    ),
-  );
+  const clips = !hero
+    ? null
+    : JSON.parse(
+        readFileSync(
+          new URL(
+            "../apps/web/public/fighters/" + hero + ".json",
+            import.meta.url,
+          ),
+          "utf8",
+        ),
+      );
   for (const [seq, m] of Object.entries(style.moves)) {
-    for (const dir of clips[m.clip]) assert.equal(dir.length, m.frames);
+    if (clips) {
+      for (const dir of clips[m.clip]) assert.equal(dir.length, m.frames);
+    } else {
+      const weapon = ["Sword", "Cleaver", "Blaster"][id - 6];
+      const idx = ["light", "alt", "heavy"].indexOf(m.clip);
+      const clip =
+        id === 8
+          ? ["Shoot", "Burst", "ChargedShot"][idx]
+          : "Attack" + (idx + 1);
+      const png = readFileSync(
+        new URL(
+          "../apps/web/public/fighters/ducks/" + weapon + "_" + clip + ".png",
+          import.meta.url,
+        ),
+      );
+      assert.equal(png.readUInt32BE(16), 448 * 6);
+      assert.equal(png.readUInt32BE(20), 448 * Math.ceil(m.frames / 6));
+    }
     m.hits.forEach((tick, i) =>
       assert.equal(
         Math.floor(comboProgress(m, tick) * m.frames),
@@ -441,7 +463,13 @@ for (const [id, style] of styles.entries()) {
       continue;
     }
     routes++;
-    battle = createSide({ ...normal, bot: 2 }, Math.floor(id / 3));
+    battle =
+      id < 6
+        ? createSide({ ...normal, bot: 2 }, Math.floor(id / 3))
+        : createSide({ ...normal, bot: 2 }, 0, false, true, [
+            [6, 7, 8],
+            [0, 1, 2],
+          ]);
     if (id % 3) {
       step({ request: (id % 3) - 1 });
       step({}, 30);
@@ -491,4 +519,110 @@ console.log("PASS", routes, "combo routes, contact frames, timing and damage");
   assert.equal(fight.snapshot(0).p.hp, 100);
   assert(fight.snapshot(1).disabled > fight.snapshot(1).f);
   assert.equal(fight.snapshot(1).strikes.length, 0);
+}
+
+import { HitStop, stopTicks } from "@vd/battle-core";
+for (const weight of ["light", "heavy", "charged"] as const) {
+  const game = createSide({ ...normal, bot: 2, immortal: true });
+  game.view().e.x = 530;
+  const clock = new HitStop();
+  function advance(cmd: Partial<Input> = {}) {
+    const inputs = clock.next([{ ...neutral, ...cmd }]);
+    if (inputs) {
+      game.advance(inputs[0]);
+      clock.freeze(game.view().impact);
+    }
+    return game.view();
+  }
+  advance(
+    weight === "light"
+      ? { light: true }
+      : { heavy: true, charging: weight === "charged" },
+  );
+  if (weight === "charged")
+    for (let i = 0; i < 31; i++) advance({ charging: true });
+  for (let i = 0; i < 20 && !game.view().impact; i++) advance();
+  const hit = game.view().impact!;
+  assert.equal(hit.weight, weight);
+  assert.equal(hit.target, 1);
+  assert.equal(hit.x, 530);
+  const frame = game.view().f;
+  for (let i = 0; i < stopTicks[weight]; i++) {
+    assert.equal(advance({ light: i === 0, heavy: i === 1 }).f, frame);
+  }
+  assert.equal(advance().f, frame + 1);
+  if (weight === "light") {
+    for (let i = 0; i < 35; i++) advance();
+    assert.equal(game.view().p.combo, "LLH");
+  }
+}
+fresh();
+step({ light: true });
+assert.equal(step({}, 3).impact, null);
+for (const defense of ["block", "dodge"] as const) {
+  const fight = createDuel();
+  fight.snapshot(1).p.x = 500;
+  fight.step([{ ...neutral, light: true }, neutral]);
+  for (let i = 0; i < 3; i++)
+    fight.step([neutral, { ...neutral, [defense]: i === 2 }]);
+  assert.equal(fight.snapshot(0).impact, null);
+  assert.equal(fight.snapshot(1).impact, null);
+}
+{
+  const game = createDuel();
+  game.snapshot(1).p.x = 500;
+  game.step([{ ...neutral, heavy: true }, neutral]);
+  for (let i = 0; i < 9; i++) game.step([neutral, neutral]);
+  const hit = game.snapshot(0).impact!;
+  assert.equal(hit.weight, "heavy");
+  assert.deepEqual(hit, game.snapshot(1).impact);
+  assert.equal(hit.x, 500);
+  const clock = new HitStop();
+  clock.freeze(hit);
+  for (let i = 0; i < 6; i++)
+    assert.equal(
+      clock.next([
+        { ...neutral, light: i === 1 },
+        { ...neutral, block: i === 0, dodge: i === 3 },
+      ]),
+      null,
+    );
+  const inputs = clock.next([neutral, neutral])!;
+  assert(inputs[0].light && inputs[1].dodge && !inputs[1].block);
+  assert.deepEqual(clock.next([neutral, neutral]), [neutral, neutral]);
+}
+console.log(
+  "PASS hit stop, input replay, defense priority, misses, perfect defenses and shared PvP contact",
+);
+
+{
+  const teams = [
+    [8, 0, 4],
+    [7, 6, 2],
+  ];
+  const duel = createDuel({ ...normal }, false, 0, teams);
+  duel.step([
+    { ...neutral, light: true, lock: true },
+    { ...neutral, x: -1 },
+  ]);
+  assert.equal(duel.snapshot(0).strikes[0].kind, "beam");
+  assert.equal(duel.snapshot(1).p.x < 880, true);
+  assert.equal(duel.snapshot(1).lock, false);
+  for (let i = 0; i < 22; i++) duel.step([neutral, neutral]);
+  assert.equal(duel.snapshot(1).p.hp, 96);
+  duel.step([
+    { ...neutral, request: 1 },
+    { ...neutral, request: 0 },
+  ]);
+  for (const i of [0, 1]) {
+    const s = duel.snapshot(i);
+    assert.equal(s.roster[s.slot], i === 0 ? 4 : 6);
+    assert.equal(s.enemies[s.foe], i === 0 ? 6 : 4);
+  }
+  const bot = createBotMatch({ ...normal }, 0, "expert", () => 0.3, teams);
+  for (let i = 0; i < 300; i++) bot.advance({ ...neutral, lock: true });
+  assert.deepEqual(bot.view().enemies, teams[1]);
+  console.log(
+    "PASS mixed teams, independent inputs, ranged damage, simultaneous swaps and bot",
+  );
 }

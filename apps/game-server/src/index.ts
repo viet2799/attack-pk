@@ -1,10 +1,11 @@
 import { Server, Room, type Client } from "@colyseus/core";
 import { WebSocketTransport } from "@colyseus/ws-transport";
-import { createDuel } from "@vd/battle-core";
+import { createDuel, HitStop } from "@vd/battle-core";
 import { neutral, readInput } from "@vd/shared-types";
 import { initDB, record } from "@vd/database";
 class Arena extends Room {
   maxClients = 2;
+  private stop = new HitStop();
   private game = createDuel();
   private commands = [{ ...neutral }, { ...neutral }];
   private seats: Client[] = [];
@@ -32,7 +33,7 @@ class Arena extends Room {
     this.lock();
     this.setSimulationInterval(() => {
       if (this.finished) return;
-      this.game.step(
+      const inputs = this.stop.next(
         this.commands.map((cmd, i) =>
           Date.now() - this.lastInput[i] > 300 ? neutral : cmd,
         ),
@@ -47,8 +48,11 @@ class Arena extends Room {
         request: -1,
         choice: 0,
       }));
+      if (!inputs) return;
+      this.game.step(inputs);
       const v = this.game.snapshot(0);
-      if (v.f % 2 === 0 || v.ending)
+      this.stop.freeze(v.impact);
+      if (v.impact || v.f % 2 === 0 || v.ending)
         this.seats.forEach((c, i) => c.send("snapshot", this.game.snapshot(i)));
       if (v.ending) void this.finish(v.ending === 1 ? 0 : 1, "ko");
     }, 1000 / 60);

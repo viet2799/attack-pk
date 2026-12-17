@@ -1,6 +1,12 @@
 // Source contacts are zero-based indices in the eight-direction atlases.
 // The first contact lands on "impact" and recovery ends on "ticks".
 export const motions = {
+  cut: ["light", 3, 8],
+  reverse: ["alt", 4, 9],
+  cleave: ["heavy", 6, 11],
+  shoot: ["light", 2, 7],
+  burst: ["alt", 4, 12],
+  chargedShot: ["heavy", 6, 10],
   punch: ["light", 3, 15],
   kick: ["alt", 6, 12],
   spin: ["heavy", 7, 17],
@@ -122,6 +128,39 @@ export const styles: Style[] = [
       LHH: move("Long trảo", "hook", 9, 6, 14),
       LHHL: move("Xuyên nguyệt", "jab", 17, 4, 20, "break", 164),
       LHHH: move("Rồng bay", "upper", 19, 8, 25, "push", 162),
+    },
+  },
+  {
+    signature: "LLH",
+    moves: {
+      L: move("Kiếm nhanh", "cut", 5, 3, 12),
+      LL: move("Chém ngược", "reverse", 7, 5, 14),
+      LLL: move("Kiếm phong", "cut", 11, 4, 18, "push", 160),
+      LLH: move("Thiên kiếm", "cleave", 18, 10, 26, "launch", 175),
+      LH: move("Phá thế", "reverse", 14, 7, 21, "break"),
+      H: move("Trảm", "cleave", 15, 10, 25, "push", 170),
+    },
+  },
+  {
+    signature: "HH",
+    moves: {
+      L: move("Vung dao", "cut", 8, 6, 17),
+      LL: move("Quét ngang", "reverse", 12, 8, 20, "push", 160),
+      LH: move("Bổ dọc", "cleave", 19, 13, 30, "break", 180),
+      H: move("Đại đao", "reverse", 14, 10, 20, "none", 165),
+      HL: move("Hất ngược", "cut", 12, 6, 19, "launch", 155),
+      HH: move("Địa phá", "cleave", 22, 15, 32, "push", 190),
+    },
+  },
+  {
+    signature: "LLL",
+    moves: {
+      L: move("Bắn nhanh", "shoot", 4, 4, 16, "none", 460),
+      LL: move("Bắn đôi", "burst", 6, 6, 18, "none", 495),
+      LLL: move("Liên thanh", "burst", 9, 7, 23, "push", 530),
+      LH: move("Xuyên giáp", "chargedShot", 13, 14, 31, "break", 620),
+      H: move("Pháo kích", "chargedShot", 12, 15, 32, "push", 660),
+      LLH: move("Đại pháo", "chargedShot", 16, 14, 34, "push", 690),
     },
   },
 ];

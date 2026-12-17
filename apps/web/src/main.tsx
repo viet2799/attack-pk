@@ -10,21 +10,27 @@ import {
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./style.css";
+import { Picker, type Match } from "./picker";
 const mode = new URLSearchParams(location.search).get("practice") ?? "bot";
 const online = mode === "online";
+const local = mode === "local";
+const draft = local || mode === "bot";
 function App() {
+  const [match, setMatch] = useState<Match>();
+  const picking = draft && !match;
   const [status, setStatus] = useState(
     online ? "Đang tìm đối thủ…" : "Tập offline",
   );
   const [history, setHistory] = useState<string[]>([]);
   useEffect(() => {
+    if (picking) return;
     import("./arena")
-      .then((m) => m.start(online, setStatus))
+      .then((m) => m.start(online, setStatus, match))
       .catch((err) => {
         console.error(err);
         setStatus("Không tải được sân đấu");
       });
-  }, []);
+  }, [match]);
   async function recent() {
     try {
       const rows = await (
@@ -64,7 +70,8 @@ function App() {
         </strong>
         <nav>
           {[
-            ["bot", "Đấu bot"],
+            ["bot", "Đấu máy"],
+            ["local", "2 tay cầm"],
             ["combo", "Combo"],
             ["melee", "Cận chiến"],
             ["shots", "Đạn thẳng"],
@@ -88,38 +95,59 @@ function App() {
           Lịch sử
         </button>
       </header>
-      <section role="status">{status}</section>
+      <section role="status">
+        {picking
+          ? local
+            ? "Đối kháng tại chỗ · Mỗi người chọn 3 tướng"
+            : "Đấu máy · Chọn 3 tướng của bạn"
+          : status}
+      </section>
       <main>
-        <canvas
-          id="arena"
-          width="1280"
-          height="720"
-          aria-label="Vân Đài. WASD di chuyển, Space né, Shift khóa mục tiêu, J nhẹ, K nặng, Q U O Z C V dùng chiêu, Esc tạm dừng."
-        ></canvas>
+        {picking ? (
+          <Picker local={local} start={setMatch} />
+        ) : (
+          <canvas
+            id="arena"
+            width="1280"
+            height="720"
+            aria-label="Vân Đài. WASD di chuyển, Space né, Shift khóa mục tiêu, J nhẹ, K nặng, Q U O Z C V dùng chiêu, Esc tạm dừng."
+          ></canvas>
+        )}
       </main>
       <dialog id="settings">
         <h2>{online ? "PvP · Trận vẫn tiếp diễn" : "Đấu tập · Vân Đài"}</h2>
         <label>
-          Nhân vật · LB/RB
+          Ngoại hình · LB/RB
           <select id="skin">
-            <option value="sprites">Võ đài 8 hướng</option>
+            <option value="sprites">Võ đài</option>
             <option value="classic">Linh thú gốc</option>
           </select>
         </label>
         <label>
           Đội của bạn
-          <select id="team" disabled={online}>
-            <option>Hỏa Ly · Lôi Miêu · Diệp Linh</option>
-            <option>Thủy Giáp · Thạch Nham · Nguyệt Long</option>
+          <select id="team" disabled={online || draft}>
+            {match ? (
+              <option>{match.teams[0].map((i) => names[i]).join(" · ")}</option>
+            ) : (
+              <>
+                {" "}
+                <option>Hỏa Ly · Lôi Miêu · Diệp Linh</option>
+                <option>Thủy Giáp · Thạch Nham · Nguyệt Long</option>
+              </>
+            )}
           </select>
         </label>
         <label>
           Hồi chiêu 1 giây
-          <input type="checkbox" id="quick" disabled={online} />
+          <input type="checkbox" id="quick" disabled={online || local} />
         </label>
-        <label>
+        <label style={local ? { display: "none" } : undefined}>
           Độ khó / Bài tập
-          <select id="bot" disabled={online} aria-describedby="difficultyHint">
+          <select
+            id="bot"
+            disabled={online || local}
+            aria-describedby="difficultyHint"
+          >
             <optgroup label="Đấu bot">
               <option value="easy">Dễ</option>
               <option value="hard">Khó</option>
@@ -133,7 +161,7 @@ function App() {
             </optgroup>
           </select>
         </label>
-        {!online && <p id="difficultyHint" aria-live="polite"></p>}
+        {!online && !local && <p id="difficultyHint" aria-live="polite"></p>}
         <label>
           Di chuyển khi khóa
           <select id="orbit">
@@ -147,14 +175,14 @@ function App() {
         </label>
         <label>
           Máu vô hạn
-          <input id="immortal" disabled={online} type="checkbox" />
+          <input id="immortal" disabled={online || local} type="checkbox" />
         </label>
         <label>
           Hồi đổi nhanh (1 giây)
-          <input id="fast" disabled={online} type="checkbox" />
+          <input id="fast" disabled={online || local} type="checkbox" />
         </label>
         <details>
-          <summary>Combo 6 nhân vật · X nhẹ / Y nặng</summary>
+          <summary>Combo 9 nhân vật · X nhẹ / Y nặng</summary>
           <p>
             Bàn phím dùng J / K. PlayStation dùng □ / △. Bấm nhanh từng nút, giữ
             nút nặng để tích lực và kết thúc chuỗi.
@@ -178,7 +206,7 @@ function App() {
           ))}
         </details>
         <details>
-          <summary>Tra cứu 36 chiêu · thời gian hồi gốc</summary>
+          <summary>Tra cứu kỹ năng · thời gian hồi gốc</summary>
           {kits.map((kit, id) => (
             <details key={id}>
               <summary>{names[id]}</summary>
@@ -206,7 +234,7 @@ function App() {
           <br />
           X nhẹ · Y nặng (giữ 0,5 giây để tích lực) · A né · RB đỡ
           <br />
-          Xem chuỗi riêng trong mục Combo 6 nhân vật.
+          Xem chuỗi riêng trong mục Combo 9 nhân vật.
           <br />
           Chiêu 1–6 • B, RT + X / Y / B / RB / LB
           <br />
@@ -219,6 +247,9 @@ function App() {
           <br />
           Start rồi Y để đấu lại · Phím P tạm dừng · R đấu lại · F toàn màn hình
         </p>
+        {draft && (
+          <button onClick={() => location.reload()}>Chọn lại đội</button>
+        )}{" "}
         <button id="reset">{online ? "Rời trận" : "Đấu lại"}</button>{" "}
         <button id="resume">Tiếp tục</button>
       </dialog>

@@ -77,7 +77,7 @@ export function createRival(level: Difficulty, random = Math.random) {
     }
     answerAt = 0;
     if (s.disabled > f || s.dash > 0 || f - switched < 27) return cmd;
-    const id = s.side * 3 + slot,
+    const id = s.roster[slot],
       kit = kits[id];
     const available = (i: number) => s.cooldowns[i - 1] <= f;
     const vulnerable = f < afterDodge || s.stunUntil > f || foe.charge > 8;
@@ -179,7 +179,7 @@ export function createRival(level: Difficulty, random = Math.random) {
     };
     const signature = styles[id].signature;
     if (
-      dist < 165 &&
+      dist < (id === 8 ? 460 : 165) &&
       (!s.chain || signature.startsWith(s.path)) &&
       (s.chain || random() < 0.65)
     ) {

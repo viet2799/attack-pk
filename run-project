@@ -1,0 +1,54 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+
+case "$*" in
+  -h|--help)
+    echo './run-project            Chạy web, API, game server và PostgreSQL'
+    echo './run-project --offline  Chỉ chạy web để tập hoặc đấu hai tay cầm'
+    exit 0 ;;
+  ''|--offline) ;;
+  *) echo 'Dùng ./run-project hoặc ./run-project --offline' >&2; exit 2 ;;
+esac
+
+if ! command -v node >/dev/null || ! node -e 'const [a,b]=process.versions.node.split(".").map(Number);process.exit(a>20 || (a===20 && b>=19)?0:1)'; then
+  echo 'Cần Node.js 20.19 trở lên.' >&2
+  exit 1
+fi
+if ! command -v npm >/dev/null; then
+  echo 'Cần npm đi kèm Node.js để chạy project.' >&2
+  exit 1
+fi
+
+if [ "$#" -eq 0 ]; then
+  if ! docker compose version >/dev/null 2>&1; then
+    echo 'Cần Docker Compose. Dùng ./run-project --offline nếu chỉ muốn chơi trên máy.' >&2
+    exit 1
+  fi
+  if ! docker info >/dev/null 2>&1; then
+    if [ "$(uname -s)" = Darwin ] && [ -d /Applications/Docker.app ]; then
+      echo 'Đang mở Docker Desktop…'
+      open -g -a Docker
+      for i in $(seq 1 60); do
+        if docker info >/dev/null 2>&1; then break; fi
+        sleep 2
+      done
+    fi
+    if ! docker info >/dev/null 2>&1; then
+      echo 'Docker chưa sẵn sàng. Hãy bật Docker hoặc chạy ./run-project --offline.' >&2
+      exit 1
+    fi
+  fi
+fi
+
+if command -v pnpm >/dev/null && pnpm --version >/dev/null 2>&1; then
+  pnpm install --frozen-lockfile
+elif [ -x node_modules/.bin/tsx ] && [ -x apps/web/node_modules/.bin/vite ] &&
+     [ -d apps/api/node_modules/@nestjs/core ] && [ -d apps/game-server/node_modules/@colyseus/core ] &&
+     cmp -s pnpm-lock.yaml node_modules/.pnpm/lock.yaml; then
+  echo 'Dùng các thư viện đã cài trong project.'
+else
+  echo 'Đang dùng pnpm tạm thời qua npm để cài thư viện…'
+  npm exec --yes --prefer-offline --package=pnpm@10.34.10 -- pnpm install --frozen-lockfile
+fi
+exec node scripts/dev.mjs "$@"

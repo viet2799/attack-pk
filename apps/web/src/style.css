@@ -89,3 +89,143 @@ main canvas {
 #settings details p {
   margin: 6px 0;
 }
+.picker {
+  container-type: inline-size;
+  height: 100%;
+  background: radial-gradient(
+    ellipse at 50% 34%,
+    #18465a,
+    #0d2537 66%,
+    #0b1d2d
+  );
+  border: 1px solid #315269;
+  border-radius: 14px;
+  display: grid;
+  grid-template-rows: 12% 75% 13%;
+}
+.draftTitle,
+.draftFoot,
+.draftBody {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 3%;
+  font-size: 1.3cqw;
+  color: #bdd5df;
+}
+.draftTitle h2 {
+  font-size: 2.25cqw;
+  color: #ffe0a9;
+  margin: 0;
+}
+.draftFoot button {
+  font-size: 1.36cqw;
+  padding: 0.8cqw 2cqw;
+}
+.picker button:disabled {
+  opacity: 0.56;
+  cursor: default;
+}
+.lineup {
+  width: 21%;
+  display: grid;
+  gap: 0.8cqw;
+}
+.lineup h3 {
+  margin: 0;
+  color: var(--team);
+  font-size: 1.8cqw;
+}
+.lineup small {
+  margin-bottom: 0.8cqw;
+  font-size: 1.12cqw;
+}
+.lineup button,
+.cards button {
+  float: none;
+  position: relative;
+  background: #102638;
+  color: #eef9ff;
+  border: 1px solid #355467;
+  border-radius: 0.8cqw;
+}
+.lineup button {
+  text-align: left;
+  padding: 1.2cqw;
+  font-size: 1.36cqw;
+  font-weight: 600;
+}
+.lineup i {
+  color: var(--team);
+  margin-right: 0.6cqw;
+}
+.s0 {
+  --team: #ffd58b;
+}
+.s1 {
+  --team: #73e1ff;
+}
+.cards {
+  display: grid;
+  width: 49%;
+  height: 100%;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  gap: 0.65cqw;
+}
+.cards button {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  flex-direction: column;
+  padding: 0.7cqw;
+  background: radial-gradient(
+    ellipse at 50% 65%,
+    color-mix(in srgb, var(--color) 20%, #132a3d),
+    #0b1f32 86%
+  );
+}
+.cards canvas {
+  position: absolute;
+  top: 0;
+  height: 70%;
+  width: auto;
+  pointer-events: none;
+}
+.cards strong {
+  font-size: 1.36cqw;
+  letter-spacing: 0;
+  color: var(--color);
+}
+.cards small {
+  font-size: 1.04cqw;
+  font-weight: 400;
+}
+.cards button:has(.cursor.s0),
+.cards button:hover,
+.lineup button:hover {
+  border-color: #ffd58b;
+}
+.cards button:has(.cursor.s1) {
+  box-shadow: inset 0 0 0 2px #73e1ff;
+}
+.cursor,
+.badge {
+  position: absolute;
+  top: 0.55cqw;
+  font-size: 1.1cqw;
+  font-weight: 800;
+  color: #0e1a25;
+  background: var(--team);
+  padding: 0.18cqw 0.45cqw;
+  border-radius: 0.35cqw;
+}
+.badge {
+  top: auto;
+  bottom: 0.6cqw;
+}
+.cards .s0 {
+  left: 0.55cqw;
+}
+.cards .s1 {
+  right: 0.55cqw;
+}

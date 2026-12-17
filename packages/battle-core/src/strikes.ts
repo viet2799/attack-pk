@@ -1,3 +1,4 @@
+import type { Weight } from "./hitstop";
 import type { Motion } from "@vd/game-data";
 export type Strike = {
   x: number;
@@ -6,6 +7,7 @@ export type Strike = {
   radius: number;
   kind: "slash" | "beam" | "cone" | "nova" | "zone" | "trap" | "dash";
   power: number;
+  weight: Weight;
   stagger: number;
   push: number;
   breakGuard: boolean;

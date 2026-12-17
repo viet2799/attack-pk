@@ -8,7 +8,11 @@ type Atlas = { image: HTMLImageElement; clips: Record<string, Frame[][]> };
 const roster = ["knight", "boxer", "mage", "mage", "knight", "boxer"] as const;
 const scale = { knight: 1.38, boxer: 1.8, mage: 0.95 };
 const assets = new Map<string, Atlas>();
-export async function loadFighters() {
+let loading: Promise<void> | undefined;
+export function loadFighters() {
+  return (loading ??= loadAtlases());
+}
+async function loadAtlases() {
   await Promise.all(
     [...new Set(roster)].map(async (hero) => {
       const url = "/fighters/" + hero;
@@ -129,6 +133,7 @@ export function drawFighter(
   pose: Animation,
   size = 1,
 ) {
+  if (id >= 6) return drawDuck(ctx, id, x, y, pose, size);
   const hero = roster[id],
     atlas = assets.get(hero);
   if (!atlas) return false;
@@ -167,6 +172,115 @@ export function drawFighter(
     y + oy * zoom,
     w * zoom,
     h * zoom,
+  );
+  ctx.restore();
+  return true;
+}
+
+const ducks = ["Sword", "Cleaver", "Blaster"];
+const frames: Record<string, number> = {
+  Idle: 8,
+  Walk: 8,
+  Run: 8,
+  Block: 5,
+  Dodge: 8,
+  Hurt: 6,
+  Death: 9,
+  Attack1: 8,
+  Attack2: 9,
+  Attack3: 11,
+  Shoot: 7,
+  Burst: 12,
+  ChargedShot: 10,
+};
+const sheets = new Map<string, Promise<void>>();
+const duckImages = new Map<string, HTMLCanvasElement>();
+export function loadDucks(ids: number[], idleOnly = false) {
+  return Promise.all(
+    [...new Set(ids)]
+      .filter((id) => id >= 6)
+      .flatMap((id) =>
+        Object.keys(frames)
+          .filter((name) =>
+            idleOnly
+              ? name === "Idle"
+              : name.startsWith("Attack")
+                ? id !== 8
+                : ["Shoot", "Burst", "ChargedShot"].includes(name)
+                  ? id === 8
+                  : true,
+          )
+          .map((name) => {
+            const key = ducks[id - 6] + "_" + name;
+            if (!sheets.has(key)) {
+              const img = new Image();
+              img.src = "/fighters/ducks/" + key + ".png";
+              sheets.set(
+                key,
+                img.decode().then(() => {
+                  // Keep a half-size sheet for the arena instead of retaining full decoded PNGs.
+                  const c = document.createElement("canvas");
+                  c.width = img.width / 2;
+                  c.height = img.height / 2;
+                  c.getContext("2d")!.drawImage(img, 0, 0, c.width, c.height);
+                  duckImages.set(key, c);
+                }),
+              );
+            }
+            return sheets.get(key)!;
+          }),
+      ),
+  );
+}
+function drawDuck(
+  ctx: CanvasRenderingContext2D,
+  id: number,
+  x: number,
+  y: number,
+  pose: Animation,
+  size: number,
+) {
+  const ranged = id === 8;
+  const clips: Record<string, string> = {
+    walk: "Walk",
+    run: "Run",
+    guard: "Block",
+    parry: "Block",
+    hurt: "Hurt",
+    die: "Death",
+    evade: "Dodge",
+    light: ranged ? "Shoot" : "Attack1",
+    alt: ranged ? "Burst" : "Attack2",
+    heavy: ranged ? "ChargedShot" : "Attack3",
+  };
+  const name =
+    clips[
+      pose.name === "cast"
+        ? "alt"
+        : pose.name === "ultimate"
+          ? "heavy"
+          : pose.name
+    ] ?? "Idle";
+  const img = duckImages.get(ducks[id - 6] + "_" + name);
+  if (!img) return false;
+  const frame = Math.max(
+    0,
+    Math.min(frames[name] - 1, Math.floor(pose.progress * frames[name])),
+  );
+  ctx.save();
+  ctx.translate(x, y);
+  const z = size * 0.79;
+  ctx.scale(Math.cos(pose.angle) < 0 ? -z : z, z);
+  ctx.drawImage(
+    img,
+    (frame % 6) * 224,
+    Math.floor(frame / 6) * 224,
+    224,
+    224,
+    -112,
+    -182,
+    224,
+    224,
   );
   ctx.restore();
   return true;

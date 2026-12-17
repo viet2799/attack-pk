@@ -12,8 +12,21 @@ export const names = [
   "Thủy Giáp",
   "Thạch Nham",
   "Nguyệt Long",
+  "Vịt Kiếm",
+  "Vịt Dao",
+  "Vịt Súng",
 ];
-export const colors = [fire, "#ffe568", "#86f88d", ice, "#ffae87", "#d49aff"];
+export const colors = [
+  fire,
+  "#ffe568",
+  "#86f88d",
+  ice,
+  "#ffae87",
+  "#d49aff",
+  "#69ebcc",
+  "#ff8869",
+  "#7dc6ff",
+];
 export const specials = ["Bão lửa", "Chớp giật", "Mưa lá"];
 export function bench(hp: number[], current: number) {
   return hp.map((_, i) => i).filter((i) => i !== current);
@@ -94,6 +107,12 @@ export const kits: Skill[][] = [
     skill("Tinh vân", "haste", 12, 38, 0, 300),
     skill("Ánh trăng", "beam", 17, 36, 910, 16),
   ],
+];
+// The three warriors borrow elemental skills from the original roster.
+kits.push(kits[1], kits[4], kits[3]);
+export const defaultTeams = [
+  [0, 1, 2],
+  [3, 4, 5],
 ];
 export const descriptions: Record<SkillKind, string> = {
   bolt: "Bắn thẳng",

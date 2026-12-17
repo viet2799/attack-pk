@@ -1,7 +1,9 @@
+import { stopTicks, type Impact, type Weight } from "./hitstop";
+export * from "./hitstop";
 import { createRival, type Difficulty } from "./rival";
 export { difficulties, type Difficulty } from "./rival";
 import { covers, type Strike } from "./strikes";
-import { kits, styles, continues } from "@vd/game-data";
+import { defaultTeams, kits, styles, continues } from "@vd/game-data";
 import {
   fire,
   ice,
@@ -77,6 +79,7 @@ export function createSide(
   side = 0,
   online = false,
   allowFocus = !online,
+  teams = defaultTeams,
 ) {
   let focusUntil = 0,
     focusReady = 0,
@@ -166,7 +169,21 @@ export function createSide(
     foeStrikes: Strike[] = [],
     enemyShield = 0,
     enemyCharge = 0;
-  const current = () => slot + side * 3;
+  let impact: Impact | null = null;
+  function contact(
+    target: number,
+    x: number,
+    y: number,
+    a: number,
+    weight: Weight,
+    color: string,
+  ) {
+    if (!impact || stopTicks[weight] > stopTicks[impact.weight])
+      impact = { f, target, x, y, a, weight, color };
+  }
+  const roster = teams[side],
+    enemies = teams[1 - side];
+  const current = () => roster[slot];
   function cancelChain() {
     path = "";
     chain = 0;
@@ -184,6 +201,7 @@ export function createSide(
     push = 0,
     breakGuard = false,
     drain = false,
+    weight: Weight = "spark",
   ) {
     const a = p.face;
     const dist =
@@ -209,6 +227,7 @@ export function createSide(
       spent: false,
       color: colors[current()],
       origin: slot,
+      weight,
       motion:
         kind === "slash" ? styles[current()].moves[p.combo]?.motion : undefined,
     });
@@ -250,7 +269,7 @@ export function createSide(
         floor(total / move.hits.length) +
         (i < total % move.hits.length ? 1 : 0);
       strike(
-        "slash",
+        current() === 8 ? "beam" : "slash",
         power,
         move.range,
         delay,
@@ -258,6 +277,7 @@ export function createSide(
         !last ? 0 : move.effect === "push" ? 90 : finish ? 32 : 0,
         charged || move.effect === "break",
         move.effect === "drain",
+        !last ? "rapid" : charged ? "charged" : heavy ? "heavy" : "light",
       );
     }
     recovery = f + move.ticks;
@@ -442,6 +462,8 @@ export function createSide(
         h.y = p.y;
       }
       if (f < h.impact) continue;
+      const hitX = e.x,
+        hitY = e.y;
       let result = 0;
       if (opponent) result = opponent(h);
       else if (covers(h, e.x, e.y)) {
@@ -466,7 +488,8 @@ export function createSide(
           team[h.origin] = min(100, team[h.origin] + round(h.power / 2));
           p.hp = team[slot];
         }
-        shake = h.power >= 14 ? 5 : 2;
+        contact(1 - side, hitX, hitY, h.a, h.weight, h.color);
+        shake = h.kind === "slash" ? 0 : h.power >= 14 ? 5 : 2;
         rumble++;
       }
     }
@@ -474,6 +497,7 @@ export function createSide(
 
   function view() {
     return {
+      impact,
       focus: max(0, focusUntil - f),
       enemyGuard,
       shield,
@@ -507,6 +531,8 @@ export function createSide(
       ending,
       bullets,
       fx,
+      roster,
+      enemies,
       team,
       rivals,
       slot,
@@ -561,11 +587,11 @@ export function createSide(
     guardAt = dodgeAt = -999;
     switchAt = forced ? -999 : f;
     ready = f + (settings.fast ? 60 : 480);
-    spark(p.x, Y + p.y * S - 32, colors[slot + side * 3], 36);
+    spark(p.x, Y + p.y * S - 32, colors[current()], 36);
     message(
-      names[slot + side * 3] + " vào sân",
+      names[current()] + " vào sân",
       forced ? "Đổi tự động" : "",
-      colors[slot + side * 3],
+      colors[current()],
       27,
     );
   }
@@ -576,7 +602,7 @@ export function createSide(
     animate(e, "idle");
     e.launchEnd = 0;
     e.flash = 0.12;
-    spark(e.x, Y + e.y * S - 30, colors[foe + (1 - side) * 3], 38);
+    spark(e.x, Y + e.y * S - 30, colors[enemies[foe]], 38);
     wind = 0;
     wait = 0.85;
     melee = false;
@@ -669,6 +695,14 @@ export function createSide(
       else message("Trúng đòn", "", fire, 22);
       hitUntil = f + 11;
       if (online && b?.reflect) disabled = f + 60;
+      contact(
+        side,
+        p.x,
+        p.y,
+        b?.a ?? target,
+        b ? "spark" : "heavy",
+        b?.color ?? colors[enemies[foe]],
+      );
       damage(true, b?.damage ?? 10);
     }
   }
@@ -681,20 +715,20 @@ export function createSide(
     cd = 0.32;
     if (choice === 1) shot(p, a, false, 1250, 11, 14);
     else if (choice === 2) shot(p, a, false, 610, 28, 26);
-    else if (slot === 0) {
+    else if (current() % 3 === 0) {
       for (let i = -2; i <= 2; i++) shot(p, a + i * 0.11, false, 780, 14, 8);
-    } else if (slot === 1) {
+    } else if (current() % 3 === 1) {
       shot(p, a, false, 1550, 16, 18, true);
     } else {
       for (let i = -1; i <= 1; i++) shot(p, a + i * 0.08, false, 860, 19, 9);
     }
     message(
-      ["", "Phản nhanh", "Phản mạnh", specials[slot]][choice],
-      names[slot + side * 3],
-      colors[slot + side * 3],
+      ["", "Phản nhanh", "Phản mạnh", specials[current() % 3]][choice],
+      names[current()],
+      colors[current()],
       38,
     );
-    spark(p.x, Y + p.y * S - 32, colors[slot + side * 3], 28);
+    spark(p.x, Y + p.y * S - 32, colors[current()], 28);
   }
   function spark(x: number, y: number, c: string, count = 12) {
     for (let i = 0; i < count; i++) {
@@ -735,11 +769,12 @@ export function createSide(
       r,
       damage,
       reflect,
-      color: colors[bad ? foe + (1 - side) * 3 : slot + side * 3],
+      color: colors[bad ? enemies[foe] : current()],
     });
   }
 
   function advance(input: Input, scale = 1) {
+    impact = null;
     motionScale = scale;
     if (scale < 1) {
       p.actionAt += 1 - scale;
@@ -1029,6 +1064,7 @@ export function createSide(
       if (b.bad ? intercept(b) : opponent ? opponent(b) : false) continue;
       if (!b.bad && !opponent && hypot(b.x - e.x, b.y - e.y) < b.r + 29) {
         if (b.reflect) stun(60);
+        contact(1 - side, e.x, e.y, b.a, "spark", b.color);
         damage(false, b.damage);
       } else if (hypot((b.x - 640) / 540, b.y / 420) < 1) bullets.push(b);
     }
@@ -1066,9 +1102,10 @@ export function createDuel(
   settings: Settings = { ...normal },
   local = false,
   player = 0,
+  teams = defaultTeams,
 ) {
   const sides = [0, 1].map((i) =>
-    createSide(settings, i, true, local && i === player),
+    createSide(settings, i, true, local && i === player, teams),
   );
   function sync() {
     for (const i of [0, 1]) sides[i].sync(sides[1 - i].view());
@@ -1099,6 +1136,13 @@ export function createDuel(
       other = sides[1 - i].view();
     return {
       ...v,
+      impact:
+        [v.impact, other.impact]
+          .filter((h): h is Impact => !!h)
+          .sort(
+            (a, b) =>
+              stopTicks[b.weight] - stopTicks[a.weight] || a.target - b.target,
+          )[0] ?? null,
       bullets: [
         ...v.bullets,
         ...other.bullets.map((b) => ({ ...b, bad: true })),
@@ -1115,8 +1159,9 @@ export function createBotMatch(
   side: number,
   level: Difficulty,
   random = Math.random,
+  teams = defaultTeams,
 ) {
-  const duel = createDuel(settings, true, side),
+  const duel = createDuel(settings, true, side, teams),
     decide = createRival(level, random);
   let started = false,
     drift = { ...neutral };

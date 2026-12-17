@@ -1,13 +1,69 @@
 # Vân Đài 3v3
 
-Dùng Node.js 20.19+, pnpm và Docker Compose cho chế độ đầy đủ. Đã thử trên macOS với pnpm 11.25.0.
+[Tổng kết tính năng, kiến trúc và kiểm thử](docs/tong-ket.md) · [Tra cứu 30 combo và 36 kỹ năng](docs/chien-dau.md)
+
+## Chạy project
+
+Mở Terminal ở thư mục gốc của project, nơi có file `run-project`. Trên máy Mac hiện tại, chạy hai dòng sau.
 
 ```sh
-pnpm install --frozen-lockfile
-pnpm dev
+cd /Users/vietphenikaax/Documents/code/pokemon
+./run-project
 ```
 
-Mở http://127.0.0.1:5173/ để đấu bot. Lệnh dev khởi động PostgreSQL riêng, NestJS, Colyseus và Vite. Ctrl+C dừng các tiến trình Node. Dùng `docker compose stop db` để dừng database và giữ dữ liệu.
+Khi thấy **Vân Đài đã sẵn sàng**, mở [game trên trình duyệt](http://127.0.0.1:5173/). Giữ Terminal mở trong lúc chơi. Script cài các thư viện đúng phiên bản trong `pnpm-lock.yaml`, đợi PostgreSQL sẵn sàng rồi khởi động API, game server và web. Nếu web của chính thư mục này đã chạy, script dùng lại phiên đó.
+
+**Chỉ đấu máy, tập combo hoặc chơi hai tay cầm** thì chạy lệnh dưới đây. Chế độ này chỉ cần web, có thể chơi khi Docker đang tắt. PvP online và lịch sử trận cần backend.
+
+```sh
+./run-project --offline
+```
+
+### Chuẩn bị trên máy mới
+
+- Dùng macOS, Linux hoặc WSL với Node.js 20.19 trở lên và npm. Kiểm tra bằng `node -v` và `npm -v`. Khi máy chưa có pnpm, `./run-project` dùng lại thư viện đã cài nếu khớp với lockfile. Nếu cần cài, script tự gọi pnpm 10.34.10 qua npm, không yêu cầu cài pnpm toàn máy.
+- Để chạy đầy đủ, cài Docker có Compose hỗ trợ `up --wait`. Kiểm tra bằng `docker compose version` và `docker info`. Trên macOS, script tự mở Docker Desktop nếu ứng dụng nằm trong `/Applications`. Trên Linux, bật Docker trước khi chạy.
+- Lần đầu cần mạng để tải các thư viện và image PostgreSQL còn thiếu. Cấu hình mặc định dùng database cục bộ và tự tạo bảng lịch sử. Không cần tạo file `.env`. Nếu shell đã đặt `DATABASE_URL`, backend sẽ dùng giá trị đó. Chạy `unset DATABASE_URL` để trở về database cục bộ.
+
+### Kiểm tra các dịch vụ
+
+| Dịch vụ | Địa chỉ | Cách kiểm tra |
+| --- | --- | --- |
+| Web Vite | [Mở game](http://127.0.0.1:5173/) | Hiện màn hình chọn đội |
+| API NestJS | [Kiểm tra kết nối](http://127.0.0.1:3010/api/health) | Trả về `{"status":"ok","database":"postgres"}` |
+| Colyseus | `ws://127.0.0.1:2567` | Mở [PvP online](http://127.0.0.1:5173/?practice=online) ở hai tab để ghép trận |
+| PostgreSQL | `127.0.0.1:5434` | Chạy `docker compose ps` và kiểm tra trạng thái `healthy` |
+
+### Dừng và chạy lại
+
+Nhấn **Ctrl+C** trong Terminal để dừng các tiến trình Node do lệnh vừa mở. Web đã chạy từ trước vẫn hoạt động. PostgreSQL chạy nền và lưu dữ liệu trong volume. Để dừng cả database mà vẫn giữ lịch sử, chạy thêm lệnh sau.
+
+```sh
+docker compose stop db
+```
+
+Chạy lại bằng `./run-project`. Để xem các tùy chọn, dùng `./run-project --help`.
+
+### Xử lý lỗi thường gặp
+
+| Hiện tượng | Cách xử lý |
+| --- | --- |
+| `Permission denied` | Chạy `chmod +x run-project` rồi thử lại |
+| Docker chưa sẵn sàng | Mở Docker Desktop, đợi `docker info` chạy được hoặc dùng `./run-project --offline` |
+| Cổng bị chiếm | Kiểm tra phiên trước bằng `lsof -nP -iTCP:3010 -sTCP:LISTEN`, thay 3010 bằng cổng ghi trong lỗi. Nếu đúng là phiên game trước, dùng luôn phiên đó hoặc nhấn Ctrl+C tại Terminal cũ |
+| Thiếu thư viện hoặc lỗi tải gói | Kiểm tra kết nối mạng rồi chạy `npm exec --yes --package=pnpm@10.34.10 -- pnpm install --frozen-lockfile` để xem lỗi cụ thể |
+
+Nếu đã cài pnpm và thư viện, có thể chạy thủ công bằng `pnpm dev` cho toàn bộ hệ thống hoặc `pnpm web` cho riêng frontend. Dùng `pnpm test` để kiểm tra gameplay và `pnpm build` để kiểm tra TypeScript và đóng gói web.
+
+## Chọn đội 3v3 trên cùng máy
+
+Chạy `./run-project --offline` và mở [Đấu máy](http://127.0.0.1:5173/?practice=bot) hoặc [2 tay cầm](http://127.0.0.1:5173/?practice=local). Chọn ba tướng khác nhau trong mỗi đội. Hai bên có thể chọn cùng một tướng. Tướng chọn đầu tiên sẽ xuất trận.
+
+- Khi đấu máy, chọn bằng chuột hoặc phím mũi tên và Space, rồi nhấn Enter. Máy bốc ngẫu nhiên ba tướng khi vào trận.
+- Khi chơi hai người, nhấn một nút trên mỗi tay cầm để trình duyệt nhận thiết bị. P1 màu vàng, P2 màu xanh. Dùng cần trái hoặc D-pad để di chuyển, A chọn hoặc bỏ, B hoàn tác lựa chọn cuối. Nhấn Start khi cả hai đã chọn đủ. Nếu mất kết nối, trận sẽ tạm dừng. Cắm lại và nhấn Start.
+- Sau trận, A đấu lại với hai đội cũ, B trở về chọn đội. Khi đang đấu có thể nhấn Start rồi B để chọn lại.
+- Vịt Kiếm, Vịt Dao và Vịt Súng có combo riêng, dùng lần lượt bộ kỹ năng của Lôi Miêu, Thạch Nham và Thủy Giáp. Ảnh DuckWarriorPack chỉ có góc ngang. Mũi tên dưới chân biểu thị hướng ngắm thực tế.
+- Đấu hai người dùng luật PvP, có hit stop chung và tắt làm chậm sau né hoàn hảo. Các bài tập và phòng online vẫn dùng đội hình gốc.
 
 ## Tập offline
 
@@ -52,7 +108,7 @@ Nhấn một nút tay cầm khi tab game đang được chọn. Phòng thủ và
 Mở http://127.0.0.1:5173/?practice=online trong hai cửa sổ. Hai client cùng hàng chờ sẽ ghép vào một trận. Mỗi người điều khiển một đội ba con. Rời trận sau khi ghép tính thua. Mở menu không dừng server. Các dịch vụ chỉ nghe trên loopback.
 
 - apps/web dùng React, Vite và PixiJS cho cảnh và nhân vật. Canvas 2D vẽ texture, HUD, hiệu ứng và dự phòng khi WebGL không dùng được.
-- apps/game-server chạy Colyseus cổng 2567, nhận input, mô phỏng trận đấu và gửi trạng thái sau mỗi hai tick.
+- apps/game-server chạy Colyseus cổng 2567, nhận input, mô phỏng trận đấu và gửi trạng thái sau mỗi hai tick và ngay khi có va chạm hoặc kết thúc trận.
 - apps/api chạy NestJS với Fastify tại http://127.0.0.1:3010/api với GET /health, /creatures và /matches.
 - packages/battle-core chạy chung offline và PvP. packages/game-data chứa dữ liệu đội. packages/shared-types định nghĩa input. packages/database dùng Drizzle và PostgreSQL 16, cổng máy chủ 5434.
 - Đây là bản local. Chưa có đăng nhập, xếp hạng, kết nối lại hoặc dự đoán chuyển động mạng.
@@ -100,3 +156,16 @@ Ba bộ miễn phí của [Hormelz](https://hormelz.itch.io/) theo [CC0 1.0](htt
 - [8 Directional 2DHD Character](https://hormelz.itch.io/8-directional-char).
 
 Mỗi tệp JSON ánh xạ tên động tác sang 8 dãy khung, bắt đầu từ phải và quay theo chiều kim đồng hồ. Mỗi khung lưu [x, y, rộng, cao, lệch X, lệch Y] trong ảnh PNG cùng tên, tính độ lệch từ điểm đặt chân.
+
+### Hiệu ứng trúng đòn và hit stop
+
+Trong [sân Combo](http://127.0.0.1:5173/?practice=combo), thử X, nhấn thả Y, rồi giữ Y ít nhất 0,5 giây và thả. Bàn phím dùng J và K. So sánh khi đứng trong tầm đánh và khi đánh hụt.
+
+| Đòn trúng | Thời gian khựng ở 60 Hz | Phản hồi |
+| --- | --- | --- |
+| Cú giữa chuỗi đấm liên hoàn | 1 tick · 17 ms | Tia ngắn, rung nhẹ |
+| Nhẹ | 2 tick · 33 ms | Lóe nhỏ, rung nhanh |
+| Nặng | 6 tick · 100 ms | Vòng xung kích, rung mạnh theo hướng đánh |
+| Tích lực | 8 tick · 133 ms | Vòng rộng hơn, rung lâu hơn |
+
+Khi khựng, cả hai bên cùng dừng, thời gian hồi chiêu và cửa sổ combo được giữ nguyên. Game vẫn đọc lệnh, lưu tối đa 4 lần bấm và ưu tiên né, đỡ hoặc đổi nhân vật. Đánh hụt, né thành công và đỡ chuẩn không kích hoạt hit stop. Đạn và kỹ năng có hiệu ứng va chạm riêng, không làm dừng trận. Rung phụ thuộc tay cầm và trình duyệt.
