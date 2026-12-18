@@ -1,3 +1,4 @@
+import { Portrait } from "./portraits";
 import { ArenaPicker } from "./arenaPicker";
 import type { ArenaId } from "@vd/game-data";
 import React, { useEffect, useRef, useState } from "react";
@@ -64,10 +65,10 @@ export function Picker({
   }, []);
   useEffect(() => {
     if (!ready || selection) return;
-    const portraits = Array.from(root.current!.querySelectorAll("canvas"));
+    const previews = Array.from(root.current!.querySelectorAll("canvas"));
     let timer = 0;
     function paint() {
-      portraits.forEach((canvas, i) => {
+      previews.forEach((canvas, i) => {
         const ctx = canvas.getContext("2d")!;
         ctx.clearRect(0, 0, 180, 132);
         drawFighter(
@@ -240,7 +241,10 @@ export function Picker({
               if (teams[side][n] != null) choose(side, teams[side][n]);
             }}
           >
-            <i>0{n + 1}</i>{" "}
+            <i>0{n + 1}</i>
+            {teams[side][n] != null && (
+              <Portrait id={teams[side][n]} decorative />
+            )}
             {cpu ? "?" : (names[teams[side][n]] ?? "Chọn tướng")}
           </button>
         ))}
@@ -269,7 +273,7 @@ export function Picker({
               }}
               style={{ "--color": colors[id] } as React.CSSProperties}
             >
-              <canvas data-hero={id} width="180" height="132" />
+              <Portrait id={id} decorative />
               <strong>{names[id]}</strong>
 
               {cursor.map(

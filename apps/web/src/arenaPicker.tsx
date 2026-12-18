@@ -4,7 +4,6 @@ import {
   arenaImage,
   chooseArena,
   names,
-  legendAt,
   type ArenaId,
 } from "@vd/game-data";
 import { atmosphere, loadArena } from "./environment";
@@ -12,21 +11,7 @@ import { atmosphere, loadArena } from "./environment";
 import type { Match } from "./picker";
 import "./arenaPicker.css";
 
-const portrait = (id: number) => "/fighters/vs/" + legendAt(id).asset + ".webp";
-function Portrait({ id }: { id: number }) {
-  return (
-    <img
-      alt={names[id]}
-      src={portrait(id)}
-      onError={(e) => {
-        e.currentTarget.onerror = null;
-        if (!e.currentTarget.src.endsWith("-face.webp"))
-          e.currentTarget.src =
-            "/fighters/legends/" + legendAt(id).asset + "-face.webp";
-      }}
-    />
-  );
-}
+import { Portrait, loadAvatars } from "./portraits";
 type Draft = Omit<Match, "arena">;
 const randomIndex = arenas.length;
 const options = [...arenas.map((a) => a.name), "Ngẫu nhiên"];
@@ -85,10 +70,7 @@ export function ArenaPicker({
     } else back();
   }
   useEffect(() => {
-    for (const id of new Set(teams.flat())) {
-      const img = new Image();
-      img.src = portrait(id);
-    }
+    void loadAvatars(teams.flat());
     for (const a of arenas) void loadArena(a.id).catch(() => {});
   }, []);
   useEffect(() => {

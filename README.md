@@ -55,6 +55,60 @@ Chạy lại bằng `./run-project`. Để xem các tùy chọn, dùng `./run-pr
 
 Nếu đã cài pnpm và thư viện, có thể chạy thủ công bằng `pnpm dev` cho toàn bộ hệ thống hoặc `pnpm web` cho riêng frontend. Dùng `pnpm test` để kiểm tra gameplay và `pnpm build` để kiểm tra TypeScript và đóng gói web.
 
+## Tập combo trên không
+
+Vào [sân Combo](http://127.0.0.1:5173/?practice=combo). Bia đứng yên, máu vô hạn và thời gian hồi đổi tướng là 1 giây. Nhấn thả từng nút, theo gợi ý và thanh thời gian trên màn hình.
+
+| Thao tác | Tay cầm Xbox | Bàn phím |
+| --- | --- | --- |
+| Hất tung khi đòn cuối trúng sạch | X X Y | J J K |
+| Lướt đuổi theo khi thấy HẤT TUNG | A | Space |
+| Nối hai đòn trên không | X Y | J K |
+| Đổi sang đồng đội còn sống khi đổi tướng đã hồi | D-pad trái hoặc phải | 1 hoặc 2 |
+| Đập đối thủ xuống đất | Y | K |
+
+Nếu bỏ qua bước đuổi theo, chuỗi cũ vẫn có thể ra chiêu kết thúc. Lướt đuổi theo là thao tác tấn công, không cho khung né hoàn hảo. Mỗi lần hất tung chỉ nối được một lần đổi. Đổi nối đòn dùng chung thời gian hồi với đổi thường.
+
+Để tập **Dash Cancel** trên mặt đất, bấm X, chờ đánh trúng, bấm A ngay lúc khựng rồi bấm X tiếp (J, Space, J). Khi né đã hồi, thao tác này hủy phần thu đòn và giữ nhánh XX. Không gạt cần để tự dừng gần mục tiêu hoặc gạt cần chọn hướng. Đánh hụt hoặc bị đỡ sẽ mất chuỗi. Hủy đòn cũng ngắt tiến độ tích tất sát.
+
+### Học đòn từng bước
+
+Mở [Học đòn](http://127.0.0.1:5173/?practice=basics) để tập X, Y, XY, XXY, YX và YYX. Trên bàn phím dùng J và K. Bấm lần lượt theo hướng dẫn, có thể bấm đón một đòn tiếp theo. Nếu sai, game lặp lại bài vừa tập.
+
+Để chuyển bài, nhấn Start rồi dùng D-pad trái/phải hoặc nhấn P và chọn bài trong menu. Các bài [Né đòn](http://127.0.0.1:5173/?practice=dodge), [Đỡ phản đòn](http://127.0.0.1:5173/?practice=parry) và [Phòng thủ hỗn hợp](http://127.0.0.1:5173/?practice=defense) cho một lần thử mỗi lượt. Bot thay đổi lúc ra đòn và đòn nhẹ/nặng. Dùng A hoặc Space để né, RB hoặc E để đỡ. Bấm RB trong menu để hiện thanh timing.
+
+### Tập nối đòn
+
+Trong **Học đòn**, bấm Start hoặc P rồi chọn bài. Dùng D-pad trái/phải trong menu để chuyển nhanh. Các nút dưới đây là mặc định trên tay cầm Xbox.
+
+| Bài | Chuỗi | Mốc cần nhìn |
+| --- | --- | --- |
+| [Air Combo](http://127.0.0.1:5173/?practice=air) | X → X → Y → A → X → Y | Đợi Y hất tung rồi bấm A đuổi theo. |
+| [Dash Cancel](http://127.0.0.1:5173/?practice=cancel) | X → A → X | Bấm A ngay khi đòn đầu chạm, rồi bấm X khi đang lướt. |
+| [Switch Combo](http://127.0.0.1:5173/?practice=switch) | X → X → Y → A → X → Y → (← hoặc →) → Y | Chọn một đồng đội rồi đợi tướng mới vào sân để đập xuống. |
+
+Ô vàng báo chờ, ô xanh báo có thể bấm. Thanh xanh cho biết thời gian còn lại, tính theo nhịp mô phỏng và dừng trong lúc hit stop. Nút đầu tiên không giới hạn thời gian. Bài tập tự căn hướng, nhận đòn nặng dưới dạng nhấn nhanh và tự lặp sau mỗi lượt.
+
+Mở **Start / P → Đổi nút tay cầm và bàn phím** để gán lại các nút chiến đấu. Chọn một nút đang dùng sẽ hoán đổi hai thao tác. Trình duyệt lưu cấu hình chung cho hai tay cầm. Các nút menu và chọn tướng giữ nguyên. Dùng **Khôi phục nút mặc định** để đặt lại.
+
+### Tập canh né và phản công
+
+Mở [Air Clash](http://127.0.0.1:5173/?practice=clash) hoặc [chỉ tập Air Recovery](http://127.0.0.1:5173/?practice=recovery). Bot đổi nhịp giữa các đòn, thời điểm đuổi theo và tốc độ ra đòn trên không ở mỗi lượt. Bài tập khóa di chuyển và đánh trước khi bị hất lên, dùng máu vô hạn, rồi tự đặt lại vị trí sau mỗi lượt.
+
+Mặc định thanh timing và lời nhắc né được ẩn. Mở menu bằng Start hoặc P, nhấn RB / R1 hoặc chọn ô **Hiện thanh timing và gợi ý phòng thủ**. Lựa chọn được lưu trên trình duyệt và không làm mất chuỗi tập. Kết quả vẫn hiện sau va chạm.
+
+Bấm A (Space) trong 200 ms cuối trước khi đòn chạm (vùng xanh nếu bật thanh timing), sau đó bấm Y (K) để phản công. Trong bài Air Clash, bot luôn né lại đòn phản công để tạo va chạm. Trong bài Air Recovery, bot để bạn đánh trúng. Kết quả hiển thị theo nhịp mô phỏng 60 Hz, mỗi nhịp khoảng 16,7 ms.
+
+Nhấn Start để tạm dừng, D-pad trái/phải đổi bài, Start để tiếp tục. Đổi bài hoặc nhấn R sẽ đặt lại thống kê.
+
+### Thoát combo trên không
+
+Trong [đấu máy Cực khó](http://127.0.0.1:5173/?practice=bot&difficulty=expert) hoặc khi đấu hai người, bấm A (Xbox), ✕ (PlayStation) hoặc Space đúng lúc đòn trên không sắp chạm. Mỗi lần bị hất tung chỉ được thử một lần, kể cả khi đối thủ thay tướng. Hồi né dưới đất được tính riêng. Bấm từ lúc đối thủ lấy đà để bật ra (vàng), hoặc trong 200 ms cuối để đảo thế (xanh). Game nhận cả cú bấm đón tối đa 100 ms trước lúc lấy đà. Bấm sớm hơn sẽ mất lượt. Có thể chờ đến cú đập cuối.
+
+Sau **Perfect Air Recovery**, có khoảng nửa giây để quyết định. X (J) phản công nhanh rồi nối Y (K). Y (K) đập thẳng xuống. A (Space) kèm hướng để rút lui. D-pad trái/phải (1/2) đổi đồng đội còn sống nếu đã hồi đổi, sau đó Y để đập xuống.
+
+Nếu bên kia cũng né hoàn hảo đòn phản công trong cùng pha trên không thì **Air Clash** đẩy cả hai ra, không tính sát thương của đòn va chạm. Bot Dễ, Khó và Cực khó lần lượt có 10%, 40% và 75% khả năng thử thoát. Timing vẫn quyết định kết quả.
+
 ## Chọn đội 3v3 trên cùng máy
 
 Chạy `./run-project --offline` và mở [Đấu máy](http://127.0.0.1:5173/?practice=bot) hoặc [2 tay cầm](http://127.0.0.1:5173/?practice=local). Chọn ba tướng khác nhau trong mỗi đội. Hai bên có thể chọn cùng một tướng. Tướng chọn đầu tiên sẽ xuất trận.
@@ -113,7 +167,7 @@ Mỗi nhân vật có nhiều nhánh kết thúc chuỗi. Nhấn X để đánh 
 
 Nhấn né hoặc đỡ để bỏ hàng chờ. Sau Perfect Switch, X/Y ưu tiên phản công.
 
-Nhấn một nút tay cầm khi tab game đang được chọn. Phòng thủ và đổi chuẩn có cửa sổ 9 tick, né chuẩn 11 tick, phản công sau đổi 30 tick. Mỗi giây mô phỏng có 60 tick. Chế độ tập có thể chỉnh vùng chết và cách di chuyển khi khóa.
+Nhấn một nút tay cầm khi tab game đang được chọn. Né, đỡ và thoát trên không đạt mức hoàn hảo khi bấm từ 12 tick trước đến lúc chạm. Đổi chuẩn có cửa sổ 9 tick, phản công sau đổi 30 tick. Mỗi giây mô phỏng có 60 tick. Chế độ tập có thể chỉnh vùng chết và cách di chuyển khi khóa.
 
 ## PvP trên máy phát triển
 
@@ -139,7 +193,9 @@ Mở [Đấu bot](http://127.0.0.1:5173/?practice=bot), nhấn Start hoặc P v�
 | --- | --- | --- |
 | Dễ | 22 tick | Di chuyển chậm, ít đỡ, ngắm thẳng |
 | Khó | 12 tick | Giữ khoảng cách, nối combo và đổi quái khi yếu |
-| Cực khó | 7 tick | Phòng thủ thường xuyên, ép sát sau cú né và canh đổi phản công |
+| Cực khó | 7 tick | Ưu tiên lướt hủy đòn sau khi đánh trúng, hất tung và đổi tướng giữa combo |
+
+Mở [đấu máy Cực khó](http://127.0.0.1:5173/?practice=bot&difficulty=expert) để thử ngay. Bot ưu tiên chuỗi X X Y khi có thể đổi tướng. Khi Y hất tung thành công, máy lướt theo, đánh X Y, chọn đồng đội còn nhiều máu nhất và dùng Y đập xuống. Dễ và Khó cũng dùng chuỗi này nhưng chậm và ít thường xuyên hơn. Nhãn dưới thanh máu máy cho biết bước hiện tại.
 
 Cả ba mức dùng chung luật sát thương và hồi chiêu. Bot Thường cũ nằm trong bài Tập hỗn hợp.
 

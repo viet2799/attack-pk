@@ -1,3 +1,6 @@
+import { bindings, labels } from "./bindings";
+import { BindingSettings } from "./BindingSettings";
+import { lessons, titles } from "./lessons";
 import {
   finishers,
   finishEffects,
@@ -16,6 +19,11 @@ const online = mode === "online";
 const local = mode === "local";
 const draft = local || mode === "bot";
 function App() {
+  const [, setControls] = useState(bindings);
+  const btn = labels(true),
+    kb = labels(false);
+  const showPath = (path: string) => notation(path, btn.light, btn.heavy);
+
   const [match, setMatch] = useState<Match>();
   const picking = draft && !match;
   const [status, setStatus] = useState(
@@ -72,14 +80,22 @@ function App() {
           {[
             ["bot", "Đấu máy"],
             ["local", "2 tay cầm"],
+            ["basics", "Học đòn"],
             ["combo", "Combo"],
+            ["clash", "Thoát trên không"],
             ["melee", "Cận chiến"],
             ["shots", "Đạn thẳng"],
             ["online", "PvP online"],
           ].map(([id, label]) => (
             <a
               key={id}
-              aria-current={mode === id ? "page" : undefined}
+              aria-current={
+                mode === id ||
+                (id === "basics" && lessons.some((x) => x === mode)) ||
+                (id === "clash" && mode === "recovery")
+                  ? "page"
+                  : undefined
+              }
               href={"?practice=" + id}
             >
               {label}
@@ -110,7 +126,7 @@ function App() {
             id="arena"
             width="1280"
             height="720"
-            aria-label="Vân Đài. WASD di chuyển, Space né, Shift khóa mục tiêu, J nhẹ, K nặng, E đỡ, Esc tạm dừng."
+            aria-label={`Vân Đài. WASD di chuyển, ${kb.dodge} né, ${kb.lock} khóa mục tiêu, ${kb.light} nhẹ, ${kb.heavy} nặng, ${kb.block} đỡ, Esc tạm dừng.`}
           ></canvas>
         )}
       </main>
@@ -142,15 +158,29 @@ function App() {
               <option value="hard">Khó</option>
               <option value="expert">Cực khó</option>
             </optgroup>
+            <optgroup label="Học đòn">
+              {lessons.map((x) => (
+                <option key={x} value={x}>
+                  {titles[x]}
+                </option>
+              ))}
+            </optgroup>
             <optgroup label="Luyện tập">
               <option value="shots">Tập đạn thẳng</option>
               <option value="combo">Đứng yên</option>
+              <option value="recovery">Air Recovery</option>
+              <option value="clash">Air Clash</option>
               <option value="melee">Tập cận chiến</option>
               <option value="mixed">Tập hỗn hợp</option>
             </optgroup>
           </select>
         </label>
         {!online && !local && <p id="difficultyHint" aria-live="polite"></p>}
+        <BindingSettings onChange={setControls} />
+        <label id="timingOption" style={{ display: "none" }}>
+          Hiện thanh timing và gợi ý phòng thủ (RB / R1)
+          <input type="checkbox" id="airTiming" />
+        </label>
         <label>
           Di chuyển khi khóa
           <select id="orbit">
@@ -171,16 +201,18 @@ function App() {
           <input id="fast" disabled={online || local} type="checkbox" />
         </label>
         <details>
-          <summary>Combo {names.length} nhân vật · X nhẹ / Y nặng</summary>
+          <summary>
+            Combo {names.length} nhân vật · {btn.light} nhẹ / {btn.heavy} nặng
+          </summary>
           <p>
-            Bàn phím dùng J / K. PlayStation dùng □ / △. Dừng sau khi đòn cuối
-            trúng để tung chiêu. Bấm tiếp trong lúc ra đòn để nối chuỗi dài hơn.
-            Giữ nút nặng để tích lực sẽ ngắt chuỗi.
+            Bàn phím dùng {kb.light} / {kb.heavy}. Dừng sau khi đòn cuối trúng
+            để tung chiêu. Bấm tiếp trong lúc ra đòn để nối chuỗi dài hơn. Giữ
+            nút nặng để tích lực sẽ ngắt chuỗi.
           </p>
           {styles.map((style, id) => (
             <details key={id}>
               <summary>
-                {names[id]} · {notation(style.signature)}
+                {names[id]} · {showPath(style.signature)}
               </summary>
               <p>
                 <b>Tất sát · {finishers[id].name}</b> ·{" "}
@@ -192,7 +224,7 @@ function App() {
                 .filter(([, move]) => move.skill)
                 .map(([path, m]) => (
                   <p key={path}>
-                    <b>{notation(path)}</b> · {m.skill!.name} —{" "}
+                    <b>{showPath(path)}</b> · {m.skill!.name} —{" "}
                     {describeSkill(m.skill!)}
                   </p>
                 ))}
@@ -203,22 +235,24 @@ function App() {
         <p>
           Cần trái di chuyển · Cần phải ngắm
           <br />
-          Giữ LT để khóa hoặc nhấn R3 để bật/tắt.
+          Giữ {btn.lock} để khóa hoặc nhấn {btn.swap} để bật/tắt.
           <br />
-          X nhẹ · Y nặng (giữ 0,5 giây để tích lực) · A né · RB đỡ
+          {btn.light} nhẹ · {btn.heavy} nặng (giữ 0,5 giây để tích lực) ·{" "}
+          {btn.dodge} né · {btn.block} đỡ
           <br />
           Combo cơ bản · Bấm nhẹ 1–3 lần rồi nặng 1–3 lần, hoặc ngược lại.
           <br />
-          Tất sát · Trúng đủ XXX YYY hoặc YYY XXX (JJJ KKK hoặc KKK JJJ). Đánh
-          hụt, bị chặn, bị đánh trúng, tích lực, né, đỡ hoặc đổi tướng sẽ ngắt
-          chuỗi.
+          Tất sát · Trúng đủ {showPath("LLLHHH")} hoặc {showPath("HHHLLL")}.
+          Đánh hụt, bị chặn, bị đánh trúng, tích lực, né, đỡ hoặc đổi tướng sẽ
+          ngắt chuỗi.
           <br />
-          Bàn phím · J nhẹ, K nặng, E đỡ, Space né, Shift khóa.
+          Bàn phím · {kb.light} nhẹ, {kb.heavy} nặng, {kb.block} đỡ, {kb.dodge}{" "}
+          né, {kb.lock} khóa.
           <br />
-          D-pad trái/phải hoặc 1/2 đổi tướng. Sau đổi chuẩn, nhấn X/Y hoặc J/K
-          trong 500 ms.
+          {btn.first} / {btn.second} hoặc {kb.first} / {kb.second} đổi tướng.
+          Sau đổi chuẩn, nhấn nhẹ hoặc nặng trong 500 ms.
           <br />
-          Đỡ và đổi chuẩn 150 ms · Né chuẩn ~180 ms
+          Đổi chuẩn 150 ms · Đỡ, né và thoát trên không chuẩn 200 ms
           <br />
           Start rồi Y để đấu lại · Phím P tạm dừng · R đấu lại · F toàn màn hình
         </p>

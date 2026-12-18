@@ -1,3 +1,8 @@
+import { bindings, labels } from "./bindings";
+import { comboLessons } from "./comboGuide";
+import { lessons, titles, createLesson } from "./lessons";
+import { airLessons, createAirDrill } from "./airDrill";
+import { drawAvatar, loadAvatars } from "./portraits";
 import { atmosphere, loadArena } from "./environment";
 import { Knockouts, lightning, drawArt } from "./finish";
 import { controllers, type Match } from "./picker";
@@ -28,6 +33,8 @@ import {
   stopTicks,
   difficulties,
   FOCUS_TICKS,
+  PERFECT_TICKS,
+  EARLY_TICKS,
   createBotMatch,
   createDuel,
   createSide,
@@ -633,13 +640,31 @@ const bot = $<HTMLSelectElement>("#bot"),
 dead.oninput = () => ($("output").textContent = dead.value + "%");
 const teamPick = $<HTMLSelectElement>("#team");
 const fast = $<HTMLInputElement>("#fast");
+const airTiming = $<HTMLInputElement>("#airTiming");
+try {
+  airTiming.checked = localStorage.getItem("vandai.airTiming") === "on";
+} catch {}
+airTiming.onchange = () => {
+  try {
+    localStorage.setItem("vandai.airTiming", airTiming.checked ? "on" : "off");
+  } catch {}
+};
 if (typeof location !== "undefined") {
   const practice = new URLSearchParams(location.search).get("practice");
   let saved = null;
   try {
     saved = localStorage.getItem("vandai.difficulty");
   } catch {}
-  bot.value = difficulties.find((level) => level === saved) ?? "expert";
+  const requested =
+    practice === "bot"
+      ? new URLSearchParams(location.search).get("difficulty")
+      : null;
+  bot.value =
+    difficulties.find((level) => level === requested) ??
+    difficulties.find((level) => level === saved) ??
+    "expert";
+  if (practice && lessons.some((id) => id === practice)) bot.value = practice;
+  if (practice === "recovery" || practice === "clash") bot.value = practice;
   if (practice === "combo") {
     if (new URLSearchParams(location.search).get("team") === "2")
       teamPick.selectedIndex = 1;
@@ -658,8 +683,8 @@ const settings = { ...normal };
 let fighterScale = 1;
 const levelDescriptions = {
   easy: "Bot ra đòn chậm, ít đỡ và chưa bắn đón đầu.",
-  hard: "Bot giữ cự ly, nối combo và đổi tướng khi ít máu.",
-  expert: "Bot đọc nhịp đánh lặp lại, canh phản đòn và nối tất sát.",
+  hard: "Bot canh cự ly, đôi lúc lướt nối đòn và truy kích trên không.",
+  expert: "Bot hủy đòn bằng lướt, hất tung và đổi tướng đập xuống.",
 };
 const difficulty = () => difficulties.find((level) => level === bot.value);
 let match: Match | undefined;
@@ -672,7 +697,11 @@ let cmd2: Input = neutral;
 const introMs = 3000,
   fightBannerMs = 500;
 let countdown = -fightBannerMs;
+let training: ReturnType<typeof createLesson> | undefined;
+let drill: ReturnType<typeof createAirDrill> | undefined;
 function newMatch() {
+  training = undefined;
+  drill = undefined;
   if (match?.local) {
     duel = createDuel(settings, false, 0, match.teams);
     second = duel.snapshot(1);
@@ -690,6 +719,38 @@ function newMatch() {
     hint.textContent =
       (level ? levelDescriptions[level] + " " : "") +
       "D-pad ← / → chọn độ khó. Đổi lựa chọn sẽ bắt đầu trận mới.";
+  const lesson = airLessons.find((id) => id === bot.value);
+  const guided = lessons.find((id) => id === bot.value);
+  $("#timingOption").style.display =
+    lesson ||
+    (guided && guided !== "basics" && !comboLessons.some((x) => x === guided))
+      ? "flex"
+      : "none";
+  if (!online) immortal.disabled = fast.disabled = !!lesson || !!guided;
+  if (guided) {
+    if (hint)
+      hint.textContent =
+        "D-pad trái/phải chuyển bài. Mỗi lượt tự bắt đầu lại. Khi tập combo, bấm nút sáng lúc thanh xanh xuất hiện.";
+    training = createLesson(
+      guided,
+      settings,
+      teamPick.selectedIndex,
+      match?.teams,
+    );
+    return training;
+  }
+  if (lesson) {
+    if (hint)
+      hint.textContent =
+        "Bot đổi nhịp từng lượt. Nhấn RB / R1 để bật tắt gợi ý. D-pad trái/phải chuyển giữa Air Recovery và Air Clash khi tạm dừng. Máu vô hạn, hồi đổi nhanh.";
+    drill = createAirDrill(
+      lesson,
+      settings,
+      teamPick.selectedIndex,
+      match?.teams,
+    );
+    return drill;
+  }
   if (level)
     return createBotMatch(
       settings,
@@ -767,7 +828,6 @@ function changeOpponent() {
   if (level) {
     if (inDrill) {
       fast.checked = immortal.checked = false;
-      fast.dispatchEvent(new Event("change"));
     }
     try {
       localStorage.setItem("vandai.difficulty", level);
@@ -775,6 +835,7 @@ function changeOpponent() {
   }
   inDrill = !level;
   reset();
+  fast.dispatchEvent(new Event("change"));
 }
 bot.onchange = changeOpponent;
 function full() {
@@ -797,8 +858,9 @@ window.onkeydown = (a) => {
     if (!online) reset();
     return;
   }
-  if (a.code === "Space") a.preventDefault();
+  if (a.code === "Space" || a.code.startsWith("Arrow")) a.preventDefault();
   usingPad = false;
+  keyboardMode = true;
   held.add(a.code);
   keys.add(a.code);
 };
@@ -829,13 +891,15 @@ canvas.onpointerdown = (a) => {
     return;
   }
   usingPad = false;
+  keyboardMode = true;
   aimMouse = true;
   if (a.button === 0) {
-    keys.add("KeyJ");
-  } else keys.add("KeyE");
+    keys.add(bindings.key.light);
+  } else keys.add(bindings.key.block);
 };
 
 canvas.oncontextmenu = (a) => a.preventDefault();
+let keyboardMode = false;
 const emptyKeys = new Set<string>();
 function input(): Input | undefined {
   const { active, ending, p } = state;
@@ -862,7 +926,7 @@ function input(): Input | undefined {
       x,
       y,
       aim: hypot(rx, ry) > 0.05 ? atan2(ry, rx) : null,
-      lock: toggle2 || down2(6),
+      lock: toggle2 || down2(bindings.pad.lock),
       orbit: orbit.selectedIndex === 0,
     };
     if ((menu.open || ending) && hit2(1)) {
@@ -901,13 +965,33 @@ function input(): Input | undefined {
     return;
   }
   if (hit(9) && !$("#history").hasAttribute("open")) pause();
+  else if (
+    (drill ||
+      (training &&
+        training.lesson !== "basics" &&
+        !comboLessons.some((x) => x === training?.lesson))) &&
+    menu.open &&
+    hit(5)
+  )
+    airTiming.click();
   else if (!online && !match?.local && menu.open && (hit(14) || hit(15))) {
     const level = difficulty();
     const index = level ? difficulties.indexOf(level) : 0;
-    bot.value =
-      difficulties[
-        (index + (hit(15) ? 1 : -1) + difficulties.length) % difficulties.length
-      ];
+    bot.value = training
+      ? lessons[
+          (lessons.indexOf(training.lesson) +
+            (hit(15) ? 1 : -1) +
+            lessons.length) %
+            lessons.length
+        ]
+      : drill
+        ? drill.lesson === "clash"
+          ? "recovery"
+          : "clash"
+        : difficulties[
+            (index + (hit(15) ? 1 : -1) + difficulties.length) %
+              difficulties.length
+          ];
     changeOpponent();
   } else if (!online && menu.open && hit(3)) {
     reset();
@@ -936,7 +1020,10 @@ function input(): Input | undefined {
     y = +held.has("KeyS") - +held.has("KeyW") + ly;
 
   const lock =
-    toggle || down(6) || held.has("ShiftLeft") || held.has("ShiftRight");
+    toggle ||
+    down(bindings.pad.lock) ||
+    held.has(bindings.key.lock) ||
+    (bindings.key.lock === "ShiftLeft" && held.has("ShiftRight"));
   const aim =
     usingPad && hypot(rx, ry) > 0.05
       ? atan2(ry, rx)
@@ -1160,6 +1247,16 @@ function evadeFX(u: Snapshot["p"], id: number, index: number, phase: number) {
   return pose;
 }
 
+function liftHeight(u: Snapshot["p"], frame: number) {
+  if (frame < u.liftEnd) {
+    const up = min(1, max(0, (frame - u.liftAt) / 8)),
+      down = min(1, (u.liftEnd - frame) / 8);
+    return 84 * (1 - (1 - up) ** 2) * down * (2 - down);
+  }
+  return frame < u.launchEnd
+    ? 72 * sin((PI * min(26, u.launchEnd - frame)) / 26)
+    : 0;
+}
 function render(now: number) {
   const paused = menu.open || $("#history").hasAttribute("open");
   const heldHit = state.impact && stopTicks[state.impact.weight] > 0;
@@ -1215,9 +1312,16 @@ function render(now: number) {
   const baseShake = impactFX.hit && impactFX.hit.weight !== "spark" ? 0 : shake;
   const cx = kickX + baseShake * sin(t * 432),
     cy = kickY + baseShake * cos(t * 323);
-  stage?.begin(cx, cy);
+  const clashAge = max(0, visualFrame - p.clashAt);
+  const clashX = (p.x + e.x) / 2,
+    clashY = Y + ((p.y + e.y) * S) / 2 - 123;
+  const zoom = 1 + 0.16 * max(0, 1 - clashAge / 22) ** 2;
+  const tx = cx + (1 - zoom) * clashX,
+    ty = cy + (1 - zoom) * max(0, clashY);
+  stage?.begin(tx, ty, zoom);
   g.save();
-  g.translate(cx, cy);
+  g.translate(tx, ty);
+  g.scale(zoom, zoom);
   if (!stage) g.drawImage(bg, 0, 0, 1280, 720);
   if (settings.arena) atmosphere(g, settings.arena, t);
   else
@@ -1279,7 +1383,14 @@ function render(now: number) {
       ),
       live = f >= h.impact;
     g.save();
-    g.translate(h.x, Y + h.y * S);
+    g.translate(
+      h.x,
+      Y +
+        h.y * S -
+        (h.air
+          ? liftHeight(state.strikes.includes(h) ? p : e, visualFrame) + 36
+          : 0),
+    );
     if (h.motif) drawArt(g, h, visualFrame);
     if (h.electric) lightning(g, h, visualFrame);
     g.scale(1, S);
@@ -1389,8 +1500,65 @@ function render(now: number) {
       }
       g.restore();
     }
-    if (u.launchEnd > visualFrame)
-      y -= 72 * sin((PI * min(26, u.launchEnd - visualFrame)) / 26);
+    const height = liftHeight(u, visualFrame);
+    if (height > 0) {
+      g.save();
+      g.globalAlpha = 0.65;
+      oval(x, y, 32, 9, "#020817aa");
+      for (let i = -2; i <= 2; i++) {
+        const t = ((visualFrame - u.liftAt + 12 + i * 3) % 12) / 12;
+        const xx = x + i * 15;
+        line(
+          xx,
+          y - 5 - t * height,
+          xx + i * 2,
+          y - 16 - t * height,
+          2,
+          color + "aa",
+        );
+      }
+      g.restore();
+      y -= height;
+      const elapsed = visualFrame - u.recoveredAt;
+      if (elapsed >= 0 && elapsed < 21) {
+        g.save();
+        g.globalAlpha = 1 - elapsed / 21;
+        glow(x, y - 45, 99, ice + "cc");
+        for (let j = 1; j <= 3; j++) {
+          const k = j / 4;
+          g.globalAlpha = (1 - elapsed / 21) * 0.4;
+          drawFighter(
+            g,
+            bad ? opponent : own,
+            x + (u.fromX - x) * k,
+            y + (Y + u.fromY * S - height - y) * k,
+            { name: "evade", angle: u.face, progress: k },
+            fighterScale,
+          );
+        }
+        g.restore();
+      }
+    }
+    const landing = (visualFrame - u.slamAt) / 18;
+    if (landing >= 0 && landing < 1) {
+      g.save();
+      g.globalAlpha = (1 - landing) ** 2;
+      const radius = 26 + 155 * Math.sqrt(landing);
+      oval(x, y, radius, radius * 0.37, gold, 7);
+      oval(x, y, radius * 0.72, radius * 0.26, ivory, 4);
+      for (let i = 0; i < 14; i++) {
+        const a = (i * T) / 14;
+        line(
+          x + cos(a) * radius * 0.6,
+          y + sin(a) * radius * 0.2,
+          x + cos(a) * radius,
+          y + sin(a) * radius * 0.35 - 50 * sin(landing * PI),
+          3,
+          gold,
+        );
+      }
+      g.restore();
+    }
     if (bad ? lock : second?.lock) {
       for (let k of [-1, 1])
         for (let l of [-1, 1]) {
@@ -1519,14 +1687,44 @@ function render(now: number) {
     g.fillStyle = v.c;
     g.fillRect(v.x - v.vx * lag, v.y - v.vy * lag, size, size);
   }
+  g.save();
+  if (impactFX.hit)
+    g.translate(
+      0,
+      -liftHeight(impactFX.hit.target === side ? p : e, visualFrame),
+    );
   impactFX.draw(g);
+  g.restore();
   knockouts.draw(g, true);
+  if (clashAge < 22) {
+    const t = clashAge / 22;
+    g.save();
+    g.translate(clashX, clashY);
+    g.globalAlpha = 1 - t;
+    glow(0, 0, 162, "#ffb13dee");
+    oval(0, 0, 32 + t * 180, 32 + t * 180, ivory, 4);
+    for (let i = 0; i < 26; i++) {
+      const a = i * 2.4,
+        r = (56 + 21 * (i % 6)) * (0.42 + t);
+      line(
+        cos(a) * r * 0.32,
+        sin(a) * r * 0.32,
+        cos(a) * r,
+        sin(a) * r + 32 * t * t,
+        2 + (i % 4),
+        i % 2 ? gold : ice,
+      );
+    }
+    for (const d of [-1, 1]) line(-78, -62 * d, 78, 62 * d, 6, ivory);
+    g.restore();
+  }
   g.restore();
   stage?.finish();
-  if (state.focus && !ending) {
-    const left = state.focus / FOCUS_TICKS;
+  const slow = max(state.focus, 21 - (f - max(p.recoveredAt, e.recoveredAt)));
+  if (slow > 0 && !ending) {
+    const left = slow / FOCUS_TICKS;
     g.save();
-    g.globalAlpha = min(1, state.focus / 7);
+    g.globalAlpha = min(1, slow / 7);
     const edge = g.createRadialGradient(640, 360, 160, 640, 360, 730);
     edge.addColorStop(0, "#0e355900");
     edge.addColorStop(0.74, "#134d7640");
@@ -1542,7 +1740,8 @@ function render(now: number) {
     g.stroke();
     g.restore();
   }
-  if (f < disabled) text("CHOÁNG", p.x, Y + p.y * S - 126, 18, gold);
+  if (f < disabled && f - p.clashAt > 22 && f - p.escapedAt > 10)
+    text("CHOÁNG", p.x, Y + p.y * S - 126, 18, gold);
   let grad = g.createLinearGradient(0, 0, 0, 147);
   grad.addColorStop(0, "#061429fa");
   grad.addColorStop(1, "#06142900");
@@ -1553,15 +1752,16 @@ function render(now: number) {
       c = colors[bad ? opponent : own],
       hp = bad ? e.hp : p.hp;
     panel(x - 35, 19, 72, 72);
-    oval(x, 55, 32, 32, c + "35");
-    drawFighter(
-      g,
-      bad ? opponent : own,
-      x,
-      80,
-      { name: "idle", angle: bad ? 2.36 : 0.78, progress: 0 },
-      0.53,
-    );
+    if (!drawAvatar(g, bad ? opponent : own, x, bad))
+      drawFighter(
+        g,
+        bad ? opponent : own,
+        x,
+        80,
+        { name: "idle", angle: bad ? 2.36 : 0.78, progress: 0 },
+        0.53,
+      );
+    oval(x, 55, 32, 32, c, 2);
     let left = bad ? 709 : 112;
     text(
       (duel ? (bad ? "P2 · " : "P1 · ") : "") +
@@ -1586,7 +1786,8 @@ function render(now: number) {
       ? "2 tay cầm"
       : online
         ? "PvP 3v3"
-        : (immortal.checked ? "∞  " : "") + bot.options[bot.selectedIndex].text,
+        : (training || drill || immortal.checked ? "∞  " : "") +
+          bot.options[bot.selectedIndex].text,
     580,
     67,
     16,
@@ -1608,13 +1809,9 @@ function render(now: number) {
   const ps = /dualshock|dualsense|playstation|054c|wireless controller/i.test(
     pad?.id || "",
   );
-  const controller = pad && usingPad;
-  const keysFor = (path: string) =>
-    controller
-      ? ps
-        ? notation(path, "□", "△")
-        : notation(path)
-      : notation(path, "J", "K");
+  const controller = pad && (usingPad || !keyboardMode);
+  const btn = labels(!!controller, ps);
+  const keysFor = (path: string) => notation(path, btn.light, btn.heavy);
   const style = styles[own];
   const signature =
     keysFor(style.signature) +
@@ -1641,7 +1838,27 @@ function render(now: number) {
       rect(x + 9, 107, (148 * hp[id]) / 100, 4, c);
     });
   }
-  if (f < stunUntil) {
+  if (!online && !duel && difficulty() && !ending) {
+    const label = e.air
+      ? {
+          reversal: "Phản công trên không",
+          launch: "Hất tung",
+          chase: "Truy kích",
+          light: "Không kích",
+          relay: "Nối đòn",
+          tag: "Đổi tướng · Giáng địa",
+        }[e.air]
+      : f - e.cancelAt < 12
+        ? "Dash Cancel"
+        : f - p.slamAt < 24
+          ? "Giáng địa"
+          : "";
+    if (label) {
+      panel(756, 122, 242, 34);
+      text("Máy · " + label, 877, 145, 15, ice);
+    }
+  }
+  if (f < stunUntil && f >= e.liftEnd) {
     const lift = e.launchEnd > f ? 72 * sin((PI * (e.launchEnd - f)) / 26) : 0;
     panel(e.x - 67, Y + e.y * S - 142 - lift, 134, 29);
     text(
@@ -1652,14 +1869,29 @@ function render(now: number) {
       gold,
     );
   }
-  if (countdown === -fightBannerMs && !active && !online) {
+  if (
+    !training &&
+    !drill &&
+    countdown === -fightBannerMs &&
+    !active &&
+    !online
+  ) {
     panel(383, 508, 514, 72);
     text("Gạt cần trái hoặc nhấn WASD để bắt đầu", 640, 538, 19);
     text(
       bot.value === "combo"
-        ? signature
+        ? [
+            btn.light,
+            btn.light,
+            btn.heavy,
+            btn.dodge,
+            btn.light,
+            btn.heavy,
+            btn.first + "/" + btn.second,
+            btn.heavy,
+          ].join("  ")
         : fast.checked
-          ? "Đổi nhanh 1s  ·  D-pad ← / →  hoặc  1 / 2"
+          ? "Đổi nhanh 1s  ·  " + btn.first + " / " + btn.second
           : "P / Start  ·  Chọn độ khó hoặc bài tập",
       640,
       565,
@@ -1668,22 +1900,18 @@ function render(now: number) {
     );
   }
   if (!duel && f < counterUntil) {
-    const prompts = controller
-      ? ps
-        ? "□ nhanh     △ mạnh"
-        : "X nhanh     Y mạnh"
-      : "J nhanh     K mạnh";
+    const prompts = btn.light + " nhanh     " + btn.heavy + " mạnh";
     panel(344, 518, 592, 98);
     text("✦  PERFECT SWITCH  ✦", 640, 549, 22, gold);
     text(prompts, 640, 582, 21);
     rect(368, 598, 544, 6, "#415165");
     rect(368, 598, (544 * (counterUntil - f)) / 30, 6, gold);
-  } else if (!duel && f < until) {
+  } else if (!training && !duel && f < until) {
     panel(438, 529, 404, detail ? 76 : 48);
     text(feedback, 640, 560, 22, tint);
     if (detail) text(detail, 640, 586, 16);
   }
-  if (!ending) {
+  if (!ending && !training && !drill) {
     for (const [i, u] of [p, e].entries()) {
       if (!u.hits || f > u.expires) continue;
       const target = finishRoutes.find((r) => r.startsWith(u.cleanPath));
@@ -1691,8 +1919,7 @@ function render(now: number) {
       const x = i ? 880 : 277,
         c = i ? ice : gold;
       panel(x - 96, 122, 192, 35);
-      const symbols =
-        second || controller ? (ps ? ["□", "△"] : ["X", "Y"]) : ["J", "K"];
+      const symbols = [btn.light, btn.heavy];
       if (u.hits === target.length) text("TẤT SÁT", x, 145, 16, c);
       else
         [...target].forEach((k, j) =>
@@ -1706,6 +1933,118 @@ function render(now: number) {
         );
       rect(x - 90, 151, 180 * Math.max(0, (u.expires - f) / comboWindow), 2, c);
     }
+  }
+  if (!ending && !training && !drill) {
+    for (const [i, view] of [state, second].entries()) {
+      if (!view) continue;
+      const defending = !view.p.air && view.p.liftEnd > f && view.e.air;
+      if (!view.p.air && !defending) continue;
+      const u = view.p;
+      const device = i ? pad2 : pad;
+      const sony =
+        /dualshock|dualsense|playstation|054c|wireless controller/i.test(
+          device?.id || "",
+        );
+      const {
+        light,
+        heavy,
+        dodge: evade,
+        first,
+        second: reserve,
+      } = labels(!!(device && (usingPad || second)), sony);
+      const swap = first + " / " + reserve;
+      const x = second ? (i ? 965 : 315) : 640;
+      if (defending) {
+        const hit = view.foeStrikes.find((h) => h.air && !h.spent);
+        const remaining = hit ? hit.impact - f : Infinity;
+        const spent = u.escapeAt >= u.liftAt;
+        const color = remaining <= PERFECT_TICKS ? ice : gold;
+        panel(x - 167, 486, 334, 51);
+        text(
+          spent
+            ? hit && u.escapeAt < hit.start - EARLY_TICKS
+              ? "Đã dùng lượt thoát"
+              : "Đang né"
+            : !!hit
+              ? evade + "  ·  NÉ NGAY"
+              : evade + "  ·  Canh đòn để thoát",
+          x,
+          515,
+          18,
+          spent ? ivory : color,
+        );
+        if (hit && !spent)
+          rect(
+            x - 145,
+            526,
+            290 * min(1, max(0, remaining / (hit.impact - hit.start))),
+            3,
+            color,
+          );
+        continue;
+      }
+      if (!view.p.air || view.strikes.some((h) => h.air && !h.spent)) continue;
+      const label = {
+        reversal:
+          light +
+          " nối  " +
+          heavy +
+          " đập  " +
+          evade +
+          " rút  " +
+          swap +
+          " đổi",
+        launch: evade + "   ·   Đuổi theo",
+        chase: light + "   ·   Đánh trên không",
+        light: heavy + "   ·   Nối đòn nặng",
+        relay:
+          view.ready > f ? "Đang hồi đổi tướng" : swap + "   ·   Đổi nối đòn",
+        tag: heavy + "   ·   Giáng địa",
+      }[view.p.air];
+      panel(x - 167, 486, 334, 51);
+      text(label, x, 515, u.air === "reversal" ? 15 : 19, i ? ice : gold);
+      rect(
+        x - 145,
+        526,
+        290 * min(1, max(0, (u.airUntil - f) / 28)),
+        3,
+        i ? ice : gold,
+      );
+    }
+  }
+  if (!ending && f - max(p.escapedAt, e.escapedAt) < 26) {
+    panel(460, 407, 360, 48);
+    text(
+      (p.escapedAt > e.escapedAt
+        ? second
+          ? "P1"
+          : "Bạn"
+        : second
+          ? "P2"
+          : "Đối thủ") + " đã thoát combo",
+      640,
+      438,
+      20,
+      gold,
+    );
+  } else if (
+    !ending &&
+    (clashAge < 31 || f - max(p.recoveredAt, e.recoveredAt) < 27)
+  ) {
+    panel(432, 407, 416, 48);
+    text(
+      clashAge < 31
+        ? "AIR CLASH"
+        : (e.recoveredAt > p.recoveredAt
+            ? second
+              ? "P2 · "
+              : "Đối thủ · "
+            : "") + "PERFECT AIR RECOVERY",
+      640,
+      438,
+      21,
+      clashAge < 31 ? gold : ice,
+    );
   }
   if (ending && endTicks > 25) {
     panel(430, 290, 420, 120);
@@ -1738,11 +2077,23 @@ function render(now: number) {
       const x = 16 + i * 635,
         c = i ? ice : gold,
         hero = v.roster[v.slot];
+      const localBtn = labels(
+        true,
+        /dualshock|dualsense|playstation|054c|wireless controller/i.test(
+          (i ? pad2 : pad)?.id || "",
+        ),
+      );
       panel(x, 614, 613, 94);
       if (!ending && (v.counterUntil > f || v.until > f)) {
         panel(x + 100, 538, 413, 52);
         text(
-          v.counterUntil > f ? "Đổi chuẩn · X nhanh / Y mạnh" : v.feedback,
+          v.counterUntil > f
+            ? "Đổi chuẩn · " +
+                localBtn.light +
+                " nhanh / " +
+                localBtn.heavy +
+                " mạnh"
+            : v.feedback,
           x + 306,
           570,
           17,
@@ -1761,15 +2112,33 @@ function render(now: number) {
       text("P" + (i + 1) + "    " + info, x + 15, 639, 16, c, "left");
       if (v.routeEnd > f) {
         const label = v.route.replace(/^[LH](?: › [LH])*(?=  ·)/, (key) =>
-          key.replaceAll(" › ", "").replaceAll("L", "X").replaceAll("H", "Y"),
+          notation(
+            key.replaceAll(" › ", ""),
+            localBtn.light,
+            localBtn.heavy,
+          ).replaceAll(" → ", " "),
         );
         text(label, x + 599, 639, 14, ivory, "right");
       }
-      text("X nhẹ    Y nặng    RB đỡ    A né", x + 16, 683, 16, ivory, "left");
+      text(
+        localBtn.light +
+          " nhẹ    " +
+          localBtn.heavy +
+          " nặng    " +
+          localBtn.block +
+          " đỡ    " +
+          localBtn.dodge +
+          " né",
+        x + 16,
+        683,
+        16,
+        ivory,
+        "left",
+      );
       text(
         v.pendingSkill
           ? "Dừng · " + v.pendingSkill
-          : notation(styles[hero].signature),
+          : notation(styles[hero].signature, localBtn.light, localBtn.heavy),
         x + 599,
         683,
         16,
@@ -1779,13 +2148,295 @@ function render(now: number) {
     }
     return;
   }
+  if (training) {
+    const { guide, goal, contact, windup, result, timing, done } =
+      training.feedback();
+    const { round, passed, perfect, streak } = training.score;
+    if (guide) {
+      const { route, index, hint, wait, end, opened, remaining } = guide;
+      const current = route[index];
+      const symbol = (k: (typeof route)[number]) =>
+        k === "tag" ? btn.first + " / " + btn.second : btn[k];
+      const success = result === "Nối đòn thành công";
+      const color = result ? (success ? ice : fire) : wait ? gold : ice;
+      panel(217, 466, 846, 167);
+      text(
+        titles[training.lesson] +
+          "    ·    Bước " +
+          min(index + 1, route.length) +
+          " / " +
+          route.length,
+        640,
+        492,
+        18,
+        gold,
+      );
+      const widths = route.map((k) =>
+        k === "tag" ? 156 : symbol(k).length > 3 ? 94 : 76,
+      );
+      let left = 640 - widths.reduce((a, b) => a + b, 0) / 2;
+      route.forEach((key, i) => {
+        const w = widths[i],
+          active = i === index;
+        const fill = active ? color : i < index ? "#185054" : "#243e52";
+        rect(left + 4, 505, w - 8, 39, fill);
+        text(
+          symbol(key),
+          left + w / 2,
+          532,
+          21,
+          active ? "#081c2b" : i < index ? ice : "#b2c5d4",
+        );
+        left += w;
+      });
+      const ready = current && !wait && !result;
+      text(
+        result ||
+          (wait
+            ? wait + (current ? "   ·   Chuẩn bị " + symbol(current) : "")
+            : "Bấm " + symbol(current) + "   ·   " + hint),
+        640,
+        581,
+        22,
+        color,
+      );
+      const pending =
+        wait && current && !result
+          ? state.strikes.find((h) => !h.spent && h.lastHit && h.impact > f)
+          : undefined;
+      if (pending) {
+        const ticks = pending.impact - f;
+        rect(331, 600, 516, 9, "#385469");
+        rect(
+          331,
+          600,
+          516 * (1 - ticks / (pending.impact - pending.start)),
+          9,
+          gold,
+        );
+        text(Math.ceil((ticks * 1000) / 60) + " ms", 908, 612, 16, gold);
+      } else if (ready && Number.isFinite(end)) {
+        rect(331, 600, 516, 9, "#385469");
+        rect(
+          331,
+          600,
+          516 * min(1, max(0, remaining / (end - opened))),
+          9,
+          ice,
+        );
+        text(Math.ceil((remaining * 1000) / 60) + " ms", 908, 612, 16, ivory);
+      } else
+        text(
+          result
+            ? "Tự động tập lại"
+            : wait
+              ? "Đợi thanh xanh"
+              : "Bắt đầu khi sẵn sàng",
+          640,
+          612,
+          16,
+          ivory,
+        );
+      panel(15, 651, 1250, 60);
+      text(
+        "Lượt " + round + "     Đạt " + passed + "     Chuỗi " + streak,
+        40,
+        688,
+        18,
+        gold,
+        "left",
+      );
+      text(
+        "P / Start  ·  Chuyển bài và đổi nút",
+        1232,
+        688,
+        17,
+        ivory,
+        "right",
+      );
+      return;
+    }
+    const { light, heavy } = btn;
+    const button = goal === "dodge" ? btn.dodge : btn.block;
+    const action = contact
+      ? button + (goal === "dodge" ? "  ·  Né" : "  ·  Đỡ")
+      : notation(goal, light, heavy);
+    panel(314, 481, 652, 125);
+    text(
+      titles[training.lesson] + "    /    Lượt " + round,
+      640,
+      508,
+      17,
+      gold,
+    );
+    text(result || action, 640, 549, 28, result ? ice : ivory);
+    if (!result && contact && airTiming.checked) {
+      const unit = 500 / (windup + EARLY_TICKS);
+      rect(390, 572, 500, 9, gold);
+      rect(890 - unit * PERFECT_TICKS, 572, unit * PERFECT_TICKS, 9, ice);
+      if (contact - f <= windup + EARLY_TICKS)
+        rect(
+          388 + unit * (windup + EARLY_TICKS - contact + f),
+          566,
+          4,
+          21,
+          ivory,
+        );
+    } else
+      text(
+        result
+          ? timing || action
+          : contact
+            ? "Bấm một lần khi đối thủ vung vũ khí"
+            : done
+              ? "Đã trúng " +
+                notation(done, light, heavy) +
+                "    ·    Tiếp theo " +
+                notation(goal.slice(done.length), light, heavy)
+              : light +
+                " nhẹ    ·    " +
+                heavy +
+                " nặng    ·    Bấm lần lượt từ trái sang phải",
+        640,
+        585,
+        17,
+      );
+    panel(15, 651, 1250, 60);
+    text(
+      "Đạt " +
+        passed +
+        "     Chuỗi " +
+        streak +
+        (contact ? "     Hoàn hảo " + perfect : ""),
+      40,
+      688,
+      18,
+      gold,
+      "left",
+    );
+    text(
+      (contact && airTiming.checked
+        ? "Vàng · thường     Xanh · hoàn hảo      "
+        : "") + "P / Start  ·  Đổi bài",
+      1232,
+      688,
+      17,
+      ivory,
+      "right",
+    );
+    return;
+  }
+  if (drill) {
+    const { round, perfect, clashes, streak } = drill.score;
+    const { contact, launched, result, timing, duration, windup } =
+      drill.feedback();
+    const clash = drill.lesson === "clash";
+    const a = btn.dodge,
+      y = btn.heavy;
+    const remaining = launched
+      ? (contact || launched + duration) - f
+      : Infinity;
+    const pressed = launched && p.escapeAt >= p.liftAt;
+    const counter = p.air === "reversal";
+    const color =
+      counter || result === "Thoát thường"
+        ? gold
+        : result && p.recoveredAt < 0
+          ? fire
+          : remaining <= PERFECT_TICKS
+            ? ice
+            : remaining <= windup + EARLY_TICKS
+              ? gold
+              : ivory;
+    const label = counter
+      ? y + (clash ? "   ·   Phản công để Air Clash" : "   ·   Đập xuống")
+      : result === "Air Clash"
+        ? "Phản công thành công"
+        : result
+          ? result
+          : pressed
+            ? "Đã bấm " + a
+            : remaining <= PERFECT_TICKS
+              ? a + "   ·   NÉ HOÀN HẢO"
+              : remaining <= windup + EARLY_TICKS
+                ? a + "   ·   Né thường"
+                : launched
+                  ? "Canh " + a + " khi vạch vào vùng xanh"
+                  : "Chuẩn bị hất tung";
+    if (result || airTiming.checked) {
+      panel(318, 472, 644, 120);
+      text(label, 640, 509, 24, color);
+      if (!result) {
+        const ticks = launched
+          ? (contact || launched + duration) - f
+          : duration;
+        const unit = 552 / duration;
+        rect(364, 533, 552, 10, "#425b70");
+        if (launched) {
+          rect(
+            916 - (windup + EARLY_TICKS) * unit,
+            533,
+            (windup + EARLY_TICKS - PERFECT_TICKS) * unit,
+            10,
+            gold,
+          );
+          rect(916 - PERFECT_TICKS * unit, 533, PERFECT_TICKS * unit, 10, ice);
+        }
+        rect(914 - unit * max(0, ticks), 526, 5, 24, ivory);
+        text("Vàng · thoát thường       Xanh · đảo thế", 640, 574, 16);
+      } else {
+        text(timing || "Chờ đòn trên không rồi bấm " + a, 640, 543, 17);
+        text(
+          counter
+            ? "Còn " + ((p.airUntil - f) / 60).toFixed(2) + " giây"
+            : p.air
+              ? "Đang phản công"
+              : "Tự động lặp lại",
+          640,
+          572,
+          15,
+          ice,
+        );
+      }
+    }
+    panel(15, 651, 1250, 60);
+    text(
+      "Lượt " +
+        round +
+        "     Hoàn hảo " +
+        perfect +
+        "     Chuỗi " +
+        streak +
+        (clash ? "     Air Clash " + clashes : ""),
+      40,
+      688,
+      18,
+      gold,
+      "left",
+    );
+    text(
+      a + " né   ·   " + y + " phản công   ·   P / Start tùy chỉnh",
+      1232,
+      688,
+      17,
+      ivory,
+      "right",
+    );
+    return;
+  }
   const color = colors[own];
   panel(15, 651, 1250, 60);
-  const base = controller
-    ? ps
-      ? "□ nhẹ   △ nặng   ✕ né   R1 đỡ   L2 khóa"
-      : "X nhẹ   Y nặng   A né   RB đỡ   LT khóa"
-    : "J nhẹ   K nặng   Space né   E đỡ   Shift khóa";
+  const base =
+    btn.light +
+    " nhẹ   " +
+    btn.heavy +
+    " nặng   " +
+    btn.dodge +
+    " né   " +
+    btn.block +
+    " đỡ   " +
+    btn.lock +
+    " khóa";
   text(base, 38, 687, 16, ivory, "left");
   text(
     [
@@ -1827,6 +2478,7 @@ function render(now: number) {
   if (
     !online &&
     bot.value === "combo" &&
+    !p.air &&
     active &&
     !ending &&
     f >= until &&
@@ -1942,7 +2594,8 @@ export async function start(
     paths[0].length = paths[1].length = 0;
     reset();
   }
-  await loadLegends(match?.teams.flat() ?? [0, 1, 2, 3, 4, 5]);
+  const participants = match?.teams.flat() ?? [0, 1, 2, 3, 4, 5];
+  await Promise.all([loadLegends(participants), loadAvatars(participants)]);
   stage = await initStage(
     bg,
     canvas,
@@ -2011,8 +2664,8 @@ export async function start(
         [
           arenas.find((a) => a.id === settings.arena)?.name,
           duel ? "P1 vàng · P2 xanh" : "Offline",
-          immortal.checked ? "Máu vô hạn" : "",
-          fast.checked ? "Hồi đổi 1 giây" : "",
+          training || drill || immortal.checked ? "Máu vô hạn" : "",
+          training || drill || fast.checked ? "Hồi đổi 1 giây" : "",
 
           "P / Start · Tùy chỉnh",
         ]

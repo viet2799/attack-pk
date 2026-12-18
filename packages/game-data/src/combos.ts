@@ -525,8 +525,17 @@ for (const [id, s] of schools.entries()) {
       (last ? 3 : mixed ? 1 : 0) -
       Number(ranged) * 2 +
       Math.min(1, s.tempo);
-    const ticks = (heavy ? (end ? 24 : 19) : 14) + s.tempo;
-    const impact = heavy ? 10 + s.tempo : Math.max(3, timing.contact + s.tempo);
+    // Give the opening a readable windup. Keep follow-ups snappy.
+    const impact =
+      depth === 0
+        ? heavy
+          ? 28
+          : 24
+        : heavy
+          ? 10 + s.tempo
+          : Math.max(3, timing.contact + s.tempo);
+    const ticks =
+      depth === 0 ? impact + 9 : (heavy ? (end ? 24 : 19) : 14) + s.tempo;
     const effect = finishRoutes.includes(path)
       ? "none"
       : last

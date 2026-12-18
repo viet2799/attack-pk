@@ -80,6 +80,17 @@ const unit = (x: number, y: number) => ({
   fromX: x,
   fromY: y,
   launchEnd: 0,
+  liftAt: -999,
+  liftEnd: 0,
+  air: "" as "" | "launch" | "chase" | "light" | "relay" | "tag" | "reversal",
+  escapeAt: -999,
+  reversed: false,
+  escapedAt: -999,
+  recoveredAt: -999,
+  clashAt: -999,
+  airUntil: 0,
+  slamAt: -999,
+  cancelAt: -999,
   flash: 0,
   move: 0,
   step: 0,
@@ -98,6 +109,7 @@ type Bullet = {
   drain?: boolean;
   origin?: number;
   reflect: boolean;
+  firedAt?: number;
   color: string;
 };
 
@@ -106,11 +118,18 @@ export type Settings = {
   immortal: boolean;
   fast: boolean;
   approachDummy?: boolean;
+  airDrill?: { botSide: number; windup: number };
   arena?: ArenaId;
 };
 export const normal: Settings = { bot: 0, immortal: false, fast: false };
 // Real-time ticks stay synchronized for collision, input and network snapshots.
 export const FOCUS_TICKS = 24;
+export const PERFECT_TICKS = 12,
+  EARLY_TICKS = 6;
+export function defenseTiming(pressed: number, start: number, impact: number) {
+  if (pressed > impact || pressed < start - EARLY_TICKS) return "miss";
+  return impact - pressed <= PERFECT_TICKS ? "perfect" : "normal";
+}
 function focusSpeed(remaining: number) {
   return 1 - 0.75 * min(1, max(0, remaining / 6));
 }
@@ -156,6 +175,7 @@ export function createSide(
     guardTime = 0,
     gcd = 0,
     wind = 0,
+    windAt = -999,
     wait = 1.25,
     target = 0,
     n = 0,
@@ -229,7 +249,23 @@ export function createSide(
     p.hits = p.expires = 0;
     p.cleanPath = "";
   }
+  let cancelUntil = 0;
+  let airBuffer = "";
+  let relayQueued = -1;
+  function clearAir() {
+    if (p.air && p.air !== "launch") {
+      p.liftEnd = min(p.liftEnd, f + 8);
+      e.liftEnd = min(e.liftEnd, f + 8);
+    }
+    p.air = "";
+    p.airUntil = 0;
+    airBuffer = "";
+    relayQueued = -1;
+  }
   function cancelChain() {
+    clearAir();
+    cancelUntil = 0;
+    p.cancelAt = -999;
     resetStreak();
     pending = undefined;
     lunge = 0;
@@ -309,6 +345,8 @@ export function createSide(
     u.actionAt = f;
   }
   function meleeAttack(heavy: boolean, charged = false) {
+    clearAir();
+    cancelUntil = 0;
     const style = styles[current()];
     const key = heavy ? "H" : "L";
     const sequence = style.moves[path + key] ? path + key : key;
@@ -389,7 +427,7 @@ export function createSide(
     recovery = f + move.ticks;
     path = finish ? "" : sequence;
     chain = path.length;
-    chainEnd = finish ? 0 : f + comboWindow;
+    chainEnd = finish ? 0 : max(f + comboWindow, recovery + 9);
     bonus = 0;
     chargeStart = -1;
   }
@@ -553,6 +591,131 @@ export function createSide(
       }
     }
   }
+  // A confirmed launcher opens one bounded branch. Both duel views share the
+  // same unit objects; the victim's own simulation enforces the lift lock.
+  function suspend(until: number) {
+    if (e.liftEnd <= f) e.liftAt = f;
+    e.liftEnd = until;
+    if (!online) stun(until - f);
+  }
+  function link(stage: typeof p.air, ticks: number) {
+    if (stage === "launch") {
+      e.escapeAt = -999;
+      e.reversed = false;
+    }
+    p.air = stage;
+    p.airUntil = f + ticks;
+    if (stage !== "launch") p.liftEnd = p.airUntil + 8;
+    suspend(p.airUntil + 8);
+  }
+  function chase() {
+    cancelChain();
+    p.face = atan2(e.y - p.y, e.x - p.x);
+    animate(p, "evade");
+    p.evadeStart = p.liftAt = f;
+    link("chase", 29);
+    recovery = f + 6;
+    dc = max(dc, 1.15);
+    guardTime = 0;
+    dodgeQueued = -999;
+    lungeAngle = p.face;
+    lunge = max(0, hypot(e.x - p.x, e.y - p.y) - 78);
+    spark(p.x, Y + p.y * S, colors[current()], 18);
+  }
+  function aerial(input: Input) {
+    let stage = p.air;
+    // Buffer the next edge during windup, but only spend it after contact.
+    const windup = strikes.find((h) => h.air && !h.spent);
+    if (windup) {
+      if (windup.air === "light" && input.heavy) airBuffer = "H";
+      if (windup.air === "heavy" && input.request >= 0)
+        relayQueued = input.request;
+      return;
+    }
+    if (stage === "reversal") {
+      if (input.dodge) {
+        const a =
+          hypot(input.x, input.y) > 0.1
+            ? atan2(input.y, input.x)
+            : atan2(p.y - e.y, p.x - e.x);
+        clearAir();
+        p.liftEnd = f + 6;
+        p.evadeStart = f;
+        animate(p, "evade", a);
+        lunge = 135;
+        lungeAngle = a;
+        return;
+      }
+      if (input.request >= 0) {
+        if (f < ready || !team[bench(team, slot)[input.request]]) return;
+        stage = "relay";
+      } else if (input.light || input.heavy) {
+        stage = p.air = input.heavy ? "tag" : "chase";
+      } else return;
+    }
+    if (stage === "relay") {
+      if (input.request >= 0) relayQueued = input.request;
+      if (relayQueued >= 0 && f >= recovery) {
+        const next = bench(team, slot)[relayQueued];
+        relayQueued = -1;
+        if (f < ready || !team[next]) {
+          message(f < ready ? "Đang hồi đổi" : "Đã gục", "", fire, 18);
+          return;
+        }
+        const liftAt = p.liftAt;
+        switchPlayer(next);
+        // Offensive tags have neither defensive switch frames nor entry lag.
+        switchAt = -999;
+        p.liftAt = liftAt;
+        link("tag", 29);
+        recovery = f + 3;
+        route = "SWITCH COMBO";
+        routeEnd = f + 24;
+      }
+      return;
+    }
+    const light = stage === "chase";
+    if (input.light && light) airBuffer = "L";
+    if (input.heavy && !light) airBuffer = "H";
+    if (airBuffer !== (light ? "L" : "H") || f < recovery) return;
+    airBuffer = "";
+    const slam = stage === "tag";
+    // Use the same delay for the pose's contact frame and its hitbox.
+    const delay = light
+      ? settings.airDrill?.botSide === side
+        ? settings.airDrill.windup
+        : 24
+      : slam
+        ? 36
+        : 30;
+    p.face = atan2(e.y - p.y, e.x - p.x);
+    perform(poseFor(current(), light ? 0 : 2), delay, delay + 7);
+    const kind = rangedAttack(current())
+      ? "beam"
+      : weaponOf(current()) === "pole"
+        ? "thrust"
+        : "slash";
+    strike(
+      kind,
+      slam ? 16 : light ? 4 : 6,
+      145,
+      delay,
+      slam ? 16 : 5,
+      slam ? 95 : 0,
+      false,
+      false,
+      slam ? "charged" : light ? "light" : "heavy",
+    );
+    const h = strikes.at(-1)!;
+    h.air = slam ? "slam" : light ? "light" : "heavy";
+    h.motif = finishers[current()].motif;
+    recovery = f + delay + 4;
+    p.airUntil = recovery + 1;
+    p.liftEnd = e.liftEnd = recovery + 6;
+    if (!online) stun(recovery + 6 - f);
+    route = slam ? "GIÁNG ĐỊA" : light ? "KHÔNG KÍCH I" : "KHÔNG KÍCH II";
+    routeEnd = f + 26;
+  }
   function attack(input: Input, allowed: boolean) {
     if (f >= chainEnd && chargeStart < 0) {
       chain = 0;
@@ -570,7 +733,8 @@ export function createSide(
     const next = input.heavy ? "H" : input.light ? "L" : "";
     while (buffer.length && buffer[0].expires < f) buffer.shift();
     // Buffer only one follow-up so a flurry of taps cannot queue an ultimate.
-    if (next && !buffer.length) buffer.push({ key: next, expires: f + 26 });
+    if (next && !buffer.length)
+      buffer.push({ key: next, expires: max(f + 26, recovery) });
     if (chargeStart >= 0) {
       if (!input.charging || f - chargeStart >= 60) {
         const charged = f - chargeStart >= 30;
@@ -581,6 +745,7 @@ export function createSide(
     }
     if (f < recovery || cd > 0) return;
     if (pending) {
+      if (p.air === "launch" && !buffer.length && f < p.airUntil) return;
       const key = buffer[0]?.key;
       if (key && path && styles[current()].moves[path + key])
         pending = undefined;
@@ -605,23 +770,34 @@ export function createSide(
     u.y += sin(a) * push;
     boundary(u);
   }
-  function receiveStrike(h: Strike) {
-    if (f - dodgeAt < 11 && covers(h, ghostX, ghostY)) {
-      perfectDodge();
-      return -1;
+  function dodgeStrike(start: number, atOrigin: boolean, atPlayer: boolean) {
+    const timing = defenseTiming(dodgeAt, start, f);
+    if (timing === "miss" || (!atOrigin && !atPlayer)) return false;
+    if (timing === "perfect") perfectDodge();
+    else {
+      dodgeAt = -999;
+      message("Né thường", "Canh sát lúc chạm để phản công", ice, 23);
     }
+    return true;
+  }
+  function receiveStrike(h: Strike) {
+    if (
+      !h.air &&
+      dodgeStrike(h.start, covers(h, ghostX, ghostY), covers(h, p.x, p.y))
+    )
+      return -1;
     if (!covers(h, p.x, p.y)) return 0;
     if (dash > 0) return -1;
     if (f - switchAt < 9) {
       incoming();
       return -24;
     }
-    if (guard && f - guardAt < 9) {
-      incoming();
+    if (guard && defenseTiming(guardAt, h.start, f) === "perfect") {
+      incoming(undefined, h.start);
       return -60;
     }
-    if (guard && !h.breakGuard) {
-      incoming();
+    if (guard && !h.breakGuard && guardAt >= h.start - EARLY_TICKS) {
+      incoming(undefined, h.start);
       return -1;
     }
     const defended = guard || p.shield >= h.power;
@@ -633,7 +809,11 @@ export function createSide(
     }
     const before = p.hp;
     damage(true, h.power);
-    if (p.hp < before && p.hp > 0 && p.ko?.tick !== f) {
+    if (
+      (p.hp < before || (settings.immortal && !defended)) &&
+      p.hp > 0 &&
+      p.ko?.tick !== f
+    ) {
       pushUnit(p, h);
       disabled = max(disabled, f + h.stagger);
       hitUntil = f + 5;
@@ -686,10 +866,42 @@ export function createSide(
           ) {
             p.cleanPath = seq;
             p.hits = seq.length;
-            p.expires = p.actionAt + comboWindow;
+            p.expires = max(p.actionAt + comboWindow, chainEnd);
           } else resetStreak();
         }
       }
+      if (
+        result === 1 &&
+        h.origin === slot &&
+        e.hp > 0 &&
+        e.ko?.tick !== f &&
+        !ending
+      ) {
+        if (
+          h.basic &&
+          h.lastHit &&
+          !brokenSwing &&
+          !finishRoutes.includes(p.combo)
+        ) {
+          cancelUntil = recovery + 1;
+          if (p.combo === "LLH") {
+            link("launch", 19);
+            route = "HẤT TUNG";
+            routeEnd = p.airUntil;
+          }
+        }
+        if (h.air === "light") link("light", 27);
+        if (h.air === "heavy") link("relay", 26);
+        if (h.air === "slam") {
+          clearAir();
+          p.liftEnd = f + 6;
+          e.liftEnd = e.launchEnd = 0;
+          e.slamAt = f;
+          spark(e.x, Y + e.y * S, colors[current()], 30);
+          shake = 8;
+          recovery = f + 15;
+        }
+      } else if (h.air) clearAir();
       if (result < -1) {
         disabled = f - result;
         cancelChain();
@@ -723,12 +935,16 @@ export function createSide(
     }
   }
 
+  function canCancel(tick: number) {
+    return tick < cancelUntil && !!path && !finishRoutes.includes(p.cleanPath);
+  }
   function view() {
     return {
       impact,
 
       arena: settings.arena,
       pendingSkill: pending?.name,
+      canDashCancel: canCancel(f + 1) && dc <= 1 / 60 && dash <= 0,
       focus: max(0, focusUntil - f),
       enemyGuard,
 
@@ -807,7 +1023,8 @@ export function createSide(
     slot = next;
     p.hp = team[slot];
     animate(p, "idle");
-    p.launchEnd = 0;
+    p.launchEnd = p.liftEnd = 0;
+    p.slamAt = p.escapedAt = p.recoveredAt = p.clashAt = -999;
     focusUntil = 0;
     p.evadeStart = p.perfectAt = dodgeQueued = -999;
     isEvading = false;
@@ -832,7 +1049,9 @@ export function createSide(
     foe = next;
     e.hp = rivals[next];
     animate(e, "idle");
-    e.launchEnd = 0;
+    clearAir();
+    e.launchEnd = e.liftEnd = 0;
+    e.slamAt = -999;
     e.flash = 0.12;
     spark(e.x, Y + e.y * S - 30, colors[enemies[foe]], 38);
     wind = 0;
@@ -900,14 +1119,14 @@ export function createSide(
     );
     shake = 1.4;
   }
-  function incoming(b?: Bullet) {
+  function incoming(b?: Bullet, start = b?.firedAt ?? windAt) {
     if (f - switchAt < 9) {
       switchAt = -999;
       counterUntil = f + 30;
       ready = f + (settings.fast ? 60 : 300);
       if (!b) stun(24);
       success("PERFECT SWITCH", "Chọn đòn phản công", gold);
-    } else if (guard && f - guardAt < 9) {
+    } else if (guard && defenseTiming(guardAt, start, f) === "perfect") {
       guardAt = -999;
       animate(p, "parry");
       guardTime = gcd = 0;
@@ -919,7 +1138,7 @@ export function createSide(
         stun(60);
         success("PERFECT PARRY", "Đối thủ choáng 1 giây", gold);
       }
-    } else if (guard && !b?.breakGuard) {
+    } else if (guard && !b?.breakGuard && guardAt >= start - EARLY_TICKS) {
       damage(true, 1);
       message(
         "Đỡ thường",
@@ -1031,6 +1250,7 @@ export function createSide(
       bad,
       s,
       r,
+      firedAt: f,
       damage,
       reflect,
       color: colors[bad ? enemies[foe] : current()],
@@ -1060,7 +1280,17 @@ export function createSide(
     let { x, y, dodge, heavy, block, request, choice } = input;
     lock = input.lock;
     if (online) active = true;
-    if (f < disabled) {
+    // Record the first edge even during hit stun. The impact tick decides
+    // whether it was early, regular or perfect, after both sides have moved.
+    if (
+      input.dodge &&
+      !p.air &&
+      p.liftEnd > f &&
+      e.air &&
+      p.escapeAt < p.liftAt
+    )
+      p.escapeAt = f + 1;
+    if (f < disabled || (f < p.liftEnd && !p.air)) {
       x = y = 0;
       request = -1;
       choice = 0;
@@ -1107,6 +1337,24 @@ export function createSide(
     }
     if (f < hitUntil && (request >= 0 || dodge || block))
       message("Quá muộn", "Đòn đã chạm mục tiêu", fire, 32);
+    if (p.air && (f >= p.airUntil || e.liftEnd <= f || ending)) clearAir();
+    if (
+      p.air === "launch" &&
+      dodge &&
+      !block &&
+      request < 0 &&
+      f >= disabled &&
+      f >= hitUntil
+    ) {
+      chase();
+    }
+    const flying = !!p.air && p.air !== "launch";
+    if (flying) {
+      if (f >= disabled && f >= hitUntil) aerial(input);
+      request = -1;
+      dodge = block = heavy = false;
+      x = y = move = 0;
+    }
     if (request >= 0 && f >= hitUntil) {
       if (f < ready)
         message(
@@ -1130,10 +1378,22 @@ export function createSide(
     if (f <= dodgeQueued && dc <= 1e-8 && dash <= 0) {
       isEvading = true;
       dodgeQueued = -999;
+      const cancel = canCancel(f);
+      const keep = path;
       animate(p, "evade", dodgeAngle);
       p.evadeStart = f;
 
       cancelChain();
+      if (cancel) {
+        p.cancelAt = f;
+        path = keep;
+        chain = path.length;
+        chainEnd = f + 28;
+        recovery = f + 4;
+        route = "DASH CANCEL";
+        routeEnd = f + 24;
+        if (move < 0.01) dodgeAngle = toward;
+      }
       dodgeAt = f;
       ghostX = p.x;
       ghostY = p.y;
@@ -1148,8 +1408,8 @@ export function createSide(
       cancelChain();
       animate(p, "guard");
       guardAt = f;
-      guardTime = 0.5;
-      gcd = 0.65;
+      guardTime = (42 + EARLY_TICKS + 1) / 60;
+      gcd = guardTime + 0.15;
     }
     guard = guardTime > 0;
     let speed =
@@ -1172,6 +1432,17 @@ export function createSide(
       dash = 0;
       isEvading = false;
     }
+    const cancelling = isEvading && f - p.cancelAt < 11;
+    if (
+      cancelling &&
+      f - p.cancelAt >= 4 &&
+      (input.light || heavy || buffer.length)
+    ) {
+      dash = 0;
+      isEvading = false;
+      dodgeAt = -999;
+      p.face = toward;
+    }
     if (dash > 0) {
       let s = min(dt, dash) * 965;
       if (isEvading) {
@@ -1188,6 +1459,8 @@ export function createSide(
           dy = sin(a);
         }
       }
+      if (cancelling && move < 0.01)
+        s = min(s, max(0, hypot(e.x - p.x, e.y - p.y) - 75));
       p.x += dx * s;
       p.y += dy * s;
       const leftover = max(0, dt - dash);
@@ -1202,7 +1475,10 @@ export function createSide(
       p.y += y * dt * speed;
     }
     if (lunge > 0) {
-      const travel = min(lunge, dt * 1580);
+      const travel = min(
+        lunge,
+        flying ? lunge / max(1, recovery - f) : dt * 1580,
+      );
       p.x += cos(lungeAngle) * travel;
       p.y += sin(lungeAngle) * travel;
       lunge -= travel;
@@ -1214,10 +1490,12 @@ export function createSide(
     attack(
       input,
       !choosing &&
+        !flying &&
+        f >= p.liftEnd &&
         f >= disabled &&
         age >= 27 &&
         f >= hitUntil &&
-        dash <= 0 &&
+        (dash <= 0 || cancelling) &&
         !guard &&
         request < 0,
     );
@@ -1255,7 +1533,7 @@ export function createSide(
         wind -= enemyDt;
         if (wind <= 0.00001) {
           wind = 0;
-          animate(e, melee ? "heavy" : "cast", target);
+          // The windup cue reaches its contact frame now.
           if (melee) {
             slash = f + 11;
             slashAngle = target;
@@ -1263,8 +1541,12 @@ export function createSide(
               hypot(u - e.x, v - e.y) < 214 &&
               (u - e.x) * cos(target) + (v - e.y) * sin(target) >
                 0.34 * hypot(u - e.x, v - e.y);
-            if (f - dodgeAt < 11 && inArc(ghostX, ghostY)) perfectDodge();
-            else if (inArc(p.x, p.y) && dash <= 0) incoming();
+            if (
+              !dodgeStrike(windAt, inArc(ghostX, ghostY), inArc(p.x, p.y)) &&
+              inArc(p.x, p.y) &&
+              dash <= 0
+            )
+              incoming();
           } else {
             let spread = n % 3 === 2 && settings.bot === 0 ? 1 : 0;
             for (let j = -spread; j <= spread; j++)
@@ -1285,7 +1567,16 @@ export function createSide(
         } else {
           wait -= enemyDt;
           if (wait <= 0) {
+            windAt = f;
             wind = 0.7;
+            const cue = poseFor(enemies[foe], 2);
+            animate(e, close ? "heavy" : "cast", a);
+            e.cue = {
+              frames: cue.frames,
+              contact: cue.contact,
+              impact: 42,
+              ticks: 51,
+            };
             target = a;
             melee = close;
           }
@@ -1319,13 +1610,18 @@ export function createSide(
     p.hp = team[slot];
   }
   function intercept(b: Bullet) {
-    if (f - dodgeAt < 11 && hypot(b.x - ghostX, b.y - ghostY) < b.r + 29) {
-      perfectDodge();
+    const start = max(f - 42, b.firedAt ?? f - 42);
+    if (
+      dodgeStrike(
+        start,
+        hypot(b.x - ghostX, b.y - ghostY) < b.r + 29,
+        hypot(b.x - p.x, b.y - p.y) < b.r + 29,
+      )
+    )
       return true;
-    }
     if (hypot(b.x - p.x, b.y - p.y) >= b.r + 29) return false;
     const hp = p.hp;
-    if (dash <= 0) incoming(b);
+    if (dash <= 0) incoming(b, start);
     return b.drain && p.hp < hp ? "drain" : true;
   }
   function resolve(opponent?: typeof intercept) {
@@ -1367,6 +1663,58 @@ export function createSide(
     });
   }
 
+  function interruptAir() {
+    cancelChain();
+    strikes = strikes.filter((h) => !h.air);
+    guard = false;
+    isEvading = false;
+    dodgeQueued = dodgeAt = switchAt = -999;
+    p.launchEnd = guardTime = dash = hitUntil = disabled = cd = recovery = 0;
+    routeEnd = until = 0;
+    animate(p, "hurt");
+  }
+  function rebound(angle: number, clash: boolean) {
+    p.liftEnd = f + 10;
+    p.face = angle + PI;
+    lungeAngle = angle;
+    lunge = clash ? 136 : 100;
+    disabled = f + (clash ? 15 : 10);
+    if (clash) {
+      p.clashAt = f;
+      animate(p, "parry");
+      contact(side, p.x, p.y, angle, "charged", gold);
+      rumble++;
+    } else {
+      p.evadeStart = f;
+      animate(p, "evade", angle);
+    }
+  }
+  function reverseAir() {
+    const a = atan2(e.y - p.y, e.x - p.x);
+    p.fromX = p.x;
+    p.fromY = p.y;
+    p.x = e.x + cos(a) * 82;
+    p.y = e.y + sin(a) * 82;
+    boundary(p);
+    // At the rim move the opponent inward to leave room for the counter.
+    if (hypot(e.x - p.x, e.y - p.y) < 65) {
+      e.x = p.x - cos(a) * 78;
+      e.y = p.y - sin(a) * 78;
+      boundary(e);
+    }
+    p.face = atan2(e.y - p.y, e.x - p.x);
+    e.face = p.face + PI;
+    p.recoveredAt = p.evadeStart = f;
+    p.flash = 0.14;
+    animate(p, "evade");
+    link("reversal", 30);
+    e.liftAt = f - 8;
+    e.escapeAt = -999;
+    e.reversed = true;
+    e.liftEnd = f + 30;
+    spark(p.x, Y + p.y * S - 100, ice, 28);
+    rumble++;
+  }
   function sync(other: ReturnType<typeof view>) {
     foeStrikes = other.strikes;
 
@@ -1374,6 +1722,8 @@ export function createSide(
     enemyGuard = other.guard;
     e = other.p;
     if (foe !== other.slot) {
+      clearAir();
+      cancelUntil = 0;
       resetStreak();
       pending = undefined;
     }
@@ -1390,6 +1740,9 @@ export function createSide(
     sync,
     resolveStrikes,
     receiveStrike,
+    interruptAir,
+    rebound,
+    reverseAir,
   };
 }
 export type Snapshot = ReturnType<ReturnType<typeof createSide>["view"]>;
@@ -1407,11 +1760,42 @@ export function createDuel(
     for (const i of [0, 1]) sides[i].sync(sides[1 - i].view());
   }
   sync();
+  // Resolve on the common clock so P1 and P2 can both dodge on impact.
+  function airRecovery(defender: number) {
+    const victim = sides[defender],
+      attacker = sides[1 - defender];
+    const { p, e, f } = victim.view();
+    if (!e.air || p.air || p.liftEnd <= f || p.escapeAt < p.liftAt) return;
+
+    const hit = attacker
+      .view()
+      .strikes.find(
+        (h) => h.air && !h.spent && h.impact <= f && covers(h, p.x, p.y),
+      );
+    if (!hit) return;
+    const angle = atan2(p.y - e.y, p.x - e.x);
+    const timing = defenseTiming(p.escapeAt, hit.start, f);
+    if (timing === "miss") return;
+    const perfect = timing === "perfect",
+      clash = perfect && p.reversed;
+    attacker.interruptAir();
+    victim.interruptAir();
+    if (perfect && !clash) victim.reverseAir();
+    else {
+      if (!clash) p.escapedAt = f;
+      victim.rebound(angle, clash);
+      attacker.rebound(angle + PI, clash);
+    }
+  }
   function step(inputs: Input[]) {
     if (sides[0].view().ending) return;
     const speed = focusSpeed(sides[player].view().focus);
+    const slow = sides.some((side) => {
+      const { p, f } = side.view();
+      return p.air === "reversal" && f - p.recoveredAt < 21;
+    });
     for (let i = 0; i < 2; i++)
-      sides[i].advance(inputs[i], i === player ? 1 : speed);
+      sides[i].advance(inputs[i], slow ? 0.3 : i === player ? 1 : speed);
     const [{ p: a, dash: da }, { p: b, dash: db }] = sides.map((s) => s.view());
     const dist = hypot(a.x - b.x, a.y - b.y);
     if (!da && !db && dist < 65) {
@@ -1424,6 +1808,7 @@ export function createDuel(
       platform?.constrain(a);
       platform?.constrain(b);
     }
+    for (let i = 0; i < 2; i++) airRecovery(i);
     for (let i = 0; i < 2; i++)
       sides[i].resolveStrikes(sides[1 - i].receiveStrike);
     for (let i = 0; i < 2; i++) sides[i].resolve(sides[1 - i].intercept);

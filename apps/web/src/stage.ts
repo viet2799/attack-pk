@@ -48,7 +48,8 @@ export async function initStage(
   });
   let index = 0;
   return {
-    begin(x: number, y: number) {
+    begin(x: number, y: number, zoom = 1) {
+      app.stage.scale.set(zoom);
       index = 0;
       app.stage.position.set(x, y);
     },

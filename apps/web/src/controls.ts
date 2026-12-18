@@ -1,3 +1,4 @@
+import { bindings } from "./bindings";
 export function stick(
   pad: Pick<Gamepad, "axes"> | undefined,
   i: number,
@@ -17,19 +18,20 @@ export function actions(
   down: (i: number) => boolean,
   hit: (i: number) => boolean,
 ) {
-  const light = keys.has("KeyJ") || hit(2),
-    heavy = keys.has("KeyK") || hit(3);
+  const { key, pad } = bindings;
+  const light = keys.has(key.light) || hit(pad.light),
+    heavy = keys.has(key.heavy) || hit(pad.heavy);
   return {
     light,
     heavy,
-    charging: held.has("KeyK") || down(3),
-    dodge: keys.has("Space") || hit(0),
-    block: keys.has("KeyE") || hit(5),
-    swap: keys.has("KeyL") || hit(11),
+    charging: held.has(key.heavy) || down(pad.heavy),
+    dodge: keys.has(key.dodge) || hit(pad.dodge),
+    block: keys.has(key.block) || hit(pad.block),
+    swap: keys.has(key.swap) || hit(pad.swap),
     request:
-      keys.has("Digit1") || hit(14)
+      keys.has(key.first) || hit(pad.first)
         ? 0
-        : keys.has("Digit2") || hit(15)
+        : keys.has(key.second) || hit(pad.second)
           ? 1
           : -1,
     choice: heavy ? 2 : light ? 1 : 0,

@@ -27,6 +27,7 @@ export type Strike = {
   color: string;
   origin: number;
   motion?: Motion;
+  air?: "light" | "heavy" | "slam";
   basic?: "L" | "H";
   lastHit?: boolean;
   electric?: boolean;

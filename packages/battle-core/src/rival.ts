@@ -18,6 +18,7 @@ function observe(s: Snapshot) {
     y: s.e.y,
     guard: s.enemyGuard,
     charge: s.enemyCharge,
+    air: s.e.air,
     swing: s.e.combo ? s.e.actionAt : -1,
     shots: s.bullets.filter((b) => b.bad).map((b) => ({ ...b })),
     zones: s.foeStrikes.filter((h) => !h.spent).map((h) => ({ ...h })),
@@ -34,6 +35,17 @@ export function createRival(level: Difficulty, random = Math.random) {
   const expert = level === "expert",
     easy = level === "easy";
   const { delay, defense, spread, interval, jitter } = profiles[level];
+  // Commit once per opening, not once per tick. Lower levels leave more
+  // openings and take longer to enter each confirmed follow-up.
+  const tempo = expert ? 5 : easy ? 16 : 10;
+  let launcher = false,
+    lastCancelCheck = -1,
+    planning = false;
+  let stage: Snapshot["p"]["air"] = "",
+    followAt = 0;
+  let lift = -999,
+    tryEscape = false,
+    escapeTick = Infinity;
   const history: ReturnType<typeof observe>[] = [];
   let previous = -1,
     period = 0,
@@ -60,7 +72,8 @@ export function createRival(level: Difficulty, random = Math.random) {
     if (history.length <= delay) return cmd;
     const foe = history.shift()!;
     if (slot !== lastSlot) {
-      switched = f;
+      switched = p.air === "tag" ? -100 : f;
+      launcher = planning = false;
       lastSlot = slot;
     }
     const dx = foe.x - p.x,
@@ -95,7 +108,78 @@ export function createRival(level: Difficulty, random = Math.random) {
       return cmd;
     }
     answerAt = 0;
-    if (s.disabled > f || s.dash > 0 || f - switched < 27) return cmd;
+    if (stage !== p.air) {
+      stage = p.air;
+      followAt = f + tempo;
+      if (expert && (stage === "chase" || stage === "light" || stage === "tag"))
+        followAt += Math.floor(random() * 9);
+      if (stage === "launch") {
+        launcher = false;
+        if (!expert && random() > (easy ? 0.35 : 0.8)) followAt = Infinity;
+      }
+    }
+    if (!stage && p.liftEnd > f) {
+      // Roll once for the whole launch. Predict from the delayed animation;
+      // a feint or late attack can waste the attempt.
+      if (lift !== p.liftAt) {
+        lift = p.liftAt;
+        tryEscape = random() < (expert ? 0.75 : easy ? 0.1 : 0.4);
+        escapeTick = Infinity;
+      }
+      if (tryEscape && p.escapeAt < lift) {
+        const hit = foe.zones.find((h) => h.air && h.impact >= f + 1);
+        if (escapeTick === Infinity) {
+          if (expert && hit)
+            escapeTick = Math.max(
+              f,
+              hit.impact - 3 - Math.floor(random() * 14),
+            );
+          else if (!expert && hit) escapeTick = f + Math.floor(random() * 7);
+        }
+        if (f >= escapeTick) {
+          cmd.dodge = true;
+          tryEscape = false;
+        }
+      }
+      return cmd;
+    }
+    if (s.disabled > f) return cmd;
+    const reserves = bench(s.team, slot);
+    const best = reserves.reduce((a, b) => (s.team[a] >= s.team[b] ? a : b));
+    const canSwitch = s.ready <= f && s.team[best] > 0;
+    if (stage) {
+      if (f < followAt || f + 1 >= p.airUntil) return cmd;
+      if (stage === "reversal") {
+        if (canSwitch && random() < 0.28) cmd.request = reserves.indexOf(best);
+        else if (random() < 0.55) cmd.heavy = true;
+        else cmd.light = true;
+      } else if (stage === "relay") {
+        if (!canSwitch) return cmd;
+        cmd.request = reserves.indexOf(best);
+      } else if (stage === "launch") cmd.dodge = true;
+      else if (stage === "chase") cmd.light = true;
+      else cmd.heavy = true;
+      // Send one edge. The battle engine validates contact, landing and cooldown.
+      followAt = Infinity;
+      attackAt = f + (stage === "tag" ? 24 : tempo);
+      return cmd;
+    }
+    if (s.dash > 0) {
+      if (
+        launcher &&
+        f - p.cancelAt >= 3 &&
+        f - p.cancelAt < 10 &&
+        (s.path === "L" || s.path === "LL")
+      ) {
+        cmd.light = s.path === "L";
+        cmd.heavy = !cmd.light;
+        attackAt =
+          f +
+          styles[s.roster[slot]].moves[s.path + (cmd.light ? "L" : "H")].ticks;
+      }
+      return cmd;
+    }
+    if (f - switched < 27) return cmd;
     const id = s.roster[slot],
       style = styles[id];
     const vulnerable = f < afterDodge || s.stunUntil > f || foe.charge > 8;
@@ -182,15 +266,12 @@ export function createRival(level: Difficulty, random = Math.random) {
         return cmd;
       }
     }
-    const reserves = bench(s.team, slot);
-    const best = reserves.sort((a, b) => s.team[b] - s.team[a])[0];
-    const canSwitch = s.ready <= f && s.team[best] > 0;
     const low = p.hp < 36 && s.team[best] > p.hp + 20;
     if (f >= defendAt && impact <= (expert ? 7 : 10) && !s.guard) {
       defendAt = f + 16;
       if (random() < defense) {
         if (canSwitch && (low || (expert && dist < 200 && random() < 0.18)))
-          cmd.request = bench(s.team, slot).indexOf(best);
+          cmd.request = reserves.indexOf(best);
         else if (s.dc <= 0 && (area || s.gcd > 0 || random() < 0.58)) {
           steer(escape, 1, 0);
           cmd.dodge = true;
@@ -204,17 +285,42 @@ export function createRival(level: Difficulty, random = Math.random) {
     }
     if (!easy && impact < (expert ? 28 : 19) && !area) steer(escape, 1, 0);
     if (low && canSwitch && dist > 230 && impact > 32) {
-      cmd.request = bench(s.team, slot).indexOf(best);
+      cmd.request = reserves.indexOf(best);
       return cmd;
     }
-    if (f < attackAt || s.guard) return cmd;
+    if (s.guard) return cmd;
+    if (
+      launcher &&
+      s.canDashCancel &&
+      (s.path === "L" || s.path === "LL") &&
+      lastCancelCheck !== p.actionAt &&
+      impact > 10
+    ) {
+      lastCancelCheck = p.actionAt;
+      if (expert || random() < (easy ? 0.18 : 0.62)) {
+        cmd.x = cmd.y = 0;
+        cmd.dodge = true;
+        return cmd;
+      }
+    }
+    if (f < attackAt) return cmd;
     const route = finishRoutes.find((r) => p.hits && r.startsWith(p.cleanPath));
-    const plan = expert && route ? route : style.signature;
+    if (!s.path && !planning) {
+      planning = true;
+      launcher =
+        !foe.guard &&
+        (expert
+          ? canSwitch || random() < 0.28
+          : random() < (easy ? 0.16 : 0.5));
+    }
+    if (foe.guard || (s.path && s.path !== "L" && s.path !== "LL"))
+      launcher = false;
+    const plan = launcher ? "LLH" : expert && route ? route : style.signature;
     // Stop at the selected signature to let its closing skill resolve.
     if (s.pendingSkill && s.path === plan) return cmd;
     const next = plan.startsWith(s.path) ? plan[s.chain] : undefined;
     const key =
-      foe.guard || (vulnerable && !s.chain)
+      foe.guard || (!launcher && vulnerable && !s.chain)
         ? "H"
         : (next ?? (random() < 0.5 ? "H" : "L"));
     const move = style.moves[s.path + key] ?? style.moves[key];
@@ -226,12 +332,19 @@ export function createRival(level: Difficulty, random = Math.random) {
       const lead = delay + move.impact;
       cmd.aim = atan2(dy + vy * lead, dx + vx * lead) + aimError;
     }
+    planning = false;
     cmd.heavy = key === "H";
     cmd.light = !cmd.heavy;
     attackAt =
       f +
-      (easy ? interval : expert ? move.ticks : Math.max(move.ticks, interval)) +
-      Math.floor(random() * jitter);
+      (launcher
+        ? move.ticks + (expert ? 0 : easy ? 6 : 3)
+        : (easy
+            ? interval
+            : expert
+              ? move.ticks
+              : Math.max(move.ticks, interval)) +
+          Math.floor(random() * jitter));
     return cmd;
   };
 }
