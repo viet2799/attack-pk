@@ -31,7 +31,11 @@ const profiles = {
   hard: { delay: 12, defense: 0.69, spread: 0.18, interval: 25, jitter: 8 },
   expert: { delay: 7, defense: 0.91, spread: 0.09, interval: 17, jitter: 4 },
 };
-export function createRival(level: Difficulty, random = Math.random) {
+export function createRival(
+  level: Difficulty,
+  random = Math.random,
+  profile?: { spacing: number; orbit: number },
+) {
   const expert = level === "expert",
     easy = level === "easy";
   const { delay, defense, spread, interval, jitter } = profiles[level];
@@ -191,11 +195,13 @@ export function createRival(level: Difficulty, random = Math.random) {
       if (random() < (easy ? 0.18 : 0.45)) closeUntil = f + 70;
     }
     const wantsClose = closeWeapon(id) || (easy && closeUntil > f);
-    const spacing = wantsClose
-      ? 95
-      : easy
-        ? 260
-        : min(style.moves.L.range - 38, 406);
+    const spacing = profile
+      ? min(profile.spacing, style.moves.L.range - 12)
+      : wantsClose
+        ? 95
+        : easy
+          ? 260
+          : min(style.moves.L.range - 38, 406);
     const radial = max(-1, min(1, (dist - spacing) / 85));
     function steer(a: number, forward: number, side: number) {
       cmd.x = cos(a) * forward - sin(a) * side;
@@ -208,7 +214,11 @@ export function createRival(level: Difficulty, random = Math.random) {
         cmd.y -= ((p.y - (floor?.center.y ?? 0)) / 363) * pull;
       }
     }
-    steer(angle, radial, strafe * strafeWeight * (wantsClose ? 0.35 : 1));
+    steer(
+      angle,
+      radial,
+      strafe * strafeWeight * (profile?.orbit ?? (wantsClose ? 0.35 : 1)),
+    );
     if (easy) {
       cmd.x *= 0.65;
       cmd.y *= 0.65;

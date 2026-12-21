@@ -1,3 +1,27 @@
+import { bossPhases, bosses, type StoryFight } from "./bosses";
+export * from "./bosses";
+import {
+  airInputs,
+  airWindow,
+  aerialHits,
+  dashCancel,
+  launcher,
+} from "./aerial";
+export * from "./aerial";
+import {
+  fullRage,
+  recoverRage,
+  spendRage,
+  skillCost,
+  ultimateCost,
+  comboStep,
+  confirmedRoute,
+  endingDecision,
+  skillTiming,
+  ultimateTiming,
+} from "./combo";
+export * from "./combo";
+export { covers } from "./strikes";
 import { floorOf } from "./floor";
 import type { ArenaId } from "@vd/game-data";
 import { stopTicks, type Impact, type Weight } from "./hitstop";
@@ -16,7 +40,6 @@ import {
   type ComboSkill,
   defaultTeams,
   styles,
-  continues,
 } from "@vd/game-data";
 import {
   fire,
@@ -67,6 +90,7 @@ const unit = (x: number, y: number) => ({
   action: "idle" as Action,
   actionAt: -999,
   cue: null as null | {
+    route?: string;
     frames: number;
     contact: number;
     impact: number;
@@ -118,6 +142,8 @@ export type Settings = {
   immortal: boolean;
   fast: boolean;
   approachDummy?: boolean;
+  rageSide?: number;
+  story?: StoryFight;
   airDrill?: { botSide: number; windup: number };
   arena?: ArenaId;
 };
@@ -145,6 +171,18 @@ export function createSide(
     motionScale = 1;
   const dt = 1 / 60;
   let enemyGuard = false;
+  const story = settings.story;
+  const bossAI =
+    story && settings.rageSide !== side ? bosses[story.region] : undefined;
+  let specialAt = 88,
+    specialIndex = 0;
+  const meter = settings.rageSide === side ? fullRage() : undefined;
+  function pay(cost: number) {
+    if (!meter || spendRage(meter, cost)) return true;
+    cancelChain();
+    message("Không đủ nộ", "Cần " + cost + " nộ để tung chiêu", gold, 42);
+    return false;
+  }
   let dodgeQueued = -999,
     dodgeAngle = 0,
     isEvading = false;
@@ -250,8 +288,7 @@ export function createSide(
     p.cleanPath = "";
   }
   let cancelUntil = 0;
-  let airBuffer = "";
-  let relayQueued = -1;
+  const keys = airInputs();
   function clearAir() {
     if (p.air && p.air !== "launch") {
       p.liftEnd = min(p.liftEnd, f + 8);
@@ -259,8 +296,7 @@ export function createSide(
     }
     p.air = "";
     p.airUntil = 0;
-    airBuffer = "";
-    relayQueued = -1;
+    keys.clear();
   }
   function cancelChain() {
     clearAir();
@@ -347,12 +383,15 @@ export function createSide(
   function meleeAttack(heavy: boolean, charged = false) {
     clearAir();
     cancelUntil = 0;
-    const style = styles[current()];
     const key = heavy ? "H" : "L";
-    const sequence = style.moves[path + key] ? path + key : key;
+    const { sequence, move, finish, window } = comboStep(
+      current(),
+      path,
+      key,
+      charged,
+    );
     if (sequence.length === 1 || charged) resetStreak();
-    const move = style.moves[sequence],
-      finish = charged || !continues(style, sequence);
+
     animate(p, move.clip);
     p.combo = sequence;
     if (p.hits) p.expires = f + comboWindow;
@@ -364,7 +403,11 @@ export function createSide(
     brokenSwing = false;
     const melee = closeWeapon(current());
     const sixth =
-      !charged && finishRoutes.includes(sequence) ? move.skill : undefined;
+      !charged &&
+      finishRoutes.includes(sequence) &&
+      (!meter || meter.rage >= ultimateCost)
+        ? move.skill
+        : undefined;
     const distance = max(0, hypot(e.x - p.x, e.y - p.y) - 75);
     lunge = melee ? min(heavy ? 66 : 102, distance) : 0;
     if (sixth?.kind === "dash") lunge = min(sixth.range, distance);
@@ -427,7 +470,7 @@ export function createSide(
     recovery = f + move.ticks;
     path = finish ? "" : sequence;
     chain = path.length;
-    chainEnd = finish ? 0 : max(f + comboWindow, recovery + 9);
+    chainEnd = window ? f + window : 0;
     bonus = 0;
     chargeStart = -1;
   }
@@ -448,9 +491,8 @@ export function createSide(
     const distance = hypot(e.x - p.x, e.y - p.y);
     lungeAngle = p.face;
     lunge = min(art.travel, max(0, distance - 85));
-    const beats = [0, ...art.follow];
-    const duration = art.impact + beats[beats.length - 1] + 15;
-    perform(poseFor(id, 3), art.impact, duration);
+    const { beats, duration, cue } = ultimateTiming(id);
+    perform(cue, art.impact, duration);
     for (const [i, beat] of beats.entries()) {
       const last = i === beats.length - 1;
       const amount =
@@ -496,11 +538,9 @@ export function createSide(
     const id = current();
     const distance = hypot(e.x - p.x, e.y - p.y);
     p.face = lock ? atan2(e.y - p.y, e.x - p.x) : p.actionFace;
-    const impact = Math.max(k.kind === "dash" ? 9 : 4, k.cue.contact + 2);
-    const beats = [0, ...k.echoes];
-    const duration =
-      impact + Math.max(k.cue.frames - k.cue.contact, beats.at(-1)! + 5);
+    const { impact, beats, duration } = skillTiming(k);
     perform(k.cue, impact, duration);
+    if (p.cue) p.cue.route = seq;
     route = seq.split("").join(" › ") + "  · " + k.name;
     routeEnd = f + 44;
     recovery = f + duration;
@@ -613,7 +653,7 @@ export function createSide(
     p.face = atan2(e.y - p.y, e.x - p.x);
     animate(p, "evade");
     p.evadeStart = p.liftAt = f;
-    link("chase", 29);
+    link("chase", airWindow.chase);
     recovery = f + 6;
     dc = max(dc, 1.15);
     guardTime = 0;
@@ -626,12 +666,6 @@ export function createSide(
     let stage = p.air;
     // Buffer the next edge during windup, but only spend it after contact.
     const windup = strikes.find((h) => h.air && !h.spent);
-    if (windup) {
-      if (windup.air === "light" && input.heavy) airBuffer = "H";
-      if (windup.air === "heavy" && input.request >= 0)
-        relayQueued = input.request;
-      return;
-    }
     if (stage === "reversal") {
       if (input.dodge) {
         const a =
@@ -653,43 +687,35 @@ export function createSide(
         stage = p.air = input.heavy ? "tag" : "chase";
       } else return;
     }
-    if (stage === "relay") {
-      if (input.request >= 0) relayQueued = input.request;
-      if (relayQueued >= 0 && f >= recovery) {
-        const next = bench(team, slot)[relayQueued];
-        relayQueued = -1;
-        if (f < ready || !team[next]) {
-          message(f < ready ? "Đang hồi đổi" : "Đã gục", "", fire, 18);
-          return;
-        }
-        const liftAt = p.liftAt;
-        switchPlayer(next);
-        // Offensive tags have neither defensive switch frames nor entry lag.
-        switchAt = -999;
-        p.liftAt = liftAt;
-        link("tag", 29);
-        recovery = f + 3;
-        route = "SWITCH COMBO";
-        routeEnd = f + 24;
+    if (!stage) return;
+    const action = keys.read(stage, windup?.air, input, f >= recovery);
+    if (action === undefined) return;
+    if (typeof action === "number") {
+      const next = bench(team, slot)[action];
+      if (f < ready || !team[next]) {
+        message(f < ready ? "Đang hồi đổi" : "Đã gục", "", fire, 18);
+        return;
       }
+      const liftAt = p.liftAt;
+      switchPlayer(next);
+      // Offensive tags have neither defensive switch frames nor entry lag.
+      switchAt = -999;
+      p.liftAt = liftAt;
+      link("tag", airWindow.tag);
+      recovery = f + 3;
+      route = "SWITCH COMBO";
+      routeEnd = f + 24;
       return;
     }
-    const light = stage === "chase";
-    if (input.light && light) airBuffer = "L";
-    if (input.heavy && !light) airBuffer = "H";
-    if (airBuffer !== (light ? "L" : "H") || f < recovery) return;
-    airBuffer = "";
-    const slam = stage === "tag";
-    // Use the same delay for the pose's contact frame and its hitbox.
-    const delay = light
-      ? settings.airDrill?.botSide === side
+    const hit = aerialHits[action],
+      light = action === "light",
+      slam = action === "slam";
+    const delay =
+      light && settings.airDrill?.botSide === side
         ? settings.airDrill.windup
-        : 24
-      : slam
-        ? 36
-        : 30;
+        : hit.delay;
     p.face = atan2(e.y - p.y, e.x - p.x);
-    perform(poseFor(current(), light ? 0 : 2), delay, delay + 7);
+    perform(poseFor(current(), hit.pose), delay, delay + 7);
     const kind = rangedAttack(current())
       ? "beam"
       : weaponOf(current()) === "pole"
@@ -697,7 +723,7 @@ export function createSide(
         : "slash";
     strike(
       kind,
-      slam ? 16 : light ? 4 : 6,
+      hit.power,
       145,
       delay,
       slam ? 16 : 5,
@@ -716,6 +742,50 @@ export function createSide(
     route = slam ? "GIÁNG ĐỊA" : light ? "KHÔNG KÍCH I" : "KHÔNG KÍCH II";
     routeEnd = f + 26;
   }
+  function special() {
+    if (
+      !bossAI ||
+      f < specialAt ||
+      f < recovery ||
+      cd > 0 ||
+      pending ||
+      chargeStart >= 0 ||
+      p.air ||
+      dash > 0
+    )
+      return false;
+    const arts = bossPhases[story!.region][slot].arts;
+    const art = arts[specialIndex % arts.length];
+    const distance = hypot(e.x - p.x, e.y - p.y);
+    if (!["trap", "zone"].includes(art.kind) && distance > art.radius + 45)
+      return false;
+    if (distance > 530 && art.kind !== "beam") return false;
+    cancelChain();
+    p.face = atan2(e.y - p.y, e.x - p.x);
+    const delay = art.delay - 2 * slot;
+    perform(poseFor(current(), 3), delay, delay + 17);
+    strike(
+      art.kind,
+      art.power + slot,
+      art.radius,
+      delay,
+      14,
+      art.push,
+      art.breakGuard,
+      art.drain,
+      "charged",
+    );
+    const h = strikes.at(-1)!;
+    h.skill = h.signature = art.name;
+    if (art.kind === "zone" || art.kind === "trap") {
+      h.x = e.x;
+      h.y = e.y;
+    }
+    recovery = f + delay + 17;
+    specialAt = f + bossAI.tempo - slot * 18;
+    specialIndex++;
+    return true;
+  }
   function attack(input: Input, allowed: boolean) {
     if (f >= chainEnd && chargeStart < 0) {
       chain = 0;
@@ -727,9 +797,10 @@ export function createSide(
       return;
     }
     if (finishRoutes.includes(p.cleanPath)) {
-      if (f >= recovery) unleash();
+      if (f >= recovery && pay(ultimateCost)) unleash();
       return;
     }
+    if (special()) return;
     const next = input.heavy ? "H" : input.light ? "L" : "";
     while (buffer.length && buffer[0].expires < f) buffer.shift();
     // Buffer only one follow-up so a flurry of taps cannot queue an ultimate.
@@ -747,10 +818,10 @@ export function createSide(
     if (pending) {
       if (p.air === "launch" && !buffer.length && f < p.airUntil) return;
       const key = buffer[0]?.key;
-      if (key && path && styles[current()].moves[path + key])
-        pending = undefined;
-      else if (!path || key || f >= recovery + 8) {
-        castEnding(pending);
+      const decision = endingDecision(current(), path, key, f - recovery);
+      if (decision === "extend") pending = undefined;
+      else if (decision === "cast") {
+        if (pay(skillCost)) castEnding(pending);
         return;
       } else return;
     }
@@ -860,10 +931,7 @@ export function createSide(
             if (pending && path) chainEnd = min(chainEnd, recovery + 9);
           }
           // A multi-contact attack contributes once, only after all contacts land.
-          if (
-            seq === p.cleanPath + h.basic &&
-            finishRoutes.some((r) => r.startsWith(seq))
-          ) {
+          if (confirmedRoute(p.cleanPath, seq, h.basic)) {
             p.cleanPath = seq;
             p.hits = seq.length;
             p.expires = max(p.actionAt + comboWindow, chainEnd);
@@ -884,14 +952,14 @@ export function createSide(
           !finishRoutes.includes(p.combo)
         ) {
           cancelUntil = recovery + 1;
-          if (p.combo === "LLH") {
-            link("launch", 19);
+          if (p.combo === launcher) {
+            link("launch", airWindow.launch);
             route = "HẤT TUNG";
             routeEnd = p.airUntil;
           }
         }
-        if (h.air === "light") link("light", 27);
-        if (h.air === "heavy") link("relay", 26);
+        if (h.air === "light") link("light", airWindow.light);
+        if (h.air === "heavy") link("relay", airWindow.relay);
         if (h.air === "slam") {
           clearAir();
           p.liftEnd = f + 6;
@@ -944,7 +1012,9 @@ export function createSide(
 
       arena: settings.arena,
       pendingSkill: pending?.name,
-      canDashCancel: canCancel(f + 1) && dc <= 1 / 60 && dash <= 0,
+      rage: meter?.rage,
+      canDashCancel:
+        meter?.rage !== 0 && canCancel(f + 1) && dc <= 1 / 60 && dash <= 0,
       focus: max(0, focusUntil - f),
       enemyGuard,
 
@@ -1020,6 +1090,12 @@ export function createSide(
     recovery = cd = disabled = 0;
     p.shield = p.haste = 0;
     team[slot] = p.hp;
+    if (bossAI && forced) {
+      strikes = [];
+      bullets = [];
+      specialAt = f + 54;
+      specialIndex = 0;
+    }
     slot = next;
     p.hp = team[slot];
     animate(p, "idle");
@@ -1068,6 +1144,11 @@ export function createSide(
       value -= absorbed;
       if (!value) return;
     }
+    if (story && bad && value > 0)
+      value = max(
+        1,
+        round(value * (1 + (bossAI ? story.attack : -story.armor) / 100)),
+      );
     if (!settings.immortal) u.hp = max(0, u.hp - value);
     if (bad && value > 0 && !guard) cancelChain();
     animate(u, !u.hp ? "die" : bad && guard ? "guard" : "hurt");
@@ -1277,6 +1358,24 @@ export function createSide(
       }
     t += dt;
     if (ending) return;
+    if (bossAI) {
+      const cast = strikes.find((h) => h.signature && !h.spent && h.impact > f);
+      if (cast) input = { ...neutral, aim: cast.a };
+      if (cast?.kind === "dash" && cast.impact - f <= 7 && !lunge) {
+        lungeAngle = cast.a;
+        lunge = min(172, max(0, hypot(e.x - p.x, e.y - p.y) - 75));
+      }
+    }
+    if (meter) {
+      recoverRage(meter, f + 1);
+      if (!meter.rage) {
+        dodgeQueued = -999;
+        if (input.dodge) {
+          input = { ...input, dodge: false };
+          message("Cạn nộ", "Chờ hồi nộ để né", gold, 32);
+        }
+      }
+    }
     let { x, y, dodge, heavy, block, request, choice } = input;
     lock = input.lock;
     if (online) active = true;
@@ -1388,8 +1487,8 @@ export function createSide(
         p.cancelAt = f;
         path = keep;
         chain = path.length;
-        chainEnd = f + 28;
-        recovery = f + 4;
+        chainEnd = f + dashCancel.window;
+        recovery = f + dashCancel.recovery;
         route = "DASH CANCEL";
         routeEnd = f + 24;
         if (move < 0.01) dodgeAngle = toward;
@@ -1435,7 +1534,7 @@ export function createSide(
     const cancelling = isEvading && f - p.cancelAt < 11;
     if (
       cancelling &&
-      f - p.cancelAt >= 4 &&
+      f - p.cancelAt >= dashCancel.recovery &&
       (input.light || heavy || buffer.length)
     ) {
       dash = 0;
@@ -1460,7 +1559,7 @@ export function createSide(
         }
       }
       if (cancelling && move < 0.01)
-        s = min(s, max(0, hypot(e.x - p.x, e.y - p.y) - 75));
+        s = min(s, max(0, hypot(e.x - p.x, e.y - p.y) - dashCancel.distance));
       p.x += dx * s;
       p.y += dy * s;
       const leftover = max(0, dt - dash);
@@ -1743,6 +1842,11 @@ export function createSide(
     interruptAir,
     rebound,
     reverseAir,
+    previewNext() {
+      if (!bossAI || slot >= 2 || ending) return;
+      p.hp = 0;
+      switchPlayer(slot + 1, true);
+    },
   };
 }
 export type Snapshot = ReturnType<ReturnType<typeof createSide>["view"]>;
@@ -1833,7 +1937,14 @@ export function createDuel(
       fx: local ? [...v.fx, ...other.fx] : [],
     };
   }
-  return { step, snapshot };
+  return {
+    step,
+    snapshot,
+    previewNext() {
+      sides[1 - player].previewNext();
+      sync();
+    },
+  };
 }
 
 // Bot matches use two real player simulations. The drills retain their fixed patterns.
@@ -1844,9 +1955,25 @@ export function createBotMatch(
   random = Math.random,
   teams = defaultTeams,
   autoStart = false,
+  boss = false,
 ) {
-  const duel = createDuel(settings, true, side, teams),
+  const duel = createDuel(
+      boss ? { ...settings, rageSide: side } : settings,
+      true,
+      side,
+      teams,
+    ),
     decide = createRival(level, random);
+  const phases = boss
+    ? (["easy", "hard", "expert"] as const).map((l) =>
+        createRival(
+          l,
+          random,
+          settings.story ? bosses[settings.story.region] : undefined,
+        ),
+      )
+    : null;
+
   let started = autoStart,
     drift = { ...neutral };
   function advance(cmd: Input) {
@@ -1865,10 +1992,16 @@ export function createBotMatch(
     }
     // Maintain momentum during the player's opening. Do not queue fresh actions.
     const focused = duel.snapshot(side).focus > 0;
-    const decision = decide(duel.snapshot(1 - side), focused);
+    const opponent = duel.snapshot(1 - side);
+    const decision = (phases?.[opponent.slot] ?? decide)(opponent, focused);
+    if (boss) decision.request = -1;
     const ai = focused ? drift : decision;
     drift = { ...neutral, x: ai.x, y: ai.y, aim: ai.aim, orbit: false };
     duel.step(side === 0 ? [cmd, ai] : [ai, cmd]);
   }
-  return { advance, view: () => duel.snapshot(side) };
+  return {
+    advance,
+    view: () => duel.snapshot(side),
+    previewNext: duel.previewNext,
+  };
 }

@@ -1,5 +1,6 @@
+import { loadPartyMoves, partyPose, paintChain } from "./partyMoves";
 import { detailedFrame } from "./spriteDetail";
-import { legendAt, styles, type Move } from "@vd/game-data";
+import { poseFor, legendAt, styles, type Move } from "@vd/game-data";
 import type { Snapshot } from "@vd/battle-core";
 import type { Pose } from "./motion";
 
@@ -33,6 +34,43 @@ export function comboProgress(move: Move, age: number) {
         : finalFrame + ((frames - finalFrame) * (age - last)) / (ticks - last);
   return Math.min(1, (source + 0.001) / frames);
 }
+export function cueProgress(
+  {
+    impact,
+    contact,
+    frames,
+    ticks,
+  }: { impact: number; contact: number; frames: number; ticks: number },
+  age: number,
+) {
+  const source =
+    age <= impact
+      ? (age * contact) / impact
+      : contact + ((frames - contact) * (age - impact)) / (ticks - impact);
+  return (source + 0.001) / frames;
+}
+// Re-time alternate follow-throughs to the original combat contact.
+export function comboPose(id: number, path: string, age: number) {
+  const move = styles[id].moves[path];
+  const sequence = partyPose(id, path, age, move.impact, move.ticks);
+  if (sequence) return sequence;
+  const variant =
+    path === "LLH" || path === "HHL" || path === "LLL" || path.endsWith("HHH")
+      ? 3
+      : path.endsWith("HH")
+        ? 1
+        : undefined;
+  if (variant === undefined || move.hits.length > 1 || path.length >= 6)
+    return { name: move.clip, progress: comboProgress(move, age) };
+  const cue = poseFor(id, variant);
+  return {
+    name: cue.clip,
+    progress: cueProgress(
+      { ...cue, impact: move.impact, ticks: move.ticks },
+      age,
+    ),
+  };
+}
 export function animation(
   u: Unit,
   id: number,
@@ -64,18 +102,21 @@ export function animation(
     };
   if (move && age < move.ticks) {
     return {
-      name: move.clip,
+      ...comboPose(id, u.combo, age),
       angle: u.actionFace,
-      progress: comboProgress(move, age),
     };
   }
   if (u.cue && age < u.cue.ticks) {
-    const { impact, contact, frames, ticks } = u.cue;
-    const source =
-      age <= impact
-        ? (age * contact) / impact
-        : contact + ((frames - contact) * (age - impact)) / (ticks - impact);
-    return { name, angle: u.actionFace, progress: (source + 0.001) / frames };
+    const sequence =
+      u.cue.route &&
+      partyPose(id, u.cue.route, age, u.cue.impact, u.cue.ticks, true);
+    if (sequence)
+      return {
+        name: sequence.name,
+        progress: cueProgress(u.cue, age),
+        angle: u.actionFace,
+      };
+    return { name, angle: u.actionFace, progress: cueProgress(u.cue, age) };
   }
   if (!u.cue && !move && name && name !== "guard" && age < durations[name]) {
     const progress = age / durations[name];
@@ -125,7 +166,10 @@ export async function loadLegends(ids: number[], preview = false) {
           legendAt(id).asset +
           (preview ? "-face" : "") +
           ".webp";
-        await img.decode();
+        await Promise.all([
+          img.decode(),
+          preview ? undefined : loadPartyMoves(id),
+        ]);
         images.set(id, img);
       }),
   );
@@ -146,6 +190,7 @@ const legendClips: Record<string, [number, number]> = {
   ultimate: [67, 13],
 };
 export function spriteCell(pose: Animation) {
+  if (pose.name.startsWith("chain")) return 80 + Number(pose.name.slice(5));
   const [first, count] = legendClips[pose.name] ?? legendClips.idle;
   return (
     first + Math.min(count - 1, Math.floor(Math.max(0, pose.progress) * count))
@@ -168,7 +213,8 @@ function drawLegend(
   ctx.scale(Math.cos(pose.angle) < 0 ? -size : size, size);
   if (pose.name === "evade")
     ctx.rotate(0.27 * Math.sin(pose.progress * Math.PI));
-  if (sheet && size >= 1)
+  if (sheet && cell >= 80) paintChain(ctx, id, cell - 80);
+  else if (sheet && size >= 1)
     ctx.drawImage(detailedFrame(sheet, id, cell), -160, -178, 320, 240);
   else
     ctx.drawImage(

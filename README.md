@@ -2,6 +2,52 @@
 
 [Tổng kết tính năng, kiến trúc và kiểm thử](docs/tong-ket.md) · [Sổ tay 36 tướng, combo và tất sát](docs/so-tay-tuong.md)
 
+## Bản đồ bốn vùng
+
+Chạy `./run-project --offline` rồi mở [bản chơi thử](http://127.0.0.1:5173/?practice=story&tour=1). Lần đầu vào thử sẽ đứng ở Rừng Cổ Đại với cả năm điểm dịch chuyển đã mở. Tiến độ thử lưu ở `vandai.ash.tour`, tách biệt với [cốt truyện chính](http://127.0.0.1:5173/?practice=story) ở `vandai.ash.1`.
+
+- Bấm M, Tab hoặc Select để bật/tắt bản đồ. Dùng ↑ ↓ hoặc D-pad chọn đèn, Enter hoặc nút tương tác (mặc định B) để dịch chuyển ngoài giao tranh. Nếu M được gán cho đòn đánh, dùng Tab.
+- Trong cốt truyện, đèn làng mở sẵn. Đi tới từng đèn còn lại và bấm tương tác để lưu điểm dịch chuyển. Từ làng đi về đông tới Rừng Cổ Đại, về nam tới Thủy Trấn, về đông nam tới Hắc Lâm. Tam giác đỏ đánh dấu trại còn tinh anh.
+- Thế giới 16.384 × 16.384 có 99 quái, trong đó có 16 tinh anh ở 16 trại mới. Camera vẽ các ô địa hình 1.024 × 1.024 quanh người chơi, lưu tối đa 25 ô. Sprite dùng chung được nạp lúc vào game. AI ở xa tạm dừng. Bản đồ gốc 4.096 × 4.096 được giữ làm lớp nền cho làng và phản chiếu mặt sông.
+
+## Cấp đội, trang bị và Boss vùng
+
+[Mở thẳng bảng Boss trong bản thử](http://127.0.0.1:5173/?practice=story&tour=1&panel=boss). Bản thử có sẵn Kiếm tro, Áo da và Ngọc lửa. Chọn đồ để mặc trước khi đấu. Bản chính dùng tiến độ riêng và tự quy đổi quái đã hạ, kể cả Sơn Vương, thành EXP và phần thưởng.
+
+Nhấn Select, M hoặc Tab rồi dùng trái/phải đổi trang, lên/xuống chọn dòng, B hoặc Enter xác nhận. Các thao tác mặc đồ, dịch chuyển và đấu Boss cần thực hiện ngoài giao tranh. Mỗi đội có ba ô dùng chung gồm vũ khí, giáp và bùa. Chọn lại món đang dùng để tháo. Chỉ số có hiệu lực khi đi rừng và đấu Boss, không áp dụng cho PvP hay luyện tập.
+
+- Quái thường cho 20 EXP, tinh anh 75 và Hắc Kiếm 100. Mốc lên cấp bằng cấp hiện tại nhân 50. Mỗi cấp thêm 2% công và giảm 1% sát thương nhận vào.
+- Ba và sáu lần hạ quái mở Kiếm tro và Áo da. Một và ba lần hạ tinh anh mở Ngọc lửa và Đao tinh anh.
+- Trong cốt truyện, Sơn Vương cần đèn cầu, sáu quái và Hắc Kiếm. Ba Boss còn lại cần thắp đèn và diệt ít nhất một tinh anh tại vùng tương ứng. Chọn **Boss vùng** để khiêu chiến. Mỗi Boss có ba giai đoạn và chỉ thưởng 250 EXP cùng trang bị một lần.
+
+| Boss | Cách đánh | Thưởng |
+|---|---|---|
+| Sơn Vương | Áp sát, phá thủ bằng Chấn sơn và đâm thẳng bằng Liệt nham | Giáp sơn thạch |
+| Mộc Thần | Đặt Gai cổ thụ, hút máu bằng Rễ đoạt sinh | Ấn trường sinh |
+| Thủy Long | Thả diều bằng Thủy quang và đẩy lùi bằng Triều dâng | Long thương |
+| Hắc Lang | Đánh sườn bằng Ảnh tập và hút máu bằng Nanh nguyệt | Nanh hắc nguyệt |
+
+### Hình ảnh Boss
+
+Bốn Boss dùng chân dung và sprite riêng trong `apps/web/public/bosses`. Các số 0 đến 3 lần lượt ứng với Sơn Vương, Mộc Thần, Thủy Long và Hắc Lang. Mỗi tệp `*-sheet.png` chứa 16 tư thế. `bossSprites.ts` định vị khung hình, hướng nhìn và nhịp tấn công. Mỗi giai đoạn dùng một bộ sprite và hai chiêu đặc trưng riêng. Trận đấu tạm dừng 2,1 giây khi Boss biến hình. Trong bản thử có `tour=1`, sau đếm ngược bấm **N** hoặc **View** để thử dạng tiếp theo. Bỏ qua giai đoạn sẽ tắt thưởng trận đó. `bossFx.ts` vẽ hiệu ứng dựa trên thời điểm và phạm vi chiêu trong battle-core. Kích thước hiển thị không thay đổi va chạm.
+
+## Làng Tro Tàn
+
+Mỹ thuật bản đồ sử dụng các bộ LPC (CC BY-SA 3.0) và Idylwild’s Foliage Pack (CC0). [Tác giả, nguồn và giấy phép](apps/web/public/ash/credits.html) cũng có trong menu tạm dừng. Giữ các tệp ghi công kèm ảnh khi phân phối.
+
+Mở [Cốt truyện](http://127.0.0.1:5173/?practice=story) sau khi chạy project. Chế độ này dùng web offline, lưu tiến độ trong trình duyệt hiện tại. Chọn P hoặc Start để tạm dừng và đổi nút. Nút **Chơi lại từ đầu** trong menu làng sẽ hỏi trước khi xóa tiến độ.
+
+- Dùng cần trái hoặc WASD để di chuyển. Giữ RT hoặc Ctrl trái để chạy. B hoặc Enter để nói chuyện, mở rương, hồi máu và đi qua cổng. Nếu đã đổi nút, xem chỉ dẫn bên dưới map.
+- X/Y hoặc J/K đánh nhẹ/nặng. A hoặc Space né, RB hoặc E đỡ. Giữ LT hoặc Shift để khóa mục tiêu, gạt cần phải để chọn hướng khóa. D-pad trái/phải hoặc 1/2 đổi đồng đội.
+- Khi đánh quái, nhấn X → Y hoặc X → X → Y rồi dừng. Nếu đòn cuối trúng, tướng tự tung chiêu riêng. Nhấn tiếp đúng nhánh để nối combo dài hơn. Đánh trúng liên tiếp X X X Y Y Y hoặc Y Y Y X X X để tung tất sát.
+- Trong rừng và các trận Boss, đội dùng chung 100 nộ. Chiêu kết combo tốn 25, tất sát tốn 50. Sau 2 giây không dùng chiêu, nộ tự hồi 10 mỗi giây. Né miễn phí khi còn nộ. Khi cạn vẫn đánh thường, đỡ và đổi tướng được.
+- Trong rừng và đấu trường, dùng X trúng → A → X để hủy động tác thu đòn và nối đòn (Dash Cancel). Để cần trái ở giữa nếu muốn bám mục tiêu.
+- X → X → Y hất tung quái còn sống. Bấm A lúc hiện “Hất tung” để đuổi theo, rồi X → Y trên không (Air Combo). Bấm D-pad trái/phải đổi sang đồng đội còn sống rồi Y để đập đất (Switch Combo). Trên bàn phím dùng J J K → Space → J K → 1 hoặc 2 → K. Nếu bỏ qua A, chiêu kết dưới đất vẫn tốn nộ như thường.
+- Ngoài rừng, đòn hất tung cận chiến bắt mọi quái trong cung chém. Đạn hất tung bắt cả nhóm quanh điểm trúng. Theo dõi số mục tiêu cạnh tên combo. Cú đập đất gây 16 sát thương cơ bản cho mỗi quái bị đập và 10 cho quái khác trong bán kính 205 đơn vị. Mỗi quái chỉ nhận một lần sát thương từ cú đập.
+- Đi về phía bắc, hạ ít nhất sáu yêu binh, qua cầu và thắp đèn. Hạ Hắc Kiếm để lấy chìa khóa rồi tương tác tại cổng Vạn Linh. Hai nhánh đường phụ có rương hồi máu và tăng sát thương trong rừng.
+- Cả đội hồi đầy máu và nộ khi vào đấu trường. Đánh bại Sơn Vương qua ba giai đoạn.
+- Chạy `pnpm exec tsx scripts/ash-check.ts` để kiểm tra riêng luồng khám phá.
+
 ## Chạy project
 
 Mở Terminal ở thư mục gốc của project, nơi có file `run-project`. Trên máy Mac hiện tại, chạy hai dòng sau.
@@ -223,3 +269,9 @@ Trong [sân Combo](http://127.0.0.1:5173/?practice=combo), thử X, nhấn thả
 | Tích lực | 8 tick · 133 ms | Vòng rộng hơn, rung lâu hơn |
 
 Khi khựng, cả hai bên cùng dừng, thời gian hồi chiêu và cửa sổ combo được giữ nguyên. Game vẫn đọc lệnh, lưu tối đa 4 lần bấm và ưu tiên né, đỡ hoặc đổi nhân vật. Đánh hụt, né thành công và đỡ chuẩn không kích hoạt hit stop. Đạn và kỹ năng có hiệu ứng va chạm riêng, không làm dừng trận. Rung phụ thuộc tay cầm và trình duyệt.
+
+### Thử hoạt ảnh combo
+
+Bấm X → Y và X → X → Y (J → K và J → J → K) theo nhịp. Dừng ở nút cuối để ra chiêu khi đánh trúng và đủ 25 nộ. Nếu hất tung, chờ hết khoảng nối Air Combo. Vệt vũ khí và ánh phép vẫn hiện khi đánh hụt. Thiên Kiếm, Hồng Liên và Mộc Linh có thêm 16 khung hình mỗi tướng. Các chuỗi phối hợp động tác lấy đà, ra đòn và hiệu ứng vũ khí riêng trong `partyMoves.ts`.
+
+[Mở điểm tập trong rừng](http://127.0.0.1:5173/?practice=story&dojo=1). Dùng 1 / 2 hoặc D-pad trái / phải để đổi tướng. Mục tiêu đứng yên, hồi máu khi bắt đầu chuỗi mới. Nộ tự hồi sau chuỗi. Buổi tập không ghi tiến độ. Thử JJK để hất tung, KKJ để đổi nhánh, JJJKKK hoặc KKKJJJ để ra tất sát khi trúng đủ sáu đòn và còn ít nhất 50 nộ. Dòng màu vàng có dấu + hiển thị nút đang chờ. Đỡ, đổi tướng hoặc bị ngắt đòn sẽ xóa chuỗi.

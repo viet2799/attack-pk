@@ -1,3 +1,15 @@
+import { comboFx } from "./comboFx";
+import { transformation } from "./transformation";
+import { loadMonster, bossPose, type Monster } from "./bossSprites";
+import { bossArt, BossImpacts } from "./bossFx";
+let monster: Monster | undefined;
+import { bosses, bossPhases } from "@vd/battle-core";
+import { stats, reward, requirement } from "./adventure/progression";
+import { party, readSave, storeSave, tour } from "./adventure/world";
+const chosen = Number(new URLSearchParams(location.search).get("region"));
+const region = Number.isInteger(chosen) && bosses[chosen] ? chosen : 0;
+const encounter = bosses[region];
+const boss = new URLSearchParams(location.search).get("practice") === "boss";
 import { bindings, labels } from "./bindings";
 import { comboLessons } from "./comboGuide";
 import { lessons, titles, createLesson } from "./lessons";
@@ -663,6 +675,7 @@ if (typeof location !== "undefined") {
     difficulties.find((level) => level === requested) ??
     difficulties.find((level) => level === saved) ??
     "expert";
+  if (boss) bot.value = "hard";
   if (practice && lessons.some((id) => id === practice)) bot.value = practice;
   if (practice === "recovery" || practice === "clash") bot.value = practice;
   if (practice === "combo") {
@@ -759,6 +772,7 @@ function newMatch() {
       Math.random,
       match?.teams,
       Boolean(match),
+      boss,
     );
   settings.bot =
     bot.value === "shots"
@@ -789,14 +803,25 @@ let stage: Awaited<ReturnType<typeof initStage>> = null;
 let stop = new HitStop();
 const impactFX = new ImpactFX();
 let knockouts = new Knockouts();
+let bossImpacts = new BossImpacts();
+let morph = 0,
+  preview = false,
+  skip = false;
 function reset() {
+  morph = 0;
+  if (boss && preview) notify(encounter.name + " · " + encounter.tip);
+  preview = skip = false;
   if (online) {
     location.href = "?practice=bot";
     return;
   }
+  completed = false;
+  firstReward = false;
+  endTicks = 0;
   stop = new HitStop();
   impactFX.hit = null;
   knockouts = new Knockouts();
+  bossImpacts = new BossImpacts();
   countdown = match && (match.local || difficulty()) ? introMs : -fightBannerMs;
   local = newMatch();
   state = local.view();
@@ -844,12 +869,20 @@ function full() {
 }
 window.onkeydown = (a) => {
   if (a.repeat || $("#history").hasAttribute("open")) return;
+  if (boss && state.ending && a.code === "KeyP") {
+    location.href = "?practice=story" + (tour ? "&tour=1" : "");
+    return;
+  }
   if (a.code === "KeyP" || a.code === "Escape") {
     a.preventDefault();
     pause();
     return;
   }
   if (menu.open || $("#history").hasAttribute("open")) return;
+  if (boss && tour && a.code === "KeyN" && !morph && countdown <= 0) {
+    skip = true;
+    return;
+  }
   if (a.code === "KeyF") {
     full();
     return;
@@ -960,6 +993,12 @@ function input(): Input | undefined {
     (hypot(lx, ly) + hypot(rx, ry) > 0.01 || pad.buttons.some((v) => v.pressed))
   )
     usingPad = true;
+  if (boss && tour && !menu.open && !morph && countdown <= 0 && hit(8))
+    skip = true;
+  if (boss && (menu.open || ending) && hit(1)) {
+    location.href = "?practice=story" + (tour ? "&tour=1" : "");
+    return;
+  }
   if (match && (menu.open || ending) && hit(1)) {
     location.reload();
     return;
@@ -974,7 +1013,13 @@ function input(): Input | undefined {
     hit(5)
   )
     airTiming.click();
-  else if (!online && !match?.local && menu.open && (hit(14) || hit(15))) {
+  else if (
+    !boss &&
+    !online &&
+    !match?.local &&
+    menu.open &&
+    (hit(14) || hit(15))
+  ) {
     const level = difficulty();
     const index = level ? difficulties.indexOf(level) : 0;
     bot.value = training
@@ -1053,7 +1098,7 @@ function tick() {
   } else if (cmd && !state.ending) {
     // Keep polling both controllers during the intro, but discard combat
     // presses before they can enter the hit-stop buffer or reach the AI.
-    if (countdown > 0) return;
+    if (countdown > 0 || morph) return;
     settings.approachDummy = bot.value === "combo";
 
     settings.fast = fast.checked;
@@ -1061,8 +1106,25 @@ function tick() {
     const inputs = stop.next(duel ? [cmd, cmd2] : [cmd]);
     if (!inputs) return;
     if (duel) cmd2 = inputs[1];
-    local.advance(inputs[0]);
+    const before = state.foe;
+    if (skip && before < 2 && "previewNext" in local) {
+      local.previewNext();
+      preview = true;
+    } else local.advance(inputs[0]);
+    skip = false;
     state = local.view();
+    if (boss && state.foe !== before) {
+      const form = bossPhases[region][state.foe];
+      notify(
+        encounter.name +
+          " · " +
+          form.name +
+          " · " +
+          form.arts.map((a) => a.name).join(" / "),
+      );
+      morph = 2.1;
+      bossImpacts = new BossImpacts();
+    }
     stop.freeze(state.impact);
     remember(state);
   }
@@ -1140,7 +1202,8 @@ let lastShots: Snapshot["bullets"] = [],
   shotOffsets: { x: number; y: number }[] = [];
 let animationTime = 0;
 function remember(s: Snapshot) {
-  knockouts.remember(s);
+  knockouts.remember(s, boss);
+  if (boss) bossImpacts.collect(s);
   if (s.impact) impactFX.start(s.impact, pad, pad2);
   const last = paths[0].at(-1);
   interval = last ? min(5, max(1, s.f - last.f)) : 1;
@@ -1203,18 +1266,33 @@ function evadeFX(u: Snapshot["p"], id: number, index: number, phase: number) {
       for (const a of samples) {
         if ((a.f - u.evadeStart + 1) % 3 !== 0) continue;
         g.globalAlpha = fade * max(0, 1 - (state.f - a.f) / 12) * 0.38;
-        drawFighter(
-          g,
-          id,
-          a.x,
-          Y + a.y * S + (settings.arena ? 7 : 0),
-          {
-            name: "evade",
-            angle: Math.atan2(y - origin.y, x - origin.x),
-            progress: (a.f - u.evadeStart + 1) / 10,
-          },
-          fighterScale,
-        );
+        if (monster && index === 1)
+          monster.draw(
+            g,
+            a.x,
+            Y + a.y * S,
+            {
+              name: "evade",
+              angle: u.face,
+              progress: (a.f - u.evadeStart + 1) / 10,
+            },
+            state.foe,
+            animationTime,
+            fighterScale,
+          );
+        else
+          drawFighter(
+            g,
+            id,
+            a.x,
+            Y + a.y * S + (settings.arena ? 7 : 0),
+            {
+              name: "evade",
+              angle: Math.atan2(y - origin.y, x - origin.x),
+              progress: (a.f - u.evadeStart + 1) / 10,
+            },
+            fighterScale,
+          );
       }
     }
     g.globalAlpha = fade * 0.55;
@@ -1372,11 +1450,16 @@ function render(now: number) {
     glow(e.x, Y + e.y * S - 42, 85, ice + "aa");
   }
   for (const h of [...state.strikes, ...state.foeStrikes]) {
-    if ((h.finisher || h.skill) && h.impact - f > 10 && h.kind !== "zone")
+    if (
+      !h.signature &&
+      (h.finisher || h.skill) &&
+      h.impact - f > 10 &&
+      h.kind !== "zone"
+    )
       continue;
     if (h.motion === "flurry" && (h.impact - f > 6 || f - h.impact > 4))
       continue;
-    const col = h.color,
+    const col = h.signature ? bossPhases[region][foe].color : h.color,
       progress = max(
         0,
         min(1, (visualFrame - h.start) / max(1, h.impact - h.start)),
@@ -1391,12 +1474,25 @@ function render(now: number) {
           ? liftHeight(state.strikes.includes(h) ? p : e, visualFrame) + 36
           : 0),
     );
+    if (h.signature && h.kind === "beam" && live) {
+      const x0 = cos(h.a) < 0 ? -58 : 58;
+      const x1 = cos(h.a) * 134,
+        y1 = sin(h.a) * S * 134;
+      g.save();
+      g.globalCompositeOperation = "lighter";
+      g.globalAlpha = Math.max(0, 1 - (visualFrame - h.impact) / 11);
+      line(x0, -97, x1, y1, 24, "#41d6ff89");
+      line(x0, -97, x1, y1, 7, ivory);
+      glow(x0, -97, 62, "#54efffbb");
+      g.restore();
+    }
     if (h.motif) drawArt(g, h, visualFrame);
     if (h.electric) lightning(g, h, visualFrame);
     g.scale(1, S);
     g.rotate(h.a);
     const size = h.radius;
     g.globalAlpha = h.spent ? max(0, min(1, (h.end - visualFrame) / 9)) : 1;
+    if (h.signature) bossArt(g, region, h, visualFrame);
     if (h.kind === "thrust") {
       const tip = size * progress;
       line(0, 0, size, 0, 6, col + "70");
@@ -1463,6 +1559,7 @@ function render(now: number) {
     }
     g.restore();
   }
+  if (boss) bossImpacts.draw(g, region, visualFrame, Y, S);
   for (let u of [p, e].sort((a, b) => a.y - b.y)) {
     const pos = evadeFX(u, u === e ? opponent : own, u === e ? 1 : 0, phase);
     let x = pos.x,
@@ -1480,8 +1577,30 @@ function render(now: number) {
       x += (hit.x - x) * remaining;
       y += (Y + hit.y * S - y) * remaining;
     }
-    oval(x, y, 51, 16, "#0b273785");
-    oval(x, y, 52, 17, color, 2);
+    const giant = bad ? monster : undefined;
+    if (giant) {
+      oval(x, y + 3, 76, 17, "#09092166");
+      glow(x, y - 20, 99, bossPhases[region][foe].color + "45");
+      for (let i = 0; i < 9 + foe * 5; i++) {
+        const v = (t * 0.58 + i * 0.331) % 1;
+        const dx = sin(t + i * 11) * 80;
+        glow(
+          x + dx,
+          y - 9 - v * 148,
+          4 + 5 * sin(PI * v),
+          bossPhases[region][foe].color + "a0",
+        );
+      }
+    }
+    if (!giant) oval(x, y, 51, 16, "#0b273785");
+    oval(
+      x,
+      y,
+      giant ? 72 : 52,
+      giant ? 22 : 17,
+      giant ? bossPhases[region][foe].color : color,
+      2,
+    );
     if (!bad || second) {
       const a = u.face,
         marker = bad ? ice : gold,
@@ -1527,14 +1646,25 @@ function render(now: number) {
         for (let j = 1; j <= 3; j++) {
           const k = j / 4;
           g.globalAlpha = (1 - elapsed / 21) * 0.4;
-          drawFighter(
-            g,
-            bad ? opponent : own,
-            x + (u.fromX - x) * k,
-            y + (Y + u.fromY * S - height - y) * k,
-            { name: "evade", angle: u.face, progress: k },
-            fighterScale,
-          );
+          if (monster && bad)
+            monster.draw(
+              g,
+              x + (u.fromX - x) * k,
+              y + (Y + u.fromY * S - height - y) * k,
+              { name: "evade", angle: u.face, progress: k },
+              foe,
+              t,
+              fighterScale,
+            );
+          else
+            drawFighter(
+              g,
+              bad ? opponent : own,
+              x + (u.fromX - x) * k,
+              y + (Y + u.fromY * S - height - y) * k,
+              { name: "evade", angle: u.face, progress: k },
+              fighterScale,
+            );
         }
         g.restore();
       }
@@ -1562,8 +1692,8 @@ function render(now: number) {
     if (bad ? lock : second?.lock) {
       for (let k of [-1, 1])
         for (let l of [-1, 1]) {
-          let r = x + k * 61,
-            z = y - 42 + l * 57;
+          let r = x + k * (giant ? 91 : 61),
+            z = y - (giant ? 93 : 42) + l * (giant ? 96 : 57);
           line(r, z, r - 15 * k, z, 4, bad ? gold : ice);
           line(r, z, r, z - 15 * l, 4, bad ? gold : ice);
         }
@@ -1625,6 +1755,11 @@ function render(now: number) {
       paths[bad ? 1 : 0],
       endTicks,
     );
+    const monsterPose = giant
+      ? bossPose(pose, visualFrame, foe, strikes)
+      : pose;
+    const faded =
+      giant && p.y < e.y && e.y - p.y < 170 && Math.abs(p.x - e.x) < 105;
     lean *= 0.25;
     if (u.flash > 0) g.filter = "brightness(190%)";
     if (stage)
@@ -1638,6 +1773,17 @@ function render(now: number) {
         u.flash > 0,
         lean,
         pose,
+        giant
+          ? (context) => {
+              context.save();
+              if (faded) context.globalAlpha = 0.68;
+              if (u.flash > 0) context.filter = "brightness(185%)";
+              if (pose.name === "die")
+                context.globalAlpha *= Math.max(0, 1 - pose.progress);
+              giant.draw(context, 160, 172, monsterPose, foe, t);
+              context.restore();
+            }
+          : undefined,
       );
     else {
       g.save();
@@ -1645,10 +1791,32 @@ function render(now: number) {
       g.rotate(lean);
       if (pose.name === "die")
         g.globalAlpha = Math.max(0, 1 - pose.progress * 1.8);
-      drawFighter(g, actor, 0, settings.arena ? 7 : 0, pose, fighterScale);
+      if (giant) {
+        if (faded) g.globalAlpha *= 0.68;
+        giant.draw(g, 0, 2, monsterPose, foe, t, fighterScale);
+      } else
+        drawFighter(g, actor, 0, settings.arena ? 7 : 0, pose, fighterScale);
       g.restore();
     }
     g.filter = "none";
+    if (
+      !giant &&
+      !charge &&
+      u.hp &&
+      pose.name !== "guard" &&
+      (u.combo || u.cue?.route)
+    ) {
+      comboFx(
+        g,
+        actor,
+        x,
+        y,
+        pose.angle,
+        u.combo || u.cue!.route!,
+        (heldHit ? f : online ? visualFrame : f + phase) - u.actionAt,
+        u.cue ?? undefined,
+      );
+    }
     const markY = y - 135 * fighterScale;
     if (bad && duel) poly(ice, x - 9, markY, x + 9, markY, x, markY + 11);
     if (!bad) poly(gold, x - 9, markY, x + 9, markY, x, markY + 11);
@@ -1695,7 +1863,7 @@ function render(now: number) {
     );
   impactFX.draw(g);
   g.restore();
-  knockouts.draw(g, true);
+  knockouts.draw(g, true, monster);
   if (clashAge < 22) {
     const t = clashAge / 22;
     g.save();
@@ -1749,10 +1917,17 @@ function render(now: number) {
   g.fillRect(0, 0, 1280, 150);
   for (let bad of [false, true]) {
     let x = bad ? 1095 : 61,
-      c = colors[bad ? opponent : own],
+      c =
+        bad && boss
+          ? bossPhases[region][foe].color
+          : colors[bad ? opponent : own],
       hp = bad ? e.hp : p.hp;
     panel(x - 35, 19, 72, 72);
-    if (!drawAvatar(g, bad ? opponent : own, x, bad))
+    if (
+      !(bad && monster
+        ? monster.avatar(g, x, foe)
+        : drawAvatar(g, bad ? opponent : own, x, bad))
+    )
       drawFighter(
         g,
         bad ? opponent : own,
@@ -1765,7 +1940,10 @@ function render(now: number) {
     let left = bad ? 709 : 112;
     text(
       (duel ? (bad ? "P2 · " : "P1 · ") : "") +
-        names[bad ? opponent : own].toUpperCase(),
+        (bad && boss
+          ? bossPhases[region][foe].name
+          : names[bad ? opponent : own]
+        ).toUpperCase(),
       bad ? 1040 : left,
       44,
       21,
@@ -1781,13 +1959,31 @@ function render(now: number) {
     for (let j = 1; j < 10; j++) rect(left + j * 33.3, 56, 2, 15, "#10233377");
   }
   text("V Â N   Đ À I", 580, 40, 18, gold);
+  if (boss) {
+    const danger = state.foeStrikes.find(
+      (h) => h.signature && !h.spent && h.impact > f,
+    );
+    if (danger) {
+      panel(464, 78, 228, 39);
+      text("⚠  " + danger.signature, 578, 99, 18, gold);
+      rect(
+        470,
+        112,
+        (216 * (danger.impact - f)) / (danger.impact - danger.start),
+        3,
+        "#ff765d",
+      );
+    }
+  }
   text(
-    duel
-      ? "2 tay cầm"
-      : online
-        ? "PvP 3v3"
-        : (training || drill || immortal.checked ? "∞  " : "") +
-          bot.options[bot.selectedIndex].text,
+    boss
+      ? "Giai đoạn " + (foe + 1) + " / 3"
+      : duel
+        ? "2 tay cầm"
+        : online
+          ? "PvP 3v3"
+          : (training || drill || immortal.checked ? "∞  " : "") +
+            bot.options[bot.selectedIndex].text,
     580,
     67,
     16,
@@ -1820,6 +2016,28 @@ function render(now: number) {
       style.moves[style.signature].name);
   const binds = pad ? ["←", "→"] : ["1", "2"];
   for (let bad of [false, true]) {
+    if (bad && boss) {
+      for (let j = 0; j < 3; j++) {
+        const x = 1000 + j * 16;
+        poly(
+          j === foe
+            ? ivory
+            : rivals[j]
+              ? bossPhases[region][j].color
+              : "#435166",
+          x - 7,
+          84,
+          x,
+          77,
+          x + 7,
+          84,
+          x,
+          91,
+        );
+        if (j === foe) oval(x, 84, 3, 3, bossPhases[region][foe].color);
+      }
+      continue;
+    }
     let hp = bad ? rivals : team,
       ids = bench(hp, bad ? foe : slot);
     ids.forEach((id, j) => {
@@ -1837,6 +2055,16 @@ function render(now: number) {
       rect(x + 9, 107, 148, 4, "#405361");
       rect(x + 9, 107, (148 * hp[id]) / 100, 4, c);
     });
+  }
+  if (boss && state.rage !== undefined) {
+    const amount = state.rage,
+      color = amount ? gold : fire;
+    panel(110, 121, 338, 29);
+    text(amount ? "NỘ" : "CẠN", 137, 141, 14, color);
+    rect(163, 131, 228, 9, "#34424c");
+    rect(163, 131, 2.28 * amount, 9, color);
+    for (let i = 1; i < 4; i++) rect(163 + 57 * i, 131, 2, 9, ink);
+    text(String(amount), 418, 141, 14, color);
   }
   if (!online && !duel && difficulty() && !ending) {
     const label = e.air
@@ -1918,6 +2146,8 @@ function render(now: number) {
       if (!target) continue;
       const x = i ? 880 : 277,
         c = i ? ice : gold;
+      g.save();
+      if (boss) g.translate(0, 33);
       panel(x - 96, 122, 192, 35);
       const symbols = [btn.light, btn.heavy];
       if (u.hits === target.length) text("TẤT SÁT", x, 145, 16, c);
@@ -1932,6 +2162,7 @@ function render(now: number) {
           ),
         );
       rect(x - 90, 151, 180 * Math.max(0, (u.expires - f) / comboWindow), 2, c);
+      g.restore();
     }
   }
   if (!ending && !training && !drill) {
@@ -2062,11 +2293,13 @@ function render(now: number) {
       gold,
     );
     text(
-      online
-        ? "Nhấn PvP để chơi tiếp"
-        : match
-          ? "A / R  ·  Đấu lại     B  ·  Chọn đội"
-          : "A / R  ·  Đấu lại",
+      boss
+        ? "B / P  ·  Về bản đồ    A / R  ·  Đấu lại"
+        : online
+          ? "Nhấn PvP để chơi tiếp"
+          : match
+            ? "A / R  ·  Đấu lại     B  ·  Chọn đội"
+            : "A / R  ·  Đấu lại",
       640,
       382,
       18,
@@ -2533,16 +2766,41 @@ function drawCountdown() {
 let endTicks = 0;
 let last = performance.now(),
   acc = 0;
+let completed = false,
+  firstReward = false;
 function frame(now: number) {
   const elapsed = max(0, min(0.1, (now - last) / 1000));
   if (online || (!menu.open && !$("#history").hasAttribute("open"))) {
     // Only physics uses the capped delta. A slow frame must not extend the intro.
     if (countdown > -fightBannerMs)
       countdown = max(-fightBannerMs, countdown - max(0, now - last));
+    morph = max(0, morph - elapsed);
     impactFX.update(elapsed);
     knockouts.update(elapsed);
     if (!state.ending && !(state.impact && stopTicks[state.impact.weight]))
       animationTime += elapsed;
+  }
+  if (boss && state.ending > 0) {
+    if (!completed) {
+      const save = readSave();
+      if (!preview && !requirement(save, region, tour)) {
+        firstReward = reward(save, region);
+        if (!storeSave(save)) notify("Không lưu được phần thưởng");
+      }
+      completed = true;
+    }
+    if (endTicks > 130) {
+      if (preview) {
+        location.href = "?practice=story&tour=1&panel=boss";
+        return;
+      }
+      location.href =
+        "?practice=story&victory=" +
+        region +
+        (firstReward ? "&first=1" : "") +
+        (tour ? "&tour=1" : "");
+      return;
+    }
   }
   endTicks = state.ending ? endTicks + elapsed * 60 : 0;
   acc += elapsed;
@@ -2553,6 +2811,12 @@ function frame(now: number) {
   }
   render(performance.now());
   if (countdown > -fightBannerMs) drawCountdown();
+  if (monster && morph)
+    transformation(g, monster, region, state.foe, 1 - morph / 2.1);
+  else if (boss && tour && state.foe < 2 && !state.ending) {
+    panel(462, 5, 236, 19);
+    text("N / View   ·   Thử dạng kế tiếp", 580, 15, 13, gold);
+  }
   requestAnimationFrame(frame);
 }
 
@@ -2564,6 +2828,24 @@ export async function start(
   online = isOnline;
   notify = setStatus;
   match = selection;
+  if (boss) {
+    monster = await loadMonster(region);
+    const save = readSave(),
+      lead = save.slot;
+    settings.story = { region, ...stats(save) };
+    teamPick.selectedIndex = 0;
+    teamPick.disabled = true;
+    bot.disabled = true;
+    match = {
+      local: false,
+      pads: controllers().map((p) => p.index),
+      arena: encounter.arena,
+      teams: [
+        [party[lead], ...party.filter((_, i) => i !== lead)],
+        encounter.forms,
+      ],
+    };
+  }
   if (match) {
     settings.arena = match.arena;
     fighterScale = 1.22;
@@ -2663,7 +2945,11 @@ export async function start(
       notify(
         [
           arenas.find((a) => a.id === settings.arena)?.name,
-          duel ? "P1 vàng · P2 xanh" : "Offline",
+          boss
+            ? encounter.name + " · " + encounter.tip
+            : duel
+              ? "P1 vàng · P2 xanh"
+              : "Offline",
           training || drill || immortal.checked ? "Máu vô hạn" : "",
           training || drill || fast.checked ? "Hồi đổi 1 giây" : "",
 

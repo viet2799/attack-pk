@@ -312,3 +312,18 @@ main canvas {
   font-size: 13px;
   color: #bbd2dc;
 }
+
+#settings:is(.story, .boss) label:has(#bot, #team, #immortal, #fast),
+#settings:is(.story, .boss) #difficultyHint,
+#settings.story label:has(#orbit),
+#settings.story .duelHelp,
+#settings.story > details:not(#bindings) {
+  display: none;
+}
+header nav {
+  overflow-x: auto;
+  white-space: nowrap;
+}
+header nav a {
+  padding-inline: 8px;
+}

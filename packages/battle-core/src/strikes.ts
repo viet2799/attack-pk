@@ -33,10 +33,15 @@ export type Strike = {
   electric?: boolean;
 
   skill?: string;
+  signature?: string;
   finisher?: boolean;
   motif?: Finisher["motif"];
 };
-export function covers(h: Strike, x: number, y: number) {
+export function covers(
+  h: Pick<Strike, "x" | "y" | "a" | "radius" | "kind">,
+  x: number,
+  y: number,
+) {
   const dx = x - h.x,
     dy = y - h.y,
     forward = dx * Math.cos(h.a) + dy * Math.sin(h.a),

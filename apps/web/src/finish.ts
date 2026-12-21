@@ -1,3 +1,4 @@
+import type { Monster } from "./bossSprites";
 import { S, Y } from "@vd/game-data";
 import type { Snapshot } from "@vd/battle-core";
 import { drawFighter } from "./fighters";
@@ -16,19 +17,26 @@ const palette = [
 // Death outlives a forced swap and the final simulation tick.
 export class Knockouts {
   private last = [-1, -1];
-  private effects: (KO & { age: number; replaced: boolean })[] = [];
-  remember(s: Snapshot) {
+  private effects: (KO & { age: number; replaced: boolean; enemy: boolean })[] =
+    [];
+  remember(s: Snapshot, boss = false) {
     for (const [side, u] of [s.p, s.e].entries()) {
       if (!u.ko || u.ko.tick === this.last[side]) continue;
       this.last[side] = u.ko.tick;
-      this.effects.push({ ...u.ko, age: 0, replaced: u.hp > 0 });
+      if (boss && side === 1 && u.hp > 0) continue;
+      this.effects.push({
+        ...u.ko,
+        age: 0,
+        enemy: side === 1,
+        replaced: u.hp > 0,
+      });
     }
   }
   update(dt: number) {
     for (const fx of this.effects) fx.age += dt;
     this.effects = this.effects.filter((fx) => fx.age < 0.9);
   }
-  draw(g: CanvasRenderingContext2D, sprites: boolean) {
+  draw(g: CanvasRenderingContext2D, sprites: boolean, monster?: Monster) {
     for (const fx of this.effects) {
       const t = fx.age / 0.9,
         q = 1 - (1 - t) ** 3,
@@ -38,11 +46,22 @@ export class Knockouts {
       g.translate(fx.x, Y + S * fx.y - 45);
       if (fx.replaced && sprites && t < 0.46) {
         g.globalAlpha = 0.82 * (1 - t / 0.46);
-        drawFighter(g, fx.id, 0, 45, {
-          name: "die",
-          angle: fx.face,
-          progress: t * 2,
-        });
+        if (monster && fx.enemy)
+          monster.draw(
+            g,
+            0,
+            45,
+            { name: "die", angle: fx.face, progress: t * 2 },
+            0,
+            0,
+            1.22,
+          );
+        else
+          drawFighter(g, fx.id, 0, 45, {
+            name: "die",
+            angle: fx.face,
+            progress: t * 2,
+          });
       }
       g.globalAlpha = (1 - t) ** 2;
       const haze = g.createRadialGradient(0, 0, 0, 0, 0, 50 + q * 70);

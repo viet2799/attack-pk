@@ -1,3 +1,4 @@
+import { bosses } from "@vd/battle-core";
 import { bindings, labels } from "./bindings";
 import { BindingSettings } from "./BindingSettings";
 import { lessons, titles } from "./lessons";
@@ -15,6 +16,12 @@ import { createRoot } from "react-dom/client";
 import "./style.css";
 import { Picker, type Match } from "./picker";
 const mode = new URLSearchParams(location.search).get("practice") ?? "bot";
+const story = mode === "story",
+  boss = mode === "boss";
+const params = new URLSearchParams(location.search);
+const bossName = bosses[Number(params.get("region"))]?.name ?? bosses[0].name;
+const storyUrl =
+  "?practice=story" + (params.get("tour") === "1" ? "&tour=1" : "");
 const online = mode === "online";
 const local = mode === "local";
 const draft = local || mode === "bot";
@@ -32,6 +39,15 @@ function App() {
   const [history, setHistory] = useState<string[]>([]);
   useEffect(() => {
     if (picking) return;
+    if (story) {
+      import("./adventure/start")
+        .then((m) => m.start(setStatus))
+        .catch((e) => {
+          console.error(e);
+          setStatus("Không tải được Làng Tro Tàn");
+        });
+      return;
+    }
     import("./arena")
       .then((m) => m.start(online, setStatus, match))
       .catch((err) => {
@@ -78,6 +94,7 @@ function App() {
         </strong>
         <nav>
           {[
+            ["story", "Cốt truyện"],
             ["bot", "Đấu máy"],
             ["local", "2 tay cầm"],
             ["basics", "Học đòn"],
@@ -130,8 +147,16 @@ function App() {
           ></canvas>
         )}
       </main>
-      <dialog id="settings">
-        <h2>{online ? "PvP · Trận vẫn tiếp diễn" : "Đấu tập · Vân Đài"}</h2>
+      <dialog id="settings" className={story ? "story" : boss ? "boss" : ""}>
+        <h2>
+          {story
+            ? "Làng Tro Tàn"
+            : boss
+              ? bossName
+              : online
+                ? "PvP · Trận vẫn tiếp diễn"
+                : "Đấu tập · Vân Đài"}
+        </h2>
         <label>
           Đội của bạn
           <select id="team" disabled={online || draft}>
@@ -232,7 +257,47 @@ function App() {
           ))}
         </details>
         <p id="info"></p>
-        <p>
+        {(story || boss) && (
+          <p>
+            Đánh {btn.light} → {btn.heavy} rồi dừng để tung chiêu khi trúng đòn.
+            Cả đội có 100 nộ. Chiêu kết combo tốn 25, tất sát tốn 50. Sau 2 giây
+            không dùng chiêu, hồi 10 nộ mỗi giây. Cạn nộ thì không thể né hoặc
+            tung chiêu. Vẫn đánh thường, đỡ và đổi tướng được.
+          </p>
+        )}
+        {story && (
+          <p>
+            <b>Dash Cancel</b> · Khi {btn.light} trúng, bấm {btn.dodge} rồi{" "}
+            {btn.light} để nối đòn.
+            <br />
+            <b>Air Combo</b> · {showPath("LLH")} → {btn.dodge} khi hất tung →{" "}
+            {showPath("LH")}.
+            <br />
+            <b>Switch Combo</b> · Sau đòn nặng trên không, bấm {btn.first} hoặc{" "}
+            {btn.second} rồi {btn.heavy} để đập đất.
+            <br />
+            M, Tab hoặc Select mở bản đồ. Dùng ← → để chuyển giữa Bản đồ, Boss
+            vùng và Trang bị. Dùng ↑ ↓ để chọn, Enter hoặc nút tương tác để xác
+            nhận ngoài giao tranh.
+            <br />
+            Hạ quái để tăng cấp đội. Mỗi cấp tăng 2% công và giảm 1% sát thương
+            nhận vào. Thắng Boss lần đầu nhận 250 EXP và một món đồ riêng.
+            <br />
+            WASD hoặc cần trái di chuyển. Enter tương tác, Ctrl trái chạy. Hai
+            nút tay cầm tương ứng hiển thị ở chân màn hình. Đến đèn phía bắc cầu
+            để hồi máu. Trò chơi tự lưu trên trình duyệt.
+            <br />
+            <a
+              href="/ash/credits.html"
+              style={{ color: "#8beddf" }}
+              target="_blank"
+              rel="noopener"
+            >
+              Mỹ thuật map · Tác giả và giấy phép ↗
+            </a>
+          </p>
+        )}
+        <p className="duelHelp">
           Cần trái di chuyển · Cần phải ngắm
           <br />
           Giữ {btn.lock} để khóa hoặc nhấn {btn.swap} để bật/tắt.
@@ -259,7 +324,12 @@ function App() {
         {draft && (
           <button onClick={() => location.reload()}>Chọn lại đội</button>
         )}{" "}
-        <button id="reset">{online ? "Rời trận" : "Đấu lại"}</button>{" "}
+        {boss && (
+          <button onClick={() => (location.href = storyUrl)}>Về bản đồ</button>
+        )}
+        <button id="reset">
+          {story ? "Chơi lại từ đầu" : online ? "Rời trận" : "Đấu lại"}
+        </button>{" "}
         <button id="resume">Tiếp tục</button>
       </dialog>
 

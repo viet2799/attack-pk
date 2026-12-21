@@ -63,19 +63,30 @@ export async function initStage(
       flash: boolean,
       lean: number,
       pose: Animation,
+      custom?: (ctx: CanvasRenderingContext2D) => void,
     ) {
       const actor = actors[index++];
       const { sprite, context } = actor;
+      // Taller monsters need more room above the foot anchor. Depth sorting
+      // can assign this same texture to the player on the next frame.
+      const lift = custom ? 40 : 0;
+      sprite.pivot.y = (170 + lift) * 2;
       // Only the texture is cached. Movement and lean still update every refresh.
       const key =
-        ((id * 80 + spriteCell(pose)) * 2 + Number(Math.cos(pose.angle) < 0)) *
+        ((id * 96 + spriteCell(pose)) * 2 + Number(Math.cos(pose.angle) < 0)) *
           2 +
         Number(flash);
-      const continuous = pose.name === "die" || pose.name === "evade";
+      const continuous =
+        !!custom || pose.name === "die" || pose.name === "evade";
       if (continuous || key !== actor.lastKey) {
         actor.lastKey = continuous ? -1 : key;
         context.clearRect(0, 0, 320, 240);
-        paint(context, id, angle, step, time, flash, pose);
+        if (custom) {
+          context.save();
+          context.translate(0, lift);
+          custom(context);
+          context.restore();
+        } else paint(context, id, angle, step, time, flash, pose);
         sprite.texture.source.update();
       }
       sprite.position.set(x, y);
