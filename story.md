@@ -1,40 +1,195 @@
 # Thất Hình — Người Giữ Cửa
 
-*Tiểu thuyết ngắn • Vân Đài*
+*Vân Đài · Truyện hai phần*
 
-> Hồi nhỏ ta từng nghĩ, trên đời này có một nơi tốt đến nỗi chỉ cần gõ cửa là được vào.
->
-> Mãi về sau ta mới nhớ ra, hồi ấy ta đứng ở phía nào của cánh cửa.
+> Ngày ta lên núi, cửa lớn đã được tháo xuống kê làm bàn phát cháo.
+> Bởi thế mãi đến năm hai mươi bảy tuổi, ta vẫn tưởng trên đời chẳng có nơi nào dễ ra vào hơn nhà mình.
 
 ## Phần một · Bảy vò rượu
 
-### 1. Một bát cho người còn ở dưới chân núi
+### 1. Đứa được phần hơn
 
-Năm Lâm Cảnh Dương lên tám, tuyết xuống sớm. Mẹ mất được bốn ngày thì hắn ăn hết miếng bánh kê cuối cùng. Hắn bèn lấy cái bát mẹ vẫn dùng để đong gạo, đi theo những dấu chân dài trên tuyết lên núi Vân Đài.
+Trong bảy đứa trẻ ngồi quanh mâm cơm của bà Từ tối ấy, Lâm Cảnh Dương đến sau cùng, bé thứ nhì, ăn nhiều nhất.
 
-Đi được nửa đường, đứa bé ngã dúi xuống. Một thiếu niên mặc áo trắng nhặt hắn lên, phủi tuyết trong bát rồi cõng hắn đi nốt một nghìn ba trăm bậc đá.
+Đến quả trứng thứ ba thì hắn biết ngượng. Hắn thả nó trở lại đĩa.
 
-Đến cửa bếp, hắn giơ hai ngón tay.
+Một đôi đũa gắp trả vào bát hắn.
 
-— Hai bát à? — bà Từ coi bếp hỏi.
+— Đệ ăn đi. Đại ca ghét trứng.
 
-Hắn gật. Thiếu niên cõng hắn ghé tai bà nói nhỏ rằng dưới nhà hết người rồi.
+Sáu đôi mắt ngước lên nhìn người vừa nói. Tần Hoài Sơn điềm nhiên gắp một cọng rau già cho vào miệng.
 
-Bà Từ vẫn múc hai bát. Một bát có trứng, một bát rắc hành, đặt ở bậu cửa trông xuống con đường lên núi. Bà ngồi ăn cùng hắn cho đến khi cả hai bát đều nguội.
+Mười chín năm sau Cảnh Dương mới biết trên đời đại sư huynh thích nhất trứng lòng đào.
 
-Mười chín năm sau, mỗi bận xuống núi đón dân chạy nạn, Cảnh Dương vẫn dặn các sư đệ phải mang dư bát. Có những người đi đường xa lắm rồi mới dám nhận rằng người thân của mình sẽ chẳng bao giờ tới nữa.
+Năm ấy hắn lên tám. Mẹ mất được bốn ngày, hắn theo dấu chân người trên tuyết tìm đến núi Vân Đài. Đi nửa đường thì ngã, may gặp Hoài Sơn xuống núi lấy thuốc. Thiếu niên cõng hắn đi nốt một nghìn ba trăm bậc đá, vừa đi vừa đếm. Cứ đến một trăm lại hỏi hắn có nghe thấy không. Hắn mà im là bị véo chân.
 
-Thiếu niên cõng hắn năm ấy là Tần Hoài Sơn, đại đệ tử Thất Hình Tông.
+Đến bếp, bà Từ hỏi ăn bao nhiêu. Hắn giơ hai ngón tay.
 
-Hoài Sơn đặt tên cho hắn. Lúc nhập tịch, thầy thư lại hỏi thằng bé họ gì, hắn đáp họ Lâm, còn tên ở nhà là Cún. Đại sư huynh ngẫm nghĩ hồi lâu, chọn hai chữ Cảnh Dương, rồi dặn thầy viết cho thật to, để mai kia đứa nhỏ tự học đánh vần tên mình.
+Hoài Sơn ghé tai bà nói nhỏ rằng dưới nhà hết người rồi.
 
-Tấm thẻ gỗ đầu tiên ấy, hắn đeo sát ngực từ đó.
+Bà vẫn múc hai bát cháo. Một bát cho hắn, một bát rắc hành đặt ngoài bậu cửa trông về phía con đường lên núi. Bà ngồi cùng hắn đến khi bát cháo ngoài hiên nguội hẳn mới dẫn vào ăn tối với sáu đứa kia.
 
-Thất Hình Tông dạy bảy đường vận khí, nhận đệ tử khắp mười ba châu. Người lên núi có linh căn thì học đạo. Đứa nào thích làm thợ được xuống xưởng mộc, học đủ ba năm sẽ có một hòm đồ nghề mang về. Mùa giáp hạt, cổng phía nam mở cả đêm. Hai cánh cửa gỗ lim được nhấc khỏi bản lề, kê lên chum nước làm bàn phát cháo.
+Sáng hôm sau làm thẻ nhập môn, thầy thư lại hỏi tên. Hắn đáp họ Lâm, ở nhà mẹ gọi là Cún.
 
-Cảnh Dương thích nhất hai ngày tháo cửa và lắp cửa. Hôm tháo, trẻ con trèo lên cưỡi hai con nghê đá. Hôm lắp, nhà bếp làm bánh nếp nhân vừng.
+Hoài Sơn nhìn nắng rọi qua khung cửa, lấy bút viết hai chữ Cảnh Dương. Sợ chữ mình xấu, huynh còn ngồi cạo đi viết lại ba lượt. Bởi thế thẻ tên của Cảnh Dương mỏng hơn của mọi người, giơ lên nắng trông xuyên được cả bóng ngón tay.
 
-Năm hắn hai mươi bảy tuổi, một con bé sún răng tên A Đào đứng trên cánh cửa, úp bàn tay dính bột xuống vai áo hắn.
+Diệp Tiểu Mãn mới sáu tuổi, nhập môn trước hắn ba hôm, bắc ghế trèo lên bàn dạy hắn điều đầu tiên.
+
+— Ở đây ai vào trước làm lớn. Gọi tỷ đi.
+
+Hắn nhìn Hoài Sơn. Hoài Sơn gật đầu rất nghiêm.
+
+Thế là từ đó Thất Hình Tông có một tiểu sư đệ cao hơn lục sư tỷ cả cái đầu.
+
+### 2. Sáu người đánh một
+
+Năm mười bốn tuổi, Cảnh Dương thắng Trường Phong lần đầu. Năm mười bảy tuổi, hắn thắng Hoài Sơn. Đến năm hai mươi, sư phụ Hàn Kính Đình muốn phạt hắn chạy núi cũng phải lựa lúc sáu người kia có nhà.
+
+Bởi hình phạt của Chấp Luật đường là thua một trận chạy mười vòng. Theo giao ước giữa hai thầy trò, sư phụ chỉ được dùng kiếm gỗ và không vận linh lực. Những lúc chỉ có hai thầy trò, thường người phải chạy là sư phụ.
+
+Cảnh Dương vẫn dậy trước mọi người một canh giờ. Người khác bảo hắn có thiên phú, hắn nhận. Hắn cũng biết tứ sư huynh Kỷ Liệt mất ba năm mới nhấc nổi cây thương nặng tám mươi cân, còn hắn thử hai lượt đã cầm được. Chẳng lẽ để sư huynh mất thêm ba năm chờ hắn chịu luyện cho tử tế?
+
+Trong lần khảo hạch cuối cùng trước khi thành danh, cả sáu cùng lên đài.
+
+Đỗ Kim ghì chân hắn. Tiểu Mãn leo lên lưng bịt mắt. Tô Vãn dùng dây đàn quấn chuôi kiếm, Kỷ Liệt khóa đường lui. Trường Phong vừa cầm song kiếm vừa nhắc Tiểu Mãn lần sau nhớ tháo giày, đừng có đạp lên mặt người một nhà.
+
+Chỉ có Hoài Sơn chẳng làm gì. Huynh đứng chờ ở mép đài.
+
+Cảnh Dương đạp vai Kim, lộn người qua đầu Liệt, mượn sức kéo của dây đàn tuốt kiếm khỏi vỏ. Trong chớp mắt, cả năm dải lụa đỏ đeo bên hông năm người đều bay lên.
+
+Hoài Sơn bỗng nghiêng vai trái.
+
+— Tiểu sư đệ, đỡ huynh một kiếm!
+
+Cảnh Dương lập tức bước sang trái, quay lưng lại với huynh, kiếm giơ ngang che khoảng trống bên sườn. Hai người đã tập thế này từ tấm bé. Có lần dưới mưa tên trên đèo Gió, chính bước chân ấy giữ cho cả hai cùng sống.
+
+Hoài Sơn thong thả tháo dải lụa bên hông hắn.
+
+Dưới đài cười nghiêng ngả. Người giữ chuông khảo hạch còn cho chuông nhắc lại câu gọi đến ba lần cho đám đứng xa nghe rõ.
+
+— Ăn gian! — Tiểu Mãn kêu to nhất, dù chính nàng vừa thắng.
+
+Cảnh Dương cũng cười. Lát sau, hắn giơ tay. Sáu dải lụa đỏ nằm gọn trong lòng bàn tay.
+
+Hoài Sơn cúi nhìn bên hông mình. Dải lụa của huynh đã bị cắt mất từ lúc hai người đứng tựa lưng.
+
+Trận ấy cả bảy phải chạy. Hàn Kính Đình nói tội làm sư phụ mất mặt trước khách thập phương đâu có ghi trong luật, vậy cứ để ông tự định lấy hình phạt.
+
+Dưới gốc hòe cạnh đường chạy có một người nằm ngủ. Mỗi lần bảy người chạy ngang, hắn nhấc tay lên bẻ một đầu cỏ.
+
+Đến vòng thứ chín, Hoài Sơn cố tình hô mười.
+
+Người ấy vẫn nhắm mắt.
+
+— Còn một.
+
+### 3. Người ở nếp gấp
+
+Hắn tên Giang Minh Thu, coi chuồng linh thú sau núi.
+
+Cùng khóa hơn trăm người, ai cũng từng mượn hắn thứ gì đó. Dao nhỏ, cần câu, kim vá áo, có lần là cả con rùa để kê chân bàn. Hễ có tiệc hắn đều đến. Lúc chia tiền mọi người lại hay quên tính phần hắn.
+
+Có năm bà Từ hỏi hôm qua ai ngồi bên cạnh mình trong đám cưới con gái thợ rèn. Mười mấy người đoán sai, cuối cùng phải hỏi cô dâu. Cô dâu bảo Minh Thu, vì chính tay hắn đỡ lấy cả mâm canh lúc bà vướng gấu quần.
+
+— Thế sao chẳng ai nhớ nhỉ?
+
+— Thì có ai đánh đổ được canh đâu mà nhớ.
+
+Cảnh Dương biết tìm tên hắn trên bảng khảo hạch. Bảng viết trên giấy dài, cuối năm gấp đôi cất vào tủ. Mỗi lần mở ra, phải vuốt phẳng chỗ nếp gấp mới đọc được chữ Thu.
+
+— Chịu khó dậy sớm một chút, sang năm ta đỡ phải viết lại tên ngươi mỗi lần đem bảng ra phơi.
+
+— Ngươi thử viết nhỏ lại xem.
+
+— Được. Sang năm ta viết thật nhỏ, ai muốn tìm phải soi đèn.
+
+— Cảm ơn.
+
+Minh Thu cuộn áo gối đầu ngủ tiếp.
+
+Trong phòng hắn có một cái bếp đất nung quanh năm đỏ lửa. Hồi mười sáu tuổi hắn nhặt được hai quả trứng trong sọt đồ bỏ của Dược đường. Một quả lạnh ngắt, quả kia nứt vỏ. Hắn ấp quả lạnh trong ngực áo, lấy giấy viết phù bọc quả nứt. Cảnh Dương phải chép hộ hắn bốn mươi trang giới luật vì vụ trộm giấy ấy.
+
+Đến ngày thứ chín mươi, một cái đầu rồng trắng thò khỏi cổ áo hắn, cắn mất đầu bút Cảnh Dương. Đêm đó con chim đỏ trong quả trứng còn lại đốt trụi nửa bên lông mày người cầm bút.
+
+Bạch Ly thích nằm gối lên trán người ngủ. Sáng dậy nó hay bi bô nhắc lại đôi câu trong mộng. Xích Vũ chuyên ăn cơm cháy. Bà Từ quả quyết nó phân biệt được cơm cháy của cả bảy bếp trên núi.
+
+Sau này có thêm năm con về ở chung. Huyền Quy được Minh Thu cạy bảy cái đinh đồng khỏi mai dưới chân cầu, bò theo hắn mất mười một tháng mới lên đến núi. Thanh Loan gãy cánh sau trận sét ở đèo Gió, được hắn nẹp bằng hai nan quạt. Mặc Lân bị xích dưới giếng phủ thành chủ, cứ bước qua bóng mình là xích siết. Minh Thu xin dân quanh giếng cùng căng hai trăm tấm chăn che kín mặt trời.
+
+Cửu Vĩ tự kể rằng nó được hắn cứu khỏi tay thợ săn. Mỗi lần kể, số thợ săn lại tăng thêm vài chục.
+
+Con cuối cùng, Thôn Thiên, nằm trong vại muối dưa. Nó hắt hơi một cái, đèn linh trong vòng ba trượng tắt sạch. Hôm người ta đòi đem nó đi thiêu, Minh Thu ôm cả vại nhảy xuống vực.
+
+Ba ngày sau hắn trèo lên, tay xách vại, tay cầm giấy đòi tiền đền dưa.
+
+Cảnh Dương trả tiền.
+
+### 4. Công đầu
+
+Năm Cảnh Dương mười sáu tuổi, chuyến đầu tiên bảy người đi cùng nhau là hộ tống ba xe lương tới xóm chài Bạch Sa.
+
+Hoài Sơn trải bản đồ. Đường núi có cướp, đường sông đang mùa lũ. Cảnh Dương vừa đặt ngón tay lên chỗ hiểm nhất thì sáu bàn tay cùng gạt ra.
+
+— Đệ ở bến — Hoài Sơn bảo. — Trông trẻ.
+
+— Đệ một mình giữ được đèo.
+
+— Ta biết. Cả bọn cộng lại dỗ được mấy đứa trẻ thôi nôi?
+
+Cuối cùng hắn ở bến, bế một đứa, cõng một đứa, hai chân mỗi bên kẹp một đứa đang tìm cách bò xuống nước. Chiều về, thuyền có thêm bốn hòm bạc thu của toán cướp. Trong tờ trình lên chưởng môn, dòng đầu ghi Lâm Cảnh Dương bảo toàn tính mạng bốn mươi sáu dân thường, xứng đáng nhận công đầu.
+
+Hắn chia bạc thưởng làm bảy. Sáng ra cả sáu phần kia đã nằm lại trong ủng hắn.
+
+Lần thứ hai, hắn được giao dựng lều thuốc trên bãi đất bằng. Sáu người vào rừng truy đuổi sơn tặc. Hắn nhận thanh kiếm tốt nhất.
+
+Lần thứ ba, hắn đứng ngoài cổng thành tiếp quan phủ trong lúc các sư huynh đi giải cứu con tin. Đến khi hắn vào, tóc Tiểu Mãn còn ướt, tay áo Trường Phong rách đến vai. Hai người tranh nhau kể việc hắn một kiếm chém đứt xích cổng đã cứu cả toán ra sao.
+
+Cảnh Dương nhớ hôm đó cái khóa đã mở. Hắn chỉ chém nốt sợi xích vướng chân ngựa.
+
+— Lần tới cho đệ đi cùng — hắn nói.
+
+Tiểu Mãn cầm tay hắn áp vào má mình. Lòng bàn tay hắn mát lạnh sau một ngày đứng ngoài gió.
+
+— Đệ cứ giành việc khó, sau này ai nhớ mình còn có sáu người lớn hơn để dựa vào?
+
+Năm hắn hai mươi bảy, chưởng môn Hàn Kính Đình ban cho hắn chiếc nhẫn ngọc đầu nghê, cho phép thay mặt Chấp Luật đường đóng ấn trên mọi chuyến hộ tống. Mỗi lần nhận thưởng, truyền một tia kiếm khí vào hạt châu trong miệng nghê là nhẫn tự khắc một vạch phía trong.
+
+Đêm nhận nhẫn, hắn đi tìm Hoài Sơn.
+
+— Huynh nói thật đi. Đệ được thế này có mấy phần là nhờ mọi người nhường?
+
+Hoài Sơn đang vá cái túi đựng kiếm rách quai. Huynh cắn đứt chỉ.
+
+— Hôm dưới đèo, đệ đỡ được bao nhiêu mũi tên thay ta?
+
+— Đệ có đếm đâu.
+
+— Thế sao đến lượt bọn ta thương đệ, đệ lại đếm kỹ vậy?
+
+Cảnh Dương hết hỏi.
+
+### 5. Ngày tháo cửa
+
+Thất Hình Tông có lệ cứ đến mùa giáp hạt là tháo hai cánh cửa gỗ lim ở cổng nam, kê lên chum nước làm bàn phát cháo. Trẻ con được trèo lên cưỡi nghê đá. Người già đau chân ngồi yên trên xe cũng có đệ tử đem cơm ra tận chỗ.
+
+Bà Từ từng đánh một gã quản kho vì hắn đòi đếm xem nhà nào đã đến xin lần thứ hai.
+
+— Lần thứ hai thì nó lại đói rồi chứ sao!
+
+Thợ mộc dưới chân núi mỗi năm nhận mười hai đứa học việc. Học đủ ba năm, mỗi đứa được một hòm đồ nghề. Mùa xuân, Cảnh Dương bỏ tiền thưởng mua thêm một bộ đục tay trái cho đứa bé cụt hai ngón tay phải. Đến thu, nó đã đục được một con cá gỗ có đuôi biết quẫy, đem tặng hắn.
+
+Hắn treo con cá bên cạnh thẻ tên.
+
+Năm ấy một thương gia từ Đông Châu chở gạo tới, muốn mở kho ngay ngoài bãi cho dân tới lĩnh. Cảnh Dương nhất quyết mời ông đưa gạo qua cổng để cân, ghi sổ, phòng kẻ xấu lĩnh trùng. Hắn tự vác từng bao, vác đến đẫm lưng áo. Đoàn buôn đi khỏi, hắn còn ở lại đến tối chờ người đổi lá cờ trên kho thành cờ Thất Hình.
+
+Minh Thu ngồi trên bờ tường nhai lê.
+
+— Treo cờ ai thì nấu lên cũng được từng ấy bát chứ?
+
+— Sang năm mất mùa, người ta còn biết tìm đến đâu.
+
+Minh Thu gật gù, ném cho hắn nửa quả lê còn lành.
+
+Một đứa bé sún răng tên A Đào đứng trên cánh cửa, úp bàn tay dính bột xuống vai áo Cảnh Dương.
 
 — Mai mốt con cũng làm người giữ cửa như thúc.
 
@@ -44,79 +199,43 @@ Năm hắn hai mươi bảy tuổi, một con bé sún răng tên A Đào đứn
 
 — Còn ai muốn ra?
 
-Con bé nhìn hắn, ngạc nhiên đến mức quên cả nhai.
+Con bé ngạc nhiên đến quên cả nhai.
 
 — Thì tự người ta đi chứ!
 
-Cả bàn cười rộ. Có người đang gục ngủ sau chồng bát cũng bật cười.
+Cả bàn cười rộ. Trên tường cũng có tiếng cười.
 
-Là Tạ Hành Chu.
+### 6. Bàn cạnh cửa sổ
 
-### 2. Hạng bốn mươi bảy
+Hễ được thưởng, Cảnh Dương lại bị lôi xuống Thủy Trấn ăn cá hấp. Tiền hắn trả, cá người khác gỡ. Thường đến lúc hắn cất xong túi tiền thì chỉ còn cái đầu.
 
-Trong chín mươi ba đệ tử cùng khóa, Hành Chu đứng thứ bốn mươi bảy. Sang năm có sáu người xuống núi lấy vợ, hắn đứng thứ bốn mươi bốn. Đến năm tông môn nhận thêm hai mươi người từ phân đà phía bắc, hắn vừa khéo đứng thứ năm mươi tư.
+Hoài Sơn lén để dành cho hắn hai miếng thịt má cá.
 
-Cảnh Dương thuộc được mấy con số ấy vì năm nào cũng phải chép bảng vàng. Tên mình viết đầu tiên, tên Hành Chu viết ngay chỗ gấp giấy.
+Lục Trường Phong ngồi bên trái, dùng đũa diễn lại từng đường kiếm đã thua hắn ban sáng. Tô Vãn ngồi bên phải để kịp đỡ chén rượu mỗi khi Trường Phong thua lần nữa.
 
-— Ngươi mà chịu dậy sớm lấy một canh giờ…
+Kỷ Liệt ngồi cạnh cửa sổ tiện thấy chuyện bất bình là nhảy xuống. Có lần gã thấy một đại hán túm tóc ông già, liền nhảy xuống can. Lát sau trở lên, mặt đỏ bừng. Ông già là cha đại hán, bị hóc xương cá, con trai đang cố móc ra giúp.
 
-— Thì ta được đứng đầu, được ngồi đây chép tên một trăm lẻ bảy thằng đến sáng như ngươi à?
+Đỗ Kim tính giỏi từng đồng, đòi chủ quán bớt tiền vì cá nhiều xương, rồi dùng chỗ tiền ấy mua giày cho thằng nhỏ chạy bàn. Tiểu Mãn say lại ôm cánh tay Cảnh Dương gọi ca ca, dặn ai kể lại sáng mai nàng sẽ giết người ấy trước.
 
-Nói xong Hành Chu cuộn áo kê đầu ngủ tiếp.
+Dân Thủy Trấn gọi bảy người là Thất Kiệt. Chủ quán gọi họ là bàn cạnh cửa sổ, thiếu ba đồng từ tháng trước.
 
-Hắn ở chuồng thú sau núi, trong phòng có cái bếp đất nung quanh năm đỏ lửa. Hồi mười sáu tuổi, hắn nhặt được hai quả trứng trong sọt đồ bỏ của Dược đường. Một quả lạnh ngắt, quả kia bị nứt. Hắn ấp quả lạnh trong ngực áo, bọc quả nứt bằng giấy viết phù. Cảnh Dương đã phải chép hộ hắn bốn mươi trang giới luật vì vụ lấy trộm giấy ấy.
+Giữa bữa hôm ấy, đê vỡ.
 
-Đến ngày thứ chín mươi, một cái đầu trắng nhô khỏi cổ áo Hành Chu, cắn mất đầu bút của Cảnh Dương. Đêm đó, con chim đỏ trong quả trứng còn lại đốt trụi nửa bên lông mày hắn.
+Hoài Sơn ghì trọng kiếm xuống lòng sông giữ chân cầu. Liệt và Cảnh Dương lặn tìm người dưới những mái nhà lật úp. Vãn ngồi trên nóc miếu gảy đàn giữ đám trẻ rét cóng khỏi thiếp đi. Kim tháo hết đồng tiền trên đai lưng, nung chảy trám vào những chỗ thủng trên thuyền.
 
-Bạch Ly từ bé đã thích nằm gối lên trán người ngủ, sáng dậy thường bi bô nhắc lại đôi câu trong mộng. Xích Vũ thì khoái ăn vảy cháy dưới đáy nồi. Bà Từ quả quyết nó phân biệt được cơm cháy của cả bảy bếp trên núi.
-
-Sau này có thêm năm con tìm đường về ở chung.
-
-Một mùa lũ, Hành Chu cạy bảy cái đinh đồng trên mai **Huyền Quy** dưới chân cầu. Rùa già bò theo hắn mất mười một tháng mới lên tới núi. **Thanh Loan** gãy cánh sau trận thiên lôi ở đèo Gió, được hắn buộc nẹp bằng hai thanh nan quạt. **Mặc Lân** bị nhốt dưới giếng phủ thành chủ, cứ mỗi lần nó bước qua bóng mình là xích lại siết. Hành Chu xin dân quanh giếng cùng che kín mặt trời bằng hai trăm tấm chăn.
-
-Còn **Cửu Vĩ** tự kể rằng nó được hắn cứu khỏi tay thợ săn. Mỗi lần kể, số thợ săn lại tăng thêm vài chục.
-
-Con cuối cùng, **Thôn Thiên**, nằm trong cái vại sành bà Từ dùng muối dưa. Nó nuốt sạch linh khí trong bán kính ba trượng mỗi khi hắt hơi. Đợt người ta đòi đem nó đi thiêu, Hành Chu đem cả vại nhảy xuống vực.
-
-Ba ngày sau hắn trèo lên, tay xách vại, tay cầm hóa đơn đền dưa.
-
-Cảnh Dương trả tiền.
-
-Hắn đã quen trả tiền cho Hành Chu từ lâu.
-
-### 3. Cùng ăn một mâm
-
-Sáu người thân nhất của Cảnh Dương có một thông lệ. Hễ hắn được phát thưởng vì đứng đầu kỳ khảo hạch, cả bọn lại đưa hắn xuống Thủy Trấn ăn cá hấp. Tiền hắn trả, cá người khác gỡ. Thường đến lúc hắn cất xong túi tiền thì chỉ còn cái đầu.
-
-Đại sư huynh Hoài Sơn vẫn lén để dành cho hắn hai miếng thịt má cá.
-
-Nhị sư huynh **Lục Trường Phong** ngồi bên tay trái, vừa ăn vừa dùng đũa diễn lại từng đường kiếm đã thua hắn ban sáng. Tam sư tỷ **Tô Vãn** ngồi bên tay phải để kịp đỡ chén rượu mỗi khi Trường Phong thua lần nữa.
-
-Tứ sư huynh **Kỷ Liệt** ghét nhất chuyện ỷ mạnh hiếp yếu. Hôm cả bọn đến quán, gã thấy một đại hán túm tóc một ông già, liền nhảy qua cửa sổ xuống can. Lát sau gã trở lên, mặt mũi đỏ bừng. Ông già là cha đại hán, bị hóc xương cá, con trai đang cố móc ra giúp.
-
-**Đỗ Kim** đứng hàng thứ năm, béo tốt, tính giỏi từng đồng. Y đòi chủ quán bớt tiền vì cá nhiều xương, rồi đem hết số tiền bớt được mua một đôi giày cho thằng nhỏ chạy bàn.
-
-Lục sư tỷ **Diệp Tiểu Mãn** ít hơn Cảnh Dương hai tuổi, nhập môn trước hắn đúng ba ngày. Nàng bắt hắn gọi tỷ suốt mười chín năm. Đến lúc say, nàng lại ôm cánh tay hắn gọi ca ca, dặn ai kể lại sáng mai nàng sẽ giết người ấy trước.
-
-Dân Thủy Trấn gọi bảy người là Thất Kiệt. Chủ quán cá gọi họ là bàn cạnh cửa sổ, thiếu ba đồng từ tháng trước.
-
-Mùa xuân năm đó, đê Thủy Trấn vỡ.
-
-Hoài Sơn ghì trọng kiếm xuống lòng sông giữ chân cầu. Kỷ Liệt và Cảnh Dương lặn tìm người dưới những mái nhà lật úp. Vãn ngồi trên nóc miếu gảy đàn suốt đêm giữ cho đám trẻ đang rét cóng khỏi thiếp đi. Kim tháo hết đồng tiền trên đai lưng, nung chảy trám vào những chỗ thủng trên thuyền.
-
-Gần sáng, dây nối thuyền đứt. Tiểu Mãn quăng song đao, một lưỡi ghim vào vách đá, một lưỡi ghim lên cây ở khúc sông giáp Hắc Lâm. Nước cuốn nàng đi.
+Gần sáng dây nối thuyền đứt. Tiểu Mãn quăng song đao ghim hai đầu dây, một vào vách đá, một lên cây ở khúc sông giáp Hắc Lâm. Nước cuốn nàng đi.
 
 Cảnh Dương lao theo. Trường Phong chửi một tiếng rồi cũng nhảy xuống.
 
-Khi ba người được kéo lên, tay Trường Phong vẫn nắm chặt tóc Cảnh Dương. Về sau mỗi lần gội đầu, Cảnh Dương đều sờ thấy một mảng da nhẵn bằng đồng xu.
+Lúc cả ba được kéo lên, tay Trường Phong vẫn nắm chặt tóc Cảnh Dương. Về sau mỗi lần gội đầu, hắn đều sờ thấy một mảng da nhẵn bằng đồng xu.
 
-Hắn từng nghĩ đấy là cái giá rất hời để được sống thêm sáu mươi năm cùng hai người ấy.
+Hắn nghĩ đấy là cái giá rất hời để được sống thêm sáu mươi năm cùng hai người ấy.
 
-Đêm rằm sau trận lũ, họ chôn bảy vò rượu dưới gốc lê sau núi. Mỗi người khắc tên lên một cái nắp. Ngày Thất Hình đứng đầu thiên hạ, cả bọn sẽ về đây mở rượu.
+Rằm tháng ba, cả bọn chôn bảy vò rượu dưới gốc lê sau núi, khắc tên lên thẻ tre buộc ở quai. Ngày Thất Hình đứng đầu thiên hạ sẽ cùng đào lên uống.
 
 — Lỡ có đứa chết trước thì sao? — Kim hỏi.
 
-— Ta uống hộ. — Kỷ Liệt giơ tay.
+— Ta uống hộ — Liệt giơ tay.
 
 — Đệ hỏi nghiêm túc đấy.
 
@@ -128,223 +247,485 @@ Cảnh Dương gật đầu.
 
 — Dù xuống âm phủ, đệ cũng lôi về đủ cho huynh.
 
-Trên cành lê có tiếng nhai quả rộp rộp. Hành Chu thò đầu xuống.
+Trên cành lê có tiếng nhai rộp rộp. Minh Thu thò đầu xuống.
 
-— Thế ta được uống không?
+— Có tính phần ta chứ?
 
-Tiểu Mãn ném cho hắn quả lê sâu.
+— Ngươi lo mà sống lâu — Tiểu Mãn đáp. — Sau này còn có người chỉ chỗ cho bọn ta đào.
 
-— Ngươi lo mà sống lâu. Sau này còn có người chỉ chỗ cho bọn ta đào.
+— Ngay dưới gốc cây mà cũng cần người chỉ à?
 
-### 4. Đêm hoa đăng
+— Nhỡ cây chết thì sao?
 
-Hôm ấy Cảnh Dương lĩnh hai việc. Trước giờ Dậu đưa ba mươi hai đứa trẻ tới bến đò đi học nghề ở Đông Châu. Sau giờ Dậu dẫn đệ tử tuần sơn, đề phòng yêu thú theo ánh đèn xuống làng.
+Minh Thu cúi xuống nhìn gốc lê, bấm ngón tay đo từ đó đến giếng đá.
 
-A Đào có tên trong danh sách. Con bé bận áo mới, hai túi nhét đầy bánh. Nó nhờ hắn buộc hộ sợi dây ngũ sắc vào cổ tay trái, phòng khi xuống thuyền đông quá, anh nó còn nhận ra.
+— Mười bảy bước. Nhớ rồi.
 
-Ở bến có một người đàn bà cứ khăng khăng con mình lên nhầm thuyền. Cảnh Dương tra sổ ba lần, tên họ tuổi tác đều khớp. Hắn bảo sư đệ đưa bà về Dưỡng Tế đường nghỉ, đích thân đóng cửa khoang để thuyền kịp con nước.
+### 7. Đêm hoa đăng
 
-Đấy là chuyện cuối cùng hắn nhớ rõ.
+Rằm tháng tám, Thất Kiệt lại nhận một chuyến hộ tống. Ba mươi hai đứa nhỏ xuống Đông Châu học nghề. Như thường lệ, Cảnh Dương chọn đi áp thuyền, sáu người kia cùng bác.
 
-Những gì còn lại rời rạc như mảnh đèn giấy vớt dưới sông.
+Lần này việc của hắn dễ đến khó tin. Đếm đủ người, đóng ấn, rồi đi thả đèn với trẻ trong làng.
 
-Tiếng chuông báo nguy đánh thừa một hồi.
+— Cho đệ nghỉ hẳn một hôm được không? — hắn đùa.
 
-Một con chim đỏ lao vào biển lửa.
+Kim cười, kéo tay hắn xuống chỗ mực son.
 
-Đại sư huynh túm lấy cổ áo hắn gào đến khản giọng.
+— Thiếu cái tay này của đệ thì cả bọn nghỉ cả đời.
 
-Rồi một cái gì trắng và lạnh áp vào trán.
+A Đào mặc áo mới, hai túi nhét đầy bánh. Nó nhờ hắn buộc sợi dây ngũ sắc vào cổ tay trái, phòng khi xuống thuyền đông quá, anh nó còn nhận ra.
+
+Một người đàn bà cứ khăng khăng con mình lên nhầm thuyền. Cảnh Dương tra sổ ba lần, tên họ tuổi tác đều khớp. Hắn bảo Liệt đưa bà về Dưỡng Tế đường nghỉ, tự đóng cửa khoang cho kịp con nước.
+
+Khi chiếc đèn đầu tiên chạm mặt sông, chuông báo nguy trên núi vang lên.
+
+Hắn chạy ngược dòng người. Đến bậc thứ chín trăm, một đứa trẻ từ trên cao rơi xuống. Hắn giang tay đón. Trên cổ tay trái nó có sợi dây ngũ sắc hắn vừa buộc chưa đầy một canh giờ trước.
+
+— Sao con lại ở…
+
+Đá dưới chân sụp xuống.
+
+Hắn nhớ một cái đuôi trắng quấn quanh cổ tay. Nhớ có người bảo “Nhẹ thôi, còn dùng được”. Rồi tối hẳn.
 
 ***
 
-Hắn tỉnh lại ở chân núi, trong căn lều của một đứa trẻ chăn dê. Qua khe liếp nhìn lên, bảy ngọn tháp trên đỉnh Vân Đài chỉ còn ba.
+Chín ngày sau, hắn mở mắt dưới mái tranh ở bến Cỏ Lau. Một cô gái trẻ áo màu hạt dẻ đang lấy cán thìa gõ lên đầu gối hắn.
 
-Dân làng đã lên nhặt xác suốt chín ngày. Sang ngày thứ mười, người ta thôi đếm.
+— Nhúc nhích ngón chân cái xem.
 
-Trong nhà bếp, mái ngói sập xuống che kín nửa gian. Chỗ sát cửa sổ còn nguyên chiếc bàn hắn hay ngồi. Trên bàn úp một cái rá tre. Dưới rá là bát mì trương nở, một quả trứng bổ đôi, hành thái nhỏ.
+— Tông môn…
 
-Cảnh Dương ngồi xuống. Hắn đã đi suốt một buổi sáng giữa những người chết mà vẫn đủ sức lật từng cáng tre tìm mặt sáu vị sư huynh sư tỷ. Đến khi thấy dưới đáy bát có giấu thêm một quả trứng, hai tay hắn mới bắt đầu run.
+— Chân cái.
 
-Hắn ngồi ở đấy cho tới tối.
+Hắn cử động. Nàng gật đầu, viết vào sổ.
+
+— Ta là Ôn Sơ Cửu. Có người nhờ ta nhặt ngươi về. Muốn cảm ơn thì trả tiền giường cho bà lái đò. Đừng đứng dậy vội.
+
+Hắn đứng dậy, lập tức ngã xuống.
+
+— Ta vừa nói gì?
+
+— Tông môn thế nào rồi?
+
+Nàng kéo tấm liếp lên.
+
+Bảy ngọn tháp trên núi Vân Đài chỉ còn ba.
+
+### 8. Những người đứng bên trái
+
+Dân làng khiêng cáng tre xuống núi suốt chín ngày. Sang ngày thứ mười người ta thôi đếm.
+
+Hải Nguyệt, cô gái coi đèn cầu, dựng bảng tìm thân nhân trước trạm thuốc. Cảnh Dương đi khắp các trạm chép tên người còn sống. Luyện Khí bảy người. Trúc Cơ năm. Kim Đan sáu. Nguyên Anh năm. Đám tạp dịch chưa dẫn khí nhập thể còn đúng bảy.
+
+Một đứa học việc kể giữa sân có người ngồi xổm bốc đậu trong cái bát mẻ. Bốc được bao nhiêu thì gọi bấy nhiêu người bước sang trái. Nó đứng bên trái. Lúc tỉnh lại, bên phải chẳng còn ai sống.
+
+— Con có thấy người ấy mặt mũi thế nào không?
+
+— Con chỉ nhìn cái tay. Con mong tay ấy to thêm một chút.
+
+Cảnh Dương nhờ Hải Nguyệt giữ giúp sáu cỗ quan tài trống. Nàng cắt sáu tấm giấy trắng, chờ hắn đem tên về.
+
+Trong bếp, mái ngói sập che kín nửa gian. Trên bàn cạnh cửa sổ còn úp một cái rá tre. Dưới rá là bát mì đã hỏng, một quả trứng bổ đôi, hành thái nhỏ.
+
+Hắn đã đủ sức lật từng cáng tre tìm mặt sáu người. Đến khi lấy đũa gạt mớ mì, thấy dưới đáy bát giấu thêm một quả trứng, hai tay hắn mới bắt đầu run.
+
+Hắn kéo chiếc ghế trống đối diện lại gần.
+
+— Bà cứ mắng đi. Lần này con về muộn thật.
+
+Không ai nghe thấy. Bếp chỉ còn tiếng mưa xuyên qua lỗ thủng trên mái.
+
+Tối ấy, Hải Nguyệt mang đến một mảnh sắt nhặt trong tay người gác cổng. Trên đó có một con sói nhe răng, dấu hiệu của sơn trại vừa cướp ba xe thuốc trên đường xuống Thủy Trấn.
 
 Dưới chân núi, người ta bắt đầu gọi nơi từng dựng lều phát cháo là Làng Tro Tàn.
 
-### 5. Sáu người chưa về
+### 9. Con sói đi quanh cối xay
 
-Hải Nguyệt, cô gái coi đèn cầu, dựng một tấm ván trước trạm thuốc để người lạc nhau ghi tên. Cảnh Dương đi khắp các trạm chép lại những cái tên còn sống.
+Thiết Diện Lang Quân cứ đi đúng mười bảy bước lại xoay người bổ búa vào cửa cối xay đã đổ từ lâu. Cảnh Dương nấp trên xà đếm đến lượt thứ mười, tin chắc mình có thể lách qua sau nhát bổ thứ hai.
 
-Tầng Luyện Khí còn bảy người. Trúc Cơ còn năm. Kim Đan sáu. Nguyên Anh năm. Đến cả đám tạp dịch chưa dẫn khí nhập thể cũng còn đúng bảy người.
+Đến bước thứ mười sáu, gã ném búa ngược lên xà.
 
-Một kẻ sống sót kể rằng giữa sân có người ngồi xổm bốc hạt đậu trong cái bát mẻ. Bốc được bao nhiêu thì gọi bấy nhiêu người bước sang trái. Hắn đứng bên trái. Lúc tỉnh lại, bên phải chẳng còn ai sống.
+Hắn rơi giữa đám bột gạo mù trời, suýt mất cánh tay. Con sói này biết giả vờ lặp lại động tác để dụ con mồi. Hắn bèn làm y hệt. Ba lần liền hắn đâm vào mắt trái. Lần thứ tư, khi gã đưa búa lên che, hắn xoay kiếm cắt đứt chốt sắt ở gối.
 
-Không tìm thấy xác sáu vị đồng môn. Tấm bảng của Hải Nguyệt lại có người dùng than vẽ một con cá thiếu đuôi bên cạnh tên Đỗ Kim.
+Gã quỵ xuống, tiếp tục bò nốt quãng đường còn thiếu. Đến cửa, gã giơ nắm đấm lên. Một tiếng lách cách trong ngực. Cánh tay rơi phịch xuống đất.
 
-Đấy là dấu hẹn ăn quỵt của bàn cạnh cửa sổ.
+Dưới chỗ khớp gối là một miếng sứ nhỏ. Mặt trước khắc ba nét cong như giọt nước **氵**, mặt sau là số **47**.
 
-Cảnh Dương đi ngay trong đêm.
+Một tên cướp bị nhốt trong kho nhìn thấy đầu lĩnh liền quỳ lạy. Chính tay hắn đã chôn gã từ đầu tháng, sau trận tranh địa bàn với một nữ ma tu mặc áo đỏ.
 
-Hắn gặp Kim ở kho thóc dưới Thủy Trấn. Năm mươi hộ dân quỳ ngoài cửa xin lĩnh gạo của chính mình. Kim kê ghế ngồi giữa những bao thóc, một tay gảy bàn tính vàng, tay kia lật sổ nợ.
+— Thế ai dẫn các ngươi lên Vân Đài?
 
-— Ngày trước ta cho đi một đồng là có một người khen. Bây giờ ta đòi về một đồng, cả làng kéo đến rủa. Sư đệ, đệ tính hộ ta xem, hồi ấy rốt cuộc ai mua ai?
+— Đại hiệp cứ đếm đầu người trong trại đi. Từ ngày lão đại đội mồ về, đứa nào cũng bị lão nhốt vào đây.
 
-Y đấm sập hai cột kho. Cảnh Dương phải đội xà ngang cho dân thoát trước. Đến khi hai chân hắn lún xuống đất, Kim vẫn đấm, nước mắt ròng ròng, miệng đếm hết tên người này sang người khác.
+Cảnh Dương quay lại cối xay. Từ chỗ gã ngã xuống đến cửa, dưới lớp bột có mười bảy dấu chân đỏ của một người đàn bà.
 
-Cảnh Dương buông xà đúng lúc Kim vung tay. Cú đấm lạc vào khoảng trống. Chuôi kiếm của hắn đánh trúng giữa ngực y, vừa đủ làm một người luyện quyền ngất đi.
+### 10. Hồng Y
 
-Kim đổ xuống như một cái áo tuột khỏi móc.
+Người đàn bà ở trong một gánh hát trên sông. Dân quanh vùng gọi nàng là Hồng Y Quỷ Nữ. Nàng chuyên cho người chết mượn miệng kép hát để nói những lời chưa kịp nói.
 
-Từ dưới lớp đai lưng y, một sợi tơ bạc bò lên ngón tay Cảnh Dương. Đầu hắn đau nhói. Trong khoảnh khắc, hắn lại đứng ở bến đò đêm rằm, thấy Kim cân từng đứa trẻ rồi đọc cho hắn ghi số cân vào sổ.
+Cảnh Dương bỏ ba đồng mua vé, ngồi hết một vở. Đến khi tấm màn cuối hạ xuống, hắn mới thấy cả rạp chỉ có mình hắn vỗ tay.
 
-*Để tính mớn nước*, hắn nhớ mình đã đáp thế khi có người hỏi.
+Những khán giả còn lại đều là người giấy.
 
-Kim không còn thở. Quanh cổ y quấn kín một dải gấm thêu đồng tiền. Hắn vừa chạm tay vào nút buộc thì dầu đèn bén thóc. Hắn chỉ kịp cõng y ra.
+Hồng Y cúi chào. Cả rạp đứng lên rút kiếm.
 
-Trong bàn tính vàng, một hạt gỗ rỗng ruột đựng mảnh giấy hẹn đấu kiếm ở võ đài phía tây.
+Hắn đập vỡ chum nước sau sân khấu. Giấy ướt rách dưới chân, lộ ra từng sợi dây kéo dài lên mái. Hắn chém đứt cả bó. Hồng Y từ trên cao rơi xuống, hai tay vẫn nhấc lên theo lối người múa rối.
 
-### 6. Mười bảy ngày
+Phía trên tay nàng cũng có dây.
 
-Trường Phong đang tập đường kiếm hai người vẫn dùng để khởi động. Tiếng kiếm lướt gió quen thuộc đến nỗi Cảnh Dương vô thức rút kiếm đi hết nửa bài còn lại.
+Sợi cuối cùng rung một tiếng rồi chùng xuống. Nàng nằm nghiêng bên mép sân khấu. Trong tóc có miếng sứ khắc hình trăng khuyết **月**, sau lưng ghi **39**.
 
-Họ dừng đúng thế thu kiếm, mũi kiếm chạm nhau.
+Trong hòm đạo cụ có quyển sổ đặt chỗ cho người âm. Dòng cuối ghi tên trưởng lão trấn sơn của Thất Hình Tông. Ông đặt một chỗ để nghe người vợ quá cố hát lại bài ru con ở quê.
 
-— Lại để ta đợi. — Trường Phong cười.
+Ngày hẹn là ngày mai.
+
+Cảnh Dương ngồi đợi suốt đêm. Hôm sau, một ông già tóc bạc cầm vé lên thuyền, thấy hắn liền cười tươi.
+
+— A Dương, sao con biết hôm nay bá bá trốn xuống núi?
+
+### 11. Hết một bài ru
+
+Ông nhận ra hắn, nhận ra con cá gỗ, còn nhớ đã hứa dạy hắn đánh cờ sau kỳ khảo hạch. Cảnh Dương nắm tay ông. Lòng bàn tay ấm. Mạch đập đều.
+
+Hắn chưa kịp hỏi chuyện đêm rằm, một tiếng mõ vang lên bên bờ. Tay ông bóp chặt đến mức xương ngón hắn kêu răng rắc.
+
+— Nhảy xuống nước! — ông quát.
+
+Chưởng đầu xé đôi mui thuyền. Chưởng thứ hai dựng đứng nửa dòng sông. Cảnh Dương bị đánh dạt lên bến, nghe ông cứ sau mỗi chưởng lại gấp gáp dặn một câu.
+
+— Thấp xuống!
+
+— Bên phải!
+
+— Đừng đỡ bằng tay ấy!
+
+Hắn làm theo. Đến chưởng thứ bảy, ông chụm hai ngón trỏ chỉ vào giữa ngực mình.
+
+— Cho bá bá nghỉ một lát.
+
+Hắn dùng chuôi kiếm đánh trúng điểm ấy. Một viên ngọc chạm hình ve văng ra, đôi cánh mỏng vẫn đập phập phồng giữa lòng bàn tay hắn.
+
+Mạch cổ tay ông ngừng ngay lúc đó.
+
+Hắn ngồi trên cầu tàu, đặt lại con ve vào ngực ông. Mạch trở về. Hắn lấy nó ra. Mạch lại tắt.
+
+Hắn làm đến lần thứ năm thì một lão bán xăng đan bằng cỏ bên bến chịu không nổi, giật lấy viên ngọc.
+
+— Đồ của Bạch Cốt Y. Muốn biết người còn sống hay chết thì đi hỏi lão. Mày cứ làm thế đến bao giờ?
+
+Trong tổ ve có một mảnh sứ hình mặt trời **日**, số **54**. Cảnh Dương gói cả ba mảnh vào khăn. Trước khi đưa ông về trạm thuốc, hắn thuê bà lái đò hát hết bài ru viết ở mặt sau tấm vé.
+
+### 12. Người thầy ba ngày
+
+Bạch Cốt Y thu tiền khám bằng một bí mật. Cảnh Dương đặt con ve lên bàn.
+
+— Thứ này giả được mạch của một người đã chết.
+
+— Bí mật ấy của ta. Đổi cái khác.
+
+Hắn rút kiếm. Lão lật bàn.
+
+Mười hai cánh tay gỗ trên tường đồng loạt vươn xuống. Mỗi cánh cầm một thứ binh khí, đánh theo một môn phái khác nhau. Hắn đỡ đến mỏi tay mới nhận ra cả mười hai đều tránh cái ấm trà trên bếp. Hắn túm quai ấm đi thẳng tới chỗ lão, gác kiếm lên vai.
+
+— Bí mật của ta là năm mười ba tuổi ta đã biết vừa đi vừa uống trà mà chẳng đổ giọt nào.
+
+Lão nhìn xuống mũi giày khô ráo, chịu thua.
+
+Con ve có thể giữ ấm, tạo nhịp mạch, đẩy hơi qua phổi. Hết linh lực, nó vỡ. Nó chẳng thể khiến người ta nhớ một lời hứa đi đánh cờ.
+
+— Người mua nó hỏi ta có cách nào giữ được cả lời hứa ấy. Ta giảng cho hắn về xương, tủy và thói quen của bàn tay. Ba ngày sau hắn chỉ ra bảy chỗ sai trong sách ta viết mất sáu mươi năm.
+
+— Hắn trông thế nào?
+
+— Đeo mặt nạ. Ăn hết hai đĩa bánh của ta. Đến giờ còn thiếu tiền.
+
+Lão kéo tay áo một hình nhân gỗ. Phía trong khớp khuỷu có mảnh sứ khắc **工**, ghi **44**.
+
+— Hắn bảo ta làm sáu cái ổ giống thế. Mỗi đôi một hàng, đọc từ trái qua phải. Ta hỏi đánh số lộn xộn thế ai biết đường mà lắp.
+
+— Hắn đáp sao?
+
+— “Người chép bảng nhà ta biết.”
+
+Người đến lĩnh sáu bộ khớp xuất trình lệnh của Phó đường chủ Chấp Luật.
+
+Lệnh đóng bằng chiếc nhẫn đầu nghê của Lâm Cảnh Dương.
+
+### 13. Tủ hồ sơ bỏ trống
+
+Phó đường chủ đang đốt sổ trong phân đà ven Rừng Cổ Đại. Thấy Cảnh Dương bước vào, ông ném chìa khóa tủ cho hắn.
+
+— Mau lấy danh sách người còn sống!
+
+Rồi ông dùng ngay bàn tay vừa ném chìa khóa rút đao chém xuống đầu hắn.
+
+Lần này Cảnh Dương có chuẩn bị. Hắn hất bàn cho đao mắc vào ván, điểm trúng ổ ve sau xương ức. Phó đường chủ vẫn đánh tiếp. Hắn phải lần theo tiếng bánh răng dưới lớp áo mà chém vỡ một viên đá xanh bên hông. Ông mới chịu dừng.
+
+Ve giữ mạch. Viên đá nuôi cử động. Còn thứ gì đã buộc ông vừa cứu hắn vừa muốn giết hắn?
+
+Ổ đá nhả ra một miếng sứ khắc nhánh lúa **禾** và số **51**.
+
+Trong tủ có sáu ngăn đựng bảng khảo hạch sáu năm gần đây. Bảng đã bị lấy đi. Ngăn cuối kẹt một góc giấy cháy sém mang nét chữ nhỏ đến mức hắn phải ghé sát đèn mới nhìn rõ. Chỉ còn nửa nét móc.
+
+Dưới đáy tủ là danh sách tù nhân bị chia ra giam ở các động đá. Ba người ở Tàng Phong. Một thợ rèn, một đệ tử hái thuốc, một người coi chuồng thú.
+
+Cảnh Dương lấy tay lau đi tàn giấy.
+
+Giang Minh Thu.
+
+Hắn đã chép đi chép lại danh sách người mất tích ở trạm thuốc đến mòn cả đầu bút.
+
+Hắn quên viết tên người này.
+
+### 14. Sao giờ ngươi mới tới?
+
+Trong hang có tiếng đếm.
+
+— Tám mươi ba… tám mươi tư… tám mươi…
+
+Một người đeo mặt nạ bạc lấy sống kiếm đánh vào cánh tay đang cố kéo lại khớp vai. Tiếng đếm đứt quãng. Hai người bị trói ở vách đối diện cùng rụt cổ.
+
+— Lại từ đầu — gã nói.
+
+Cảnh Dương đạp tung cửa sắt.
+
+Gã đeo mặt nạ đỡ liên tiếp bảy kiếm, không lùi lấy nửa bước. Đến kiếm thứ tám, Cảnh Dương dùng mảnh sứ phản sáng đèn vào mắt gã, mũi kiếm lách qua cằm, đánh mẻ một góc mặt nạ. Bên dưới có vết sẹo chẻ đôi môi dưới.
+
+Gã ép được hắn vào tường. Thanh kiếm bạc đã kề yết hầu thì người đang bị treo trên vách ngẩng lên.
+
+Hai ánh mắt gặp nhau.
+
+Kiếm bạc đổi hướng, cắt dây treo lồng sắt trên đầu hai tù nhân. Cảnh Dương phải bỏ gã, lao sang đỡ. Đến khi hạ được lồng, trong hang chỉ còn tiếng người khóc.
+
+Minh Thu treo ở đấy, chân trần chạm tro bếp, một mắt sưng kín. Trên tường cứ mười vạch than lại có hình một con rùa con.
+
+— Tám mươi lăm — Cảnh Dương nói.
+
+Minh Thu hé mắt.
+
+— Họ bảo đếm lại từ đầu mà.
+
+Cảnh Dương chém xích. Người kia rơi trọn vào tay hắn, nhẹ hơn hắn nhớ rất nhiều.
+
+— Sao giờ ngươi mới tới?
+
+Chỉ có một câu ấy mà suốt đường xuống núi Cảnh Dương không sao đáp nổi.
+
+Người thợ rèn kể đám canh ngục thường đánh Minh Thu rồi ngồi cược xem hắn mất mấy nhịp thở để tự nối xương. Chúng còn đem chìa khóa ném dưới chân hắn, xem hắn có khều được bằng ngón chân không.
+
+Cảnh Dương nhặt chiếc chìa trong tro. Trên cán có dấu kho công cụ Thất Hình. Hắn cất đi. Có ngày hắn sẽ bắt từng đứa thử lại trò ấy.
+
+Lúc ra khỏi hang, Minh Thu đòi đi cửa trái vì sợ nước. Trên đường có ba khe suối. Mỗi lần Cảnh Dương cõng hắn lội qua, hắn đều cằn nhằn ướt giày.
+
+Mãi về sau Cảnh Dương mới nhớ lúc ấy Minh Thu đi chân đất.
+
+***
+
+Ôn Sơ Cửu đang ngồi tết dây buộc tóc ngoài hiên y quán. Trông thấy cánh tay buông thõng của Minh Thu, nàng đặt cuộn dây xuống rất chậm.
+
+— Ai làm?
+
+— Một gã đeo mặt nạ bạc. Ta để hắn chạy mất — Cảnh Dương đáp.
+
+Nàng lật cổ tay Minh Thu. Bốn vòng chữ cháy xém nằm đè lên nhau.
+
+— Đau không?
+
+— Đau chết đi được.
+
+— Đáng đời.
+
+Cảnh Dương tưởng mình nghe nhầm. Nàng đã quay sang sai hắn đi mua gừng già.
+
+Đêm đầu tiên, cứ chợp mắt một lát hắn lại choàng dậy sờ mạch cổ tay Minh Thu. Đến lần thứ năm, Minh Thu thở dài.
+
+— Bạch Cốt Y nói đúng. Cái đó làm giả được.
+
+— Vậy ta phải làm sao?
+
+Minh Thu tháo sợi dây buộc tóc Sơ Cửu vừa tết, cột cổ tay hai người vào nhau.
+
+— Ngủ đi. Ta đi đâu sẽ lôi ngươi theo.
+
+Đêm ấy, lần đầu tiên kể từ ngày mất nhà, Cảnh Dương ngủ liền ba canh giờ.
+
+Sáng ra, hắn vừa rửa mặt vừa kể nốt chuyện viên ngọc và vị trưởng lão trên thuyền.
+
+Kể đến giữa chừng hắn dừng lại.
+
+— Ta đã kể ngươi nghe chuyện Bạch Cốt Y rồi à?
+
+Minh Thu đang súc miệng, chỉ tay về phía gian thuốc. Sơ Cửu đang giảng cho người thợ rèn cách phân biệt mạch thật với mạch giả.
+
+Cảnh Dương nghe một lúc, cười mình đa nghi.
+
+### 15. Người thu tiền
+
+Vừa đi lại được, người thợ rèn xin về Thủy Trấn. Y nhận ra mảnh sứ dưới gối Thiết Diện. Đỗ Kim đã đem đến xưởng của y một túi tiền bằng sứ cùng màu, nói sẽ dùng để trả nợ cho cả trấn.
+
+Cảnh Dương tìm thấy ngũ sư huynh ở kho thóc. Năm mươi hộ dân quỳ ngoài cửa xin lĩnh gạo của chính mình. Kim kê ghế giữa những bao thóc, tay gảy bàn tính vàng, bên chân là hai cái giỏ đựng đầy giày trẻ con.
+
+— Hôm ta cho mỗi người một đấu, cả trấn bảo ta tốt. Hôm nay ta đòi lại đúng một đấu, họ lại rủ nhau đến rủa. Đệ tính hộ ta, hồi ấy rốt cuộc ai mua ai?
+
+Cảnh Dương gọi tên huynh. Kim ngước lên, rạng rỡ.
+
+— Về rồi à? Đứng ngoài trông cửa cho bọn ta.
+
+Nắm đấm rơi xuống ngay sau tiếng *ta*.
+
+Kim đấm sập hai cột kho. Cảnh Dương đội xà ngang cho dân thoát ra. Minh Thu vớ lấy cây đòn gánh, đánh trượt bốn lần mới luồn được vào khe hai mảnh giáp lưng Kim.
+
+— Cái chốt bên trái! Đánh đi!
+
+Cảnh Dương buông xà đúng lúc nắm đấm vung tới. Kim bỗng túm cổ áo hắn quẳng ra ngoài, tự mình hứng lấy xà nhà đang đổ. Dưới lớp giáp nứt, một viên đá xanh lóe lên.
+
+Hắn đập vỡ nó. Kim ngã vào lòng hắn. Tay y vẫn lần túi áo, móc ra sáu gói bạc nhỏ cố nhét vào ủng hắn.
+
+Minh Thu xem vết thương, bảo mạch còn rất yếu. Có cách giữ thân thể trong quan lạnh chờ Sơ Cửu tới khám. Hắn gọi một người đánh xe lưng gù ở đầu phố. Người ấy nghe xong chỉ hỏi cần để trống mấy chỗ.
+
+— Sáu — Cảnh Dương nói. — Đưa họ về trạm của Hải Nguyệt. Dù sống dù chết cũng báo ta.
+
+Trong sổ của Kim có dòng chú thích về các khoản thưởng của Chấp Luật đường. Số ghi trên thẻ sứ dùng để tra thứ hạng người lĩnh, mỗi năm một bảng. Kim từng dạy hắn cách tính khoản ấy. Hắn đã quên vì trước giờ đều có người lĩnh hộ.
+
+Ở trang cuối, Kim ghi một món nợ ba đồng tiền cá.
+
+Người ký nhận thay là Lục Trường Phong.
+
+### 16. Mười bảy ngày
+
+Trường Phong đang tập kiếm ngoài võ đài phía tây. Tiếng kiếm lướt gió quen thuộc đến nỗi Cảnh Dương vô thức rút kiếm đi hết nửa bài còn lại.
+
+Họ dừng đúng thế thu kiếm, hai mũi chạm nhau.
+
+— Lại để ta đợi.
 
 Cảnh Dương bước tới ôm huynh. Lưỡi đoản kiếm bên tay trái Trường Phong xuyên qua vai hắn.
 
-— Ta muốn thử một lần xem đệ có chịu thua vì thương ta không.
+— Ta muốn thử xem đệ có chịu thua vì thương ta không.
 
-Trường Phong rút kiếm, lùi lại.
+Trường Phong rút kiếm lùi lại.
 
 — Xem ra có. Chẳng vui gì cả.
 
-Trận ấy kéo dài từ lúc võ đài còn bóng nắng đến khi người bán đèn dạo đi qua. Cứ một chiêu Cảnh Dương dùng hai lần, đến lần thứ ba Trường Phong sẽ dùng lại, nhanh hơn hắn một nhịp.
+Trận ấy kéo dài từ lúc võ đài còn bóng nắng đến khi người bán đèn đi qua. Một chiêu Cảnh Dương dùng hai lần, đến lần thứ ba Trường Phong sẽ dùng lại, nhanh hơn hắn một nhịp.
 
-— Ta mất ba năm lên tầng thứ tư. Đệ nhớ đệ mất bao lâu không?
+— Ta mất ba năm lên tầng thứ tư. Đệ nhớ mình mất bao lâu không?
 
 — Mười bảy ngày.
 
 — Ừ. Ta cứ sợ chỉ có mình ta nhớ.
 
-Trường Phong kể đêm cha mất, ông cụ đã cố gọi y lại sát giường để trăng trối. Y tưởng cha muốn nói điều gì hệ trọng về mẹ, về căn nhà, về đám em thơ.
+Trường Phong kể đêm cha mất, ông cụ cố gọi y lại sát giường. Y tưởng cha muốn nói điều hệ trọng về mẹ, về căn nhà, về đám em thơ.
 
 Ông bảo y học theo Lâm Cảnh Dương.
 
 — Ta từng mong đệ chết đi. Sáng hôm sau nghe tin đệ ngã xuống vực, ta chạy đi tìm đến rách cả chân. Đệ bảo ta có điên không?
 
-— Không. Hồi nhặt được đệ dưới sông, ta cũng vừa mừng vừa muốn dìm đệ xuống lần nữa. Đến giờ tóc ta còn chưa mọc lại.
+— Không. Hồi huynh kéo đệ dưới sông lên, đệ cũng vừa mừng vừa muốn dìm huynh xuống lần nữa. Đến giờ tóc đệ còn chưa mọc lại.
 
-Trường Phong bật cười. Tay trái y vẫn đâm tới.
+Trường Phong bật cười. Tay trái vẫn đâm tới.
 
-Lần này Cảnh Dương bỏ kiếm. Hắn bước vào trong vòng tay sư huynh, dùng đúng thế vật mà ngày nhỏ hai đứa học lỏm ở hội làng. Đoản kiếm quay ngược, ngập vào sườn chủ nó.
+Minh Thu dưới đài hô to.
 
-Trường Phong tựa đầu lên vai hắn.
+— Hắn học kiếm của ngươi! Ngươi bỏ kiếm đi xem nào!
 
-— Ta vừa thắng được đệ một lần chưa?
+Cảnh Dương vứt kiếm, bước vào giữa hai cánh tay huynh, dùng thế vật hồi nhỏ hai đứa học lỏm ở hội làng. Đoản kiếm quay ngược đánh trúng viên đá xanh dưới khuỷu tay. Trường Phong tựa đầu lên vai hắn.
 
-— Lúc nãy trên đài, đệ phải bỏ kiếm rồi.
+— Lần này ta thắng được đệ chưa?
+
+— Đệ phải bỏ kiếm rồi.
 
 — Phải rồi nhỉ.
 
-Sợi bạc thứ hai chui vào lòng bàn tay hắn. Hắn nhớ thêm một chuyện ở bến đò. Trường Phong đã đuổi kịp hắn, mang theo tờ đơn có ba mươi hai dấu tay đỏ. Hắn gấp tờ đơn làm tư, cất vào ủng.
+Y nhìn qua vai hắn.
 
-Đôi ủng ấy vẫn ở chân hắn.
+— Ngươi thì khác… Hồi ấy ta cầu được đứng đầu đến phát điên. Ngươi chỉ cần lệch một hạng là có thể thắng ta, vậy mà ngươi cứ…
 
-Giấy đã nhòe gần hết. Chỉ còn đọc được tên người đứng đơn cùng địa chỉ y quán của Tô Vãn ở Rừng Cổ Đại.
+Đôi mắt khép lại.
 
-### 7. Người đánh đàn dưới giếng
+Minh Thu bước lên, nhặt kiếm phủi bụi trả cho Cảnh Dương.
 
-Tô Vãn giữ cả một thôn trong giấc ngủ.
+— Hồi ấy ngươi từng đấu với nhị sư huynh à?
 
-Ba tháng trước thôn chịu dịch, mười bảy người chết. Mỗi tối, nàng đàn cho người sống được gặp lại người chết trong mơ. Ban đầu ai cũng muốn tỉnh để sáng còn đi làm. Dần dà, người ta xin nàng đàn thêm một khúc, rồi thêm một khúc nữa.
+— Hắn từng đấu với tất cả mọi người. Ngươi quên rồi sao?
 
-Lúc Cảnh Dương đến, một đứa bé đang ngồi nhai gạo sống bên cạnh mẹ. Nó không ngủ được vì điếc từ nhỏ.
+Cảnh Dương nhớ ra. Năm đầu thua hắn, Trường Phong đã đi gõ cửa từng phòng đòi tỉ thí. Có một phòng khóa trái tới bảy ngày. Y ngồi ngoài cửa đợi, trong phòng có người trèo cửa sổ ra sông câu cá.
 
-Hắn bế đứa bé xuống giếng tìm Vãn. Nàng dựng đàn trên hai đầu gối, cả mười ngón tay quấn vải trắng.
+Chiều đó về quán cũ, chủ quán bưng lên hai con cá. Một con đặt trước chiếc ghế trống của Trường Phong. Con còn lại Minh Thu ăn hết một nửa mới nhận ra đang có người nhìn.
+
+— Sao thế?
+
+— Trước nay ta chỉ được ăn cái đầu.
+
+Minh Thu gỡ một miếng má cá bỏ vào bát hắn.
+
+— Thế mà ngươi còn chịu trả tiền?
+
+### 17. Người ngồi ngoài bức họa
+
+Chủ quán nhờ họ đem cây đàn bỏ quên về y quán của Tô Vãn. Đã nửa tháng không thấy ai từ trong thôn ra mua muối.
+
+Ba tháng trước thôn chịu dịch, mười bảy người chết. Mỗi tối Vãn đàn cho người sống được gặp lại người chết trong mơ. Ban đầu ai cũng muốn tỉnh để sáng còn đi làm. Từ hôm nàng đi dự lễ hoa đăng về, khúc đàn chưa từng dứt.
+
+Một đứa nhỏ ngồi nhai gạo sống cạnh mẹ. Nó điếc từ bé.
+
+Cảnh Dương bế nó xuống giếng cạn tìm Vãn. Nàng ngồi dưới đáy, đầu ngón tay quấn vải trắng, gảy lên mấy sợi dây căng ngang miệng chum nước.
 
 — Đệ có muốn gặp bà Từ không? Bà đang gói bánh ở sân sau.
 
 Hắn suýt gật đầu.
 
-Đứa bé kéo tay áo hắn, chìa ra một nắm gạo ướt nước bọt. Nó để dành cho mẹ.
+Đứa bé kéo tay áo hắn, chìa ra nắm gạo ướt nước bọt. Nó để dành cho mẹ.
 
-Cảnh Dương đặt đứa bé vào lòng nàng, rút kiếm cắt dây đàn.
+Hắn rút kiếm cắt dây. Mặt nước vỡ ra, nuốt hắn vào một buổi chiều đầy nắng.
 
-Dây đứt quấn lấy cổ tay hắn. Trong tiếng đàn dội từ bốn mặt giếng, hắn thấy lại cả tông môn giữa ngày xuân. Hoài Sơn đang cởi giày ngoài cửa. Kim vừa mua cá về. Bà Từ bảo hắn dọn bát.
+Hoài Sơn đang cởi giày ngoài cửa. Kim mua cá về. Bà Từ bảo dọn bát. Vãn kéo hắn đi xem bức họa nàng vừa vẽ cả nhóm dưới gốc lê. Có người thứ tám ngồi trên tường, bị mép giấy cắt mất nửa mặt.
 
-Hắn phải tự tay đập tan từng khuôn mặt dưới nước mới ra được khỏi giấc mộng ấy.
+— Ta vẽ sáu bức rồi — nàng nói. — Lần nào cũng phải nối thêm giấy mới đủ chỗ cho hắn. Kỳ lạ thật, lúc dọn cơm ta bao giờ cũng nhớ thêm bát.
 
-Khi nước lặng, Vãn đã tắt thở. Hai tay nàng vẫn đỡ đứa nhỏ trên mặt nước.
+Cảnh Dương đưa tay vuốt chỗ nối. Ngón tay đụng một sợi dây tết thô nhám.
 
-Lần này sợi bạc trả về cho hắn giọng nói của chính mình.
+Có người đang kéo hắn ra khỏi giấc mộng bằng sợi dây buộc tóc.
 
-*Đơn kiện đích thân ta sẽ trình. Trước đó, cấm bất cứ ai mở cửa khoang.*
+Hắn tỉnh dậy đúng lúc Minh Thu, hai tai nhét đầy bùn, bị dây đàn kéo ngược lên miệng giếng. Hắn bật người chém vỡ đá xanh dưới chân đàn. Vãn ngã sang bên, hai tay vẫn đỡ đứa nhỏ khỏi đập đầu vào thành chum.
 
-Bên trong cây đàn vỡ có một ống trúc đựng bản đồ đường thuốc. Một khoanh mực tô quanh hang Tàng Phong. Bên cạnh là ba chữ nhỏ.
+Khi người đánh xe lưng gù đến đón, Minh Thu lấy từ trong túi nàng ra một xấp tranh. Sáu kỳ khảo hạch, sáu tờ giấy, trên mỗi tờ có ngày tháng và số người dự thi. Bức nào ở rìa cũng có một mẩu áo xám.
 
-*Đến cứu ta.*
+— Mỗi năm ngươi đều đến xem à?
 
-Chữ *cứu* thiếu một nét. Hồi còn chép phạt hộ Hành Chu, hắn đã phải sửa cái lỗi ấy cả trăm lần.
+— Ừ.
 
-### 8. Hai người sống sót
+— Sao ta chẳng nhớ?
 
-Trong hang có mùi thuốc thối và tiếng một người đang đếm.
+— Ngươi đứng trên đài. Mắt cứ nhìn người cầm kiếm. Ta có cầm kiếm bao giờ đâu.
 
-— Tám mươi ba… tám mươi tư… tám mươi…
+Hắn nói xong lại cúi đầu ngoáy bùn trong tai. Cảnh Dương phải gọi ba lần mới chịu quay sang.
 
-— Tám mươi lăm. — Cảnh Dương tiếp lời.
+### 18. Phía sau lưng
 
-Tiếng đếm ngừng bặt.
+Kỷ Liệt dựng bảy cây thương trên đèo Gió. Gã chặn mọi người mặc áo tu sĩ, bắt khai những chuyện đã làm khi không có ai trông thấy. Người khai bị xử theo tội. Người không khai bị xử thêm tội dối trá.
 
-Sau cánh cửa sắt, Hành Chu bị treo hai cổ tay vào vách. Một bên mắt sưng kín, chân trần lấm máu. Trên tường đối diện có một hàng vạch than, cứ mười vạch lại có hình một con rùa con.
+Thấy Cảnh Dương, gã dọn sẵn một chỗ quỳ.
 
-— Chúng đánh ta xong thường ngồi xem ta tự nối xương. Đứa nào đoán trúng ta mất bao nhiêu nhịp thở thì được lĩnh tiền.
+— Đêm rằm, ai bảo ta đưa người đàn bà ấy đi?
 
-Hắn nhếch môi.
+— Đệ. Bà ấy mệt, đệ nhờ huynh đưa về nghỉ.
 
-— Hôm nay ngươi làm ta đếm sai rồi.
+— Đệ có bao giờ đi theo xem bọn ta đưa ai về nghỉ chưa?
 
-Cảnh Dương chém đứt xích. Hành Chu rơi trọn vào tay hắn, nhẹ hơn hồi còn đi học. Hắn ôm chặt đến nỗi người kia phải vỗ lưng xin tha.
+Mũi thương quét gãy lan can. Cảnh Dương hụt chân rơi xuống vực. Sợi dây buộc tóc siết chặt cổ tay.
 
-Hành Chu kể vừa nghe chuông báo nguy đã chạy xuống hầm cứu thú. Một đám người bịt mặt bắt hắn, ép hắn viết lời cầu cứu lên bản đồ đường thuốc để nhử đồng môn, rồi bỏ mặc hắn đói khát trong hang.
+Minh Thu nằm sấp trên mép vực, cánh tay vừa lành ghì cả sức nặng của hắn. Sáu ngọn thương còn lại cùng lao tới. Cảnh Dương đạp vách đá bật lên, chỉ kịp gạt hai ngọn.
 
-Đêm đầu tiên, Cảnh Dương cứ chập chờn ngủ được một lát lại sờ vào mạch cổ tay Hành Chu. Đến lần thứ năm, Hành Chu tháo sợi dây buộc tóc, cột cổ tay hai người với nhau.
+Bốn ngọn kia cắm vào đá cách gáy Minh Thu mỗi bên đúng một đốt tay.
 
-— Ngủ đi. Ta đi đâu sẽ lôi ngươi theo.
+Kỷ Liệt gầm lên. Gã túm ngọn thương thứ bảy, bẻ ngược mũi thương về phía người vừa cứu Cảnh Dương. Lần này nó đi thẳng. Máu trên má Minh Thu bắn vào mặt Cảnh Dương. Hắn chém ngang cán thương, dồn lực vào viên đá nằm trong chuôi.
 
-Đấy là đêm đầu tiên sau tang lớn Cảnh Dương ngủ liền được ba canh giờ.
+Kỷ Liệt quỵ gối. Dưới lớp giáp, một sợi chỉ căng đến rung bần bật, cứa đứt cả khuy đồng trên vai.
 
-Sáng hôm sau, hắn tìm thấy chìa khóa xiềng trong đống tro ngay dưới chân người bị giam. Hành Chu bảo đám canh ngục thường ném xuống đó, đặt cược xem hắn có khều được bằng ngón chân không.
+— Một lần thôi… cho ta tự chọn lấy một lần…
 
-Cảnh Dương lượm chìa khóa cất đi. Hắn muốn có ngày tìm được đám người kia, bắt từng đứa tự thử trò ấy.
-
-Lúc ra cửa hang, Hành Chu đòi đi lối bên trái vì sợ nước. Trên nền đất khô có ba vệt phấn xiên, dấu đường năm xưa Vãn vẫn vạch mỗi khi đi hái thuốc. Đi hết dãy dấu ấy, họ gặp Kỷ Liệt ở đèo Gió.
-
-### 9. Một người chịu nghe
-
-Kỷ Liệt dựng bảy cây thương trên đèo, mỗi cây treo một bản án. Gã chặn mọi người mặc áo tu sĩ, bắt khai những chuyện ức hiếp dân lành đã từng làm. Người khai bị xử theo tội. Người không khai bị xử thêm tội dối trá.
-
-Khi thấy Cảnh Dương, gã dọn sẵn một chỗ quỳ.
-
-— Đêm rằm, ai ra lệnh bắt người đàn bà ở bến?
-
-— Ta nhờ người dìu bà ấy về nghỉ.
-
-— Ta đã bẻ gãy hai tay bà ấy. Đệ có muốn sửa lại lời khai không?
-
-Cảnh Dương đứng sững. Mũi thương quét gãy lan can đá. Hắn hụt chân rơi xuống vực, một sợi dây buộc tóc siết chặt cổ tay.
-
-Hành Chu nằm sấp trên mép vực, cánh tay bị thương ghì cả sức nặng của hắn. Phía sau, sáu ngọn thương còn lại nhất tề lao tới.
-
-Cảnh Dương đạp vách đá bật lên. Hắn chỉ kịp gạt hai ngọn.
-
-Bốn ngọn kia đã cắm sâu vào đá, cách gáy Hành Chu mỗi bên đúng một đốt tay.
-
-Kỷ Liệt chết lúc cố nhổ cây thương cuối cùng. Ngay trước khi tắt thở, gã dùng ngón tay viết lên đất chữ *tội*. Viết được nửa chừng, bàn tay bỗng tự quay ngược, cào cho bằng hết.
-
-Mảnh ký ức thứ tư hiện ra. Hắn thấy mình ngồi sau tấm rèm trúc nghe tiếng người đàn bà kêu. Một bàn tay đưa vào chiếc nghiên son. Hắn nhấc ngón cái lên khỏi mặt giấy.
-
-Tối ấy, hai người cắm trại bên đèo. Cảnh Dương phải khâu lại vết rách trên tay Hành Chu. Hắn hỏi sao bốn ngọn thương lại trượt.
+Tối ấy Cảnh Dương khâu vết rách trên tay Minh Thu. Hắn hỏi sao bốn ngọn thương cùng trượt.
 
 — Có lẽ tứ sư huynh vẫn nhận ra ta.
 
@@ -352,1012 +733,1470 @@ Tối ấy, hai người cắm trại bên đèo. Cảnh Dương phải khâu l�
 
 — Ngươi cứ tưởng mình dễ thương lắm à?
 
-Cảnh Dương bật cười, rồi cúi đầu thật thấp. Một lúc sau, hắn nói nhỏ.
+Cảnh Dương cười, rồi cúi đầu thấp xuống.
 
-— Ta sợ nhớ lại quá.
+— Ta biết thừa mấy người ấy có lẽ chết cả rồi. Thế mà lần nào thấy họ ngã ta cũng chạy đi tìm mạch. Ngươi bảo ta có buồn cười không?
 
-Hành Chu đưa tay cho hắn khâu nốt.
+Minh Thu đưa cánh tay còn lại cho hắn vịn.
 
-— Kể ta nghe chuyện lúc ngươi còn bé đi.
+— Kể chuyện khác đi. Hồi bé ngươi thích ăn gì?
 
-Cảnh Dương kể chuyện hai bát cháo. Kể hồi hắn mới lên núi, tối nào Hoài Sơn cũng để chân trần cho hắn ôm ngủ vì mùa đông tay hắn lạnh. Kể mình đã từng ước có một ngày đủ giỏi để bao nhiêu đứa trẻ đói rét trên đời cũng được cõng qua cánh cổng ấy.
+Hắn kể chuyện hai bát cháo. Kể Hoài Sơn ghét trứng, chuyện bát mì dưới rá tre. Kể cả câu nói với cái ghế trống trong bếp.
 
-Hành Chu lắng nghe rất lâu.
+— Lúc ấy ta ước có ai mắng ta lấy một tiếng. Người sống mới về muộn được. Đúng không?
 
-— Nếu mai này có đứa xin ngươi cõng nó xuống thì sao?
+Minh Thu lấy răng cắn đứt sợi chỉ.
 
-— Dễ thôi. Đường xuống đỡ mỏi chân hơn.
+— Ừ.
 
-Hành Chu cúi đầu cắn đứt sợi chỉ.
+— Đợi mọi chuyện xong, về nhà với ta nhé. Bếp hỏng mất nửa gian rồi. Ta cần người giúp lợp lại.
 
-— Ừ. Ta cũng từng nghĩ thế.
+— Tùy hôm ấy có mưa không.
 
-### 10. Cái bóng của Tiểu Mãn
+### 19. Một bữa cơm chưa tàn
 
-Đến Hắc Lâm thì gặp ba vị kiếm chủ Huyền Giang. Họ truy tìm một kẻ áo xám đã cướp mất vật tế của bổn phái. Thấy Hành Chu mặc áo xám, vị già nhất rút kiếm ngay.
+Sáng hôm sau, hai người nhận được thiệp của Tiểu Mãn. Mặt thiệp vẽ bảy cái bát.
 
-Cảnh Dương bị hai người kia vây ở bờ nam. Qua màn mưa, hắn thấy rõ kiếm quang chém Hành Chu làm đôi. Hắn liều chịu một chưởng, vượt sông chạy sang.
+Đến khúc sông giáp Hắc Lâm, họ gặp ba vị kiếm chủ Huyền Giang đang truy bắt một kẻ áo xám cướp vật tế của bổn phái. Vị già nhất vừa thấy Minh Thu đã rút kiếm.
 
-Hành Chu đang ngồi vắt nước trong giày. Vị kiếm chủ già quỳ cách đó bảy bước, hai tay run rẩy nhặt từng mảnh kiếm bỏ vào vạt áo.
+Cảnh Dương bị hai người kia vây ở bờ nam. Qua màn mưa, hắn thấy rõ kiếm quang chém bạn mình làm đôi. Hắn liều chịu một chưởng, vượt sông chạy sang.
+
+Minh Thu đang ngồi vắt nước trong giày. Lão kiếm chủ quỳ cách đó bảy bước, hai tay run rẩy nhặt từng mảnh kiếm bỏ vào vạt áo.
 
 — Lão đánh trúng bóng cây. Tiểu Mãn cứu ta.
 
-Quả thật một thanh đoản đao của nàng đang ghim trên thân cây. Song khi Cảnh Dương rút nó ra, hắn phải cậy cả một lớp nhựa cây đã khô cứng quanh lưỡi.
+Quả thật một thanh đoản đao của nàng ghim trên thân cây. Khi rút nó ra, Cảnh Dương phải cậy cả lớp nhựa đã khô quanh lưỡi. Hắn gói mẩu nhựa vào khăn.
 
-Họ tìm thấy Tiểu Mãn trong căn nhà năm xưa cả bọn từng trú mưa. Nàng đã quét dọn, kê đủ bảy đôi đũa, thắp bảy ngọn đèn. Nàng nhường Cảnh Dương chỗ sát cửa sổ.
+Tiểu Mãn đợi trong căn nhà năm xưa cả bọn trú mưa. Nàng kê bảy đôi đũa, thắp bảy ngọn đèn.
 
-— Hai người ăn trước đi. Ta đi gọi mấy huynh ấy về.
+— Tỷ có ra bờ sông cứu người hôm nay không? — Cảnh Dương hỏi.
 
-— Tiểu Mãn, các huynh ấy…
+— Ta đã cứu cả thuyền, đệ còn đòi gì nữa? Đao đâu, trả đây.
 
-— Ta biết rồi. Đệ ngồi xuống đi.
+Nàng cầm đao ghim luôn vạt áo hắn vào ghế.
 
-Nàng rút đao ghim chặt vạt áo hắn vào ghế.
+— Lần này ngồi yên. Chờ ta gọi đủ các huynh về đã.
 
-— Lần nào đệ cũng bỏ đi. Sư phụ gọi một tiếng là đi. Bọn ta đã đánh nhau với cả Chấp Luật đường để giữ đệ lại đêm ấy. Đệ vẫn đi mở trận cho lão.
+Cảnh Dương đặt tay lên tay nàng.
 
-Trong nhà bỗng hiện ra sáu cái bóng của nàng. Mỗi cái níu một người vô hình, vừa kéo vào bàn vừa khóc. Cái bóng thứ bảy quấn lấy Hành Chu. Hắn khẽ gọi tên nàng, cả bảy cùng quay đầu.
+— Sư tỷ, ngoài kia không còn ai nữa.
 
-Cảnh Dương nhìn thấy đường chỉ đỏ lóe lên giữa rừng tóc. Hắn chém vào sợi chỉ đang kéo cổ tay nàng về phía tim mình.
+— Thì ngồi chờ. Hôm nào bọn ta đi làm việc, đệ cũng ngoan ngoãn chờ ở ngoài được mà. Hôm nay ngồi trong nhà thì khó lắm sao?
+
+Sáu cái bóng từ chân nàng bò lên sáu bức vách. Mỗi cái níu một người vô hình, vừa kéo vào bàn vừa khóc. Cái bóng thứ bảy quấn lấy Minh Thu.
+
+Minh Thu khẽ gọi tên nàng. Cả bảy cùng quay đầu.
+
+— Ngươi ngồi xuống đi — nàng bảo. — Đợi ta lấy thêm bát.
+
+Trong khoảnh khắc ấy Cảnh Dương nhìn thấy sợi chỉ đỏ đang kéo cổ tay nàng về phía tim mình. Minh Thu ném sang thanh đao thứ hai. Hắn dùng hai lưỡi giao nhau cắt chỉ, Minh Thu đồng thời đập vỡ viên đá trên trâm cài tóc.
 
 Nàng quỵ xuống. Lần này hắn kịp đỡ.
 
-— Đệ gọi ta một tiếng tỷ đi.
+— Gọi ta một tiếng tỷ đi.
 
 — Lục sư tỷ.
 
 — Lại đây, ca ca.
 
-Nàng ghé tai hắn, thì thào một câu. Cảnh Dương nghe rõ từng chữ, nhưng vừa khi sợi bạc chui vào tay, hắn đã quên mất câu ấy.
+Nàng ghé tai hắn.
 
-Thứ hắn nhớ lại là vị trí một cái chốt dưới bậc thứ ba trong tổ điện.
+— Lần này… về đi cửa sau. Như hồi mình đi sửa bảng cho đệ ấy. Hai đứa một hàng, đệ còn nhớ chứ?
 
-Đêm đó Hành Chu nấu cá. Hắn vụng tới mức cạo vảy xong mới phát hiện con cá đã bị mèo tha mất. Hai người ăn cơm trắng chan nước gừng. Đến nửa đêm Cảnh Dương đau dạ dày, Hành Chu ngồi bên xoa bụng cho hắn như dỗ một đứa nhỏ.
+Rồi nàng hỏi một câu thật lạ.
 
-— Sau này ta đi đâu, ngươi đi cùng ta được không?
+— Người vừa gọi ta… có ngồi ăn với chúng ta lần nào không?
 
-— Được.
+Trên đường ra xe, hắn nhớ hồi nhỏ chép sai một danh sách, Tiểu Mãn lẻn vào thư phòng giúp hắn xếp lại thẻ. Hai thẻ một hàng, năm cũ bên trái, năm mới bên phải. Qua cửa sau, dưới bậc thứ ba có lối tắt ra biệt viện chưởng môn.
 
-— Ta chưa nói đi đâu mà.
+Người đánh xe cúi xuống buộc tấm bạt. Lưng áo gã xẹp lép khi cái bướu trượt sang một bên. Cảnh Dương chụp lấy vai gã.
 
-— Đời ngươi còn dài. Ta đợi được.
+Bên trong là một túi da đựng năm viên đá xanh nguyên vẹn.
 
-### 11. Ba chén trà
+Gã nghiêng đầu nhìn qua vai hắn.
 
-Dưới bậc thứ ba trong tổ điện có lối xuống một gian thạch thất. Cuối thạch thất là cửa dẫn ra lưng núi, nơi người ta dựng một tòa biệt viện để các đời chưởng môn bế quan.
+— Sớm mất một đoạn rồi.
 
-Sau bức màn trúc, một người đang ngồi pha trà.
+Minh Thu vừa kịp đẩy Cảnh Dương tránh khỏi luồng khói trắng. Khi gió tan, xe và người đã biến mất. Trên đất còn hai vệt bánh lún sâu dẫn thẳng về núi.
+
+### 20. Thất Kiệt khuyết hai
+
+Hải Nguyệt đón họ ở chân núi. Sáu cỗ quan tài vẫn trống.
+
+— Có ai mang người đến đâu? Ta gửi thư báo ba lần, đều nhờ cậu bé đi cùng xe đưa tận tay huynh.
+
+Cảnh Dương đi một mạch qua cửa sau tổ điện, giật chốt dưới bậc thứ ba. Đường hầm chia đôi. Nhánh đi xuống đã sập. Vệt bánh xe theo nhánh hướng lên biệt viện.
+
+Năm người đang đợi giữa sân.
+
+Kim bước ra đỡ mũi kiếm đầu tiên. Trường Phong lượn sát lưng hắn, trả nguyên chiêu kiếm thứ hai. Vãn khảy đàn, những vết nứt trên giáp Kim liền lại. Liệt giữ đường lui. Tiểu Mãn biến mất.
+
+Cảnh Dương nhắm mắt đếm đến ba rồi cúi đầu. Một đôi giày lướt qua tóc hắn.
+
+Năm ấy trên võ đài, hắn đã phải gội đầu ba lần mới sạch bùn giày của nàng.
+
+— Minh Thu! Cắt dây đàn trước!
+
+— Ngươi lo cái đầu ngươi đi!
+
+Minh Thu trượt qua hai chân Kim, dùng vỏ kiếm kê dây đàn cho chùng. Cảnh Dương đạp đầu gối Liệt, mượn đà nhảy khỏi vòng vây. Hắn vừa chạm đất thì cả năm đồng loạt đổi vị trí.
+
+Dưới nền đá sáng lên bảy vòng tròn. Hai vòng để trống.
+
+Thất Hình kiếm trận. Lúc đủ bảy người, dẫu mắt nhắm, mỗi người cũng biết sáu người kia sẽ đánh vào đâu. Khoảng trống lớn nhất trong trận nằm đúng chỗ hai người đáng lẽ phải bảo vệ nhau.
+
+Minh Thu bước vào vòng của Hoài Sơn.
+
+— Bước trái! Ta đỡ lưng ngươi!
+
+Cảnh Dương làm theo. Lần đầu tiên có người ngoài sáu huynh đệ đứng ở phía sau đúng lúc hắn cần. Hắn quét kiếm phá ba ổ đá. Minh Thu dùng gót chân hất đoản đao Tiểu Mãn khỏi tay, chuôi đao bay trúng viên đá dưới khuỷu Trường Phong. Vãn cố gảy nốt khúc đàn. Cảnh Dương đã ở cạnh nàng.
+
+Hắn đặt tay lên dây.
+
+— Hôm nay mình về đủ rồi, tỷ ạ.
+
+Hắn bóp vỡ viên đá cuối.
+
+Lần này hắn tự tháo từng ổ đá, gói riêng vào vải. Minh Thu ngồi bên lấy khăn lau mặt cho Tiểu Mãn. Nàng vẫn còn một hạt cơm dính bên khóe môi.
+
+— Sao ngươi biết vị trí của đại sư huynh? — Cảnh Dương hỏi.
+
+— Các ngươi tập ngoài sân mười mấy năm. Ta nằm trên mái, có muốn khỏi thuộc cũng khó.
+
+Sau bức màn trúc cuối sân, giọng Hoài Sơn vang lên.
 
 — Đã đến được tận đây rồi à?
 
-Cảnh Dương từng nghe giọng ấy qua cơn sốt đậu mùa, qua tiếng sấm lần đầu độ kiếp, qua tiếng ồn của hàng nghìn người gọi tên hắn lúc hắn đoạt giải đầu tiên ở hội luận kiếm.
+### 21. Sau bức màn
 
-Hắn vén màn lên.
+Cảnh Dương nghe cả tiếng chim cu gáy hai tiếng rưỡi rồi hụt hơi. Con chim ấy từng làm tổ ngay mái hiên võ đường, mỗi lần nó gáy hụt, Tiểu Mãn lại gáy nốt cho nó.
 
-Hoài Sơn gầy đi nhiều. Bên tay trái huynh đặt năm cái nắp vò rượu khắc năm cái tên. Trên khay có sẵn ba chén trà.
+Hắn lao qua sân, giật phăng màn trúc.
 
-— Ta những tưởng đệ phải mất thêm hai ngày. Chén sát ấm có pha mật, đưa cho Hành Chu. Hắn uống đắng hay đau bụng.
+Hoài Sơn ngồi trong bóng tối, hai tay buông trên tay ghế. Năm thẻ tre khắc tên năm người xếp trên bàn. Cạnh đó là ba chén trà.
 
-Cảnh Dương chợt thấy mình lại là đứa trẻ năm nào. Chỉ cần ngồi xuống đây, thế nào đại sư huynh cũng có cách.
+— Huynh ngồi đây nhìn sao? Huynh nhìn bọn đệ đánh nhau từ đầu đến cuối sao?
 
-— Huynh biết ai làm chuyện này phải không?
+Hoài Sơn cúi đầu.
 
-— Ta mở cửa cho người ấy vào.
+— Nói đi! Nếu huynh bảo đệ sai, đệ sẽ nghe! Huynh nói đi!
 
-Hoài Sơn rót trà.
+Hắn túm cổ áo kéo huynh lên.
 
-— Ta chỉ chỗ cho hắn tìm Kim. Ta bảo Trường Phong đợi đệ ở võ đài. Cũng chính tay ta chọn xem trong đám trẻ dưới bếp, đứa nào được sống.
+Có tiếng đứt chỉ rất nhỏ.
 
-— Huynh nói dối.
+Một vật nặng rơi vào khuỷu tay hắn, tuột xuống, lăn qua hai viên gạch rồi dừng bên chân ghế.
 
-— Bà Từ hỏi đệ có về ăn khuya không. Ta bảo bà cứ nấu đi.
+Trong tay hắn vẫn còn thân người cao lớn đã cõng hắn lên núi.
 
-Lúc Cảnh Dương hoàn hồn, bàn trà đã vỡ. Lưỡi kiếm của hắn nằm trong tay Hoài Sơn. Máu nhỏ qua kẽ ngón, từng giọt đen đặc.
+Cảnh Dương đứng sững. Hắn thử hạ thân người ấy ngồi lại, nhưng tay chân cứ trượt khỏi ghế. Hắn kê vai mình vào, miệng lẩm bẩm xin huynh ngồi yên một chút, cho hắn nhặt đầu về đã.
 
-— Còn nhớ bài đầu tiên ta dạy đệ không? Tay run thì bỏ kiếm. Bằng không đến lúc muốn dừng sẽ chẳng dừng được đâu.
+Minh Thu bước vào. Hắn lấy áo ngoài bọc đầu Hoài Sơn, gạt sợi tóc dính bên khóe miệng rồi trao lại cho Cảnh Dương.
 
-Hoài Sơn trả kiếm cho hắn, cầm lấy thanh trọng kiếm dựng bên vách.
+Dưới hàng chỉ khâu quanh cổ có một ổ sứ vỡ. Mảnh còn nguyên khắc hình ngọn lửa **火**. Mặt sau đã vỡ mất.
 
-Mười chiêu đầu, huynh đánh đúng bài nhập môn. Sang chiêu thứ mười một, cổ tay trái bỗng ngoặt xuống theo lối song kiếm của Trường Phong. Tiếp đến là quyền của Kim, thế hồi thương của Liệt, tiếng dây đàn rung lên trong sống kiếm. Hai mảnh thép vỡ bay vòng về sau gáy Cảnh Dương theo đúng đường song đao của Tiểu Mãn.
+Cảnh Dương lùi ra sân, lật cổ áo từng người. Dải gấm thêu tiền của Kim. Vạt giáp dựng đứng của Liệt. Chiếc khăn lụa Vãn chưa từng quàng vào mùa nóng.
 
-Hắn gọi đủ năm cái tên. Mỗi lần gọi, trọng kiếm lại chậm đi một chút.
+Sáu đường khâu.
 
-Đến khi hai người đánh vỡ vách biệt viện, dưới chân đã là con đường nghìn bậc đá. Hoài Sơn đổi thế. Mũi trọng kiếm hạ thấp, để lộ một khoảng trống bên sườn.
+Hắn chạy vào gian phòng bên cạnh, mở tung cửa tủ, chém đổ bình phong, lấy tay cào lớp vôi mới trát. Hắn cứ có cảm giác chỉ cần chậm một chút thì kẻ vừa ngồi uống chén trà thứ ba sẽ đi mất.
 
-Đó là nửa đầu của một chiêu kiếm hai người từng cùng nhau nghĩ ra. Nửa sau cần có người đứng sau lưng đỡ hộ một kiếm.
+— Ra đây!
 
-Cảnh Dương đã đứng ở chỗ ấy suốt mười chín năm.
+Từ trong tường có tiếng người thở dài.
 
-Hôm nay hắn đứng đối diện.
+— Cảnh Dương, con làm ta thất vọng quá.
 
-Kiếm xuyên ngực Hoài Sơn. Trọng kiếm tuột khỏi tay, nện lên bậc đá một tiếng nặng nề.
+### 22. Người đứng trên bảy đỉnh
 
-— Tiểu sư đệ?
+Bức tường tách đôi. Chưởng môn Thất Hình bước ra trong bộ áo đại lễ. Sau lưng ông là bảy bánh xe đồng xoay ngược nhau, giữa mỗi bánh có một sợi chỉ xuyên tường sang căn phòng Hoài Sơn ngồi.
 
-Vẻ ngơ ngác hiện lên trong mắt Hoài Sơn. Một giọt nước rơi trúng mu bàn tay Cảnh Dương. Hắn ngước lên mới biết đại sư huynh đang khóc.
+Minh Thu kéo tay áo Cảnh Dương.
 
-— Huynh đừng cử động. Đệ cõng huynh về.
+— Nhìn cổ ông ấy.
 
-Hoài Sơn đưa tay sờ lên mảng tóc thưa trên đầu hắn. Ánh mắt bỗng dừng ở một điểm phía sau vai hắn.
+Da cổ nguyên vẹn. Chưởng môn còn tự kéo rộng cổ áo cho hắn nhìn rõ.
 
-— Lần này… đừng nghe…
+— Con nghĩ thầy đứng sau chuyện này? — ông hỏi.
 
-Một tiếng *tách* rất khẽ.
+— Sáu người kia là đệ tử thầy nuôi từ nhỏ. Thầy cho con một lý do để nghĩ khác đi.
 
-Khuy cổ áo bung ra. Dưới lớp vải là một hàng chỉ đỏ khâu vòng quanh cổ. Những mũi chỉ lần lượt tuột khỏi da. Cảnh Dương cuống quýt đưa tay đỡ, nhưng đã muộn.
+— Thầy cho con rất nhiều thứ rồi. Cả đời con chỉ cần đứng ở cửa. Chuyện dễ đến thế mà con cũng làm hỏng.
 
-Đầu Hoài Sơn lăn xuống ba bậc đá, dừng lại bên thanh trọng kiếm.
+Ông rút kiếm.
 
-Một sợi bạc cuối cùng tan trong tay hắn. Trong ký ức vừa trở lại, hắn đang cầm một cuốn cấm thư lượm được dưới chân một pho tượng đổ. Trên trang sách mở rộng, một nét son khoanh tròn hình vẽ mũi kim xuyên qua đốt sống cổ.
+Hiệp đầu Cảnh Dương đỡ được mười một chiêu. Đến chiêu thứ mười hai hắn bị đánh văng qua ba bức cửa. Chưởng môn biết mọi lần hắn chớp mắt trước khi đâm, mọi khoảng hở khi hắn thu kiếm. Hắn đổi sang thế vật ở hội làng. Ông nhấc hắn lên bằng một tay.
 
-Hắn đọc được bốn chữ đầu trang. **Độc Cốt Tâm**. Chặt đầu người chết, khâu lại bằng chỉ tẩm máu người luyện thuật. Xương giữ thói quen, chỉ giữ một niệm. Chỉ cần kéo căng một nỗi niềm đủ mạnh, cái xác có thể đi lại, đánh kiếm, đem cả chuyện thời thơ ấu ra mà cười đùa với người quen.
+Minh Thu ném thẳng chén trà vào mặt ông.
 
-Hắn nhìn hai bàn tay mình. Sáu lần hắn đã tưởng chỉ cần kiếm mình chậm thêm một chút là có thể cứu được họ.
+Cảnh Dương rơi xuống, lần đầu thấy chưởng môn giận đến lạc giọng.
 
-Hành Chu quỳ xuống bên hắn, cởi áo ngoài bọc lấy đầu Hoài Sơn. Hắn làm rất cẩn thận, còn đưa ngón tay gạt sợi tóc dính bên khóe miệng người chết.
+Bảy bánh xe xoay cùng chiều. Bảy đường kiếm hợp lại, nghiền nát cả hành lang. Minh Thu kéo hắn trượt xuống chân tường. Giữa những đợt kiếm có tiếng ve đập cánh. Bảy tiếng. Tiếng cuối cùng chậm hẳn một nhịp.
 
-— Về nhà thôi, Cảnh Dương.
+— Nghe thấy chứ? — Minh Thu hỏi.
 
-### 12. Hôm sau ngày đại thù đã báo
+Cảnh Dương gật đầu. Hắn chém đứt trục bánh xe thứ bảy. Chưởng môn khựng lại, rồi đồng loạt mọi thanh kiếm chôn trong vách biệt viện bật khỏi vỏ, dựng đứng trên đầu hai người.
 
-Họ chôn sáu người dưới gốc lê. Hành Chu tìm được vò rượu thứ bảy, lấy tay áo lau sạch đất, đưa cho Cảnh Dương.
+Vạn Kiếm Triều Tông. Từ ngày khai phái chỉ ba người từng luyện thành.
 
-Hắn lắc đầu.
+Minh Thu dúi vào tay hắn một khúc gỗ.
 
-— Huynh ấy dặn phải đủ người.
-
-Ngoài cổng, Hải Nguyệt cho treo đèn trắng. Những người sống sót tin rằng kẻ mở cửa dẫn giặc vào đã đền mạng, còn tên tà tu luyện Độc Cốt Tâm hẳn đã bỏ chạy khi mất con rối cuối cùng. Họ xin Cảnh Dương chọn ngày dựng lại sơn môn.
-
-Hắn nhận chìa khóa kho, viết giấy lĩnh gỗ, còn hứa với thợ mộc sẽ tìm lại mẫu chạm cũ của hai con nghê.
-
-Đến khuya, lúc trải bản vẽ sơn môn trên bàn, hắn chợt hỏi Hành Chu.
-
-— Hôm ấy ở Tàng Phong, sao ta lại đi cửa trái nhỉ?
-
-— Ta sợ nước. Mới có mấy hôm đã quên rồi?
-
-— Ừ.
-
-Hắn cuộn bản vẽ lại. Ngồi một lúc, hắn mở ra.
-
-Hang Tàng Phong vốn là đường chở đá xây tông môn. Trên bản vẽ có cả rãnh thoát nước lẫn đường xe cút kít. Cửa bên phải đi thẳng ra quan đạo. Cửa trái vòng thêm mười tám dặm, băng qua ba khe nước, cuối đường mới tới đèo Gió.
-
-Hắn đã cõng Hành Chu lội qua cả ba khe. Mỗi lần xuống nước, người kia lại cằn nhằn hắn làm ướt giày.
-
-Cảnh Dương bật cười. Lúc đó hắn mừng quá. Giá Hành Chu bảo đi thêm một trăm tám mươi dặm, có lẽ hắn cũng cõng đi.
-
-Hắn quyết định đợi trời sáng.
-
-Gần canh ba, hắn cầm đèn một mình xuống xưởng rèn.
-
-## Phần hai · Người giữ cửa
-
-### 1. Thử lại một lần
-
-Trong xưởng còn một bộ xiềng áp giải tu sĩ cùng kiểu với bộ Cảnh Dương đã chém đứt. Hắn lôi một cánh cửa mục xuống đất, đóng móc sắt theo đúng khoảng cách hai vết hằn trên cổ tay Hành Chu rồi tự khóa mình vào.
-
-Dùng mũi chân, hắn khều chiếc chìa khóa trong tro lên. Khó thật, phải đến lần thứ năm mới được. Hắn ngậm lấy chìa, nghiêng đầu tra vào ổ.
-
-Chìa xoay trơn tru.
-
-Hai vòng sắt vẫn khép chặt.
-
-Hắn cúi xuống soi kỹ. Loại xiềng ấy có hai ổ. Chìa hắn mang về chỉ mở được tấm chắn bên ngoài để người coi ngục thay bùa trấn khí. Muốn mở vòng tay phải dùng linh lực từ phía trong, chịu cho bùa đốt vào da.
-
-Hắn thử. Một vòng chữ cháy xém hiện lên quanh cổ tay.
-
-Hắn đã rửa vết thương cho Hành Chu suốt mười ba ngày. Trên mỗi cổ tay người kia đều có **bốn** vòng chữ như thế, vòng sau đè lên vòng trước. Hôm đó hắn tưởng đám người kia dùng sắt nung hành hạ tù nhân.
-
-Hành Chu đã tự mở xiềng ít nhất bốn lần. Mỗi lần lại tự khóa vào.
-
-Điều ấy vẫn có thể giải thích được. Có người thân nằm trong tay địch, có ai dám chạy?
-
-Cảnh Dương cần biết thêm một chuyện.
-
-Hắn lên Chấp Luật đường tìm chiếc hòm đựng bảy chiếc chuông đồng. Đó là bộ chuông dùng để giám sát khảo hạch. Trên mỗi chuông có khắc một trận đồ thu tiếng từ một nơi hiểm yếu quanh núi. Kỳ khảo hạch năm nay chưa kịp kết thúc thì tông môn gặp nạn. Đám thư lại chết cả, chưa ai xóa tiếng cũ.
-
-Hắn tìm chiếc có khắc hai chữ *Tàng Phong*.
-
-Tiếng nước nhỏ. Tiếng một người ho. Tiếng chìa khóa chạm đất.
-
-Rồi giọng trẻ con trong vắt.
-
-— Ca ca, hôm nay đệ vẽ mấy con rùa?
-
-— Thêm một con. Nhớ tô đen cái mai. Hôm qua con cuối cùng ngươi vẽ giống bánh bao lắm.
-
-— Bao giờ huynh ấy tới?
-
-— Còn phải chờ huynh ấy đón tam sư tỷ về.
-
-Một lát sau có tiếng xích khép lại.
-
-Cảnh Dương nghe đi nghe lại ba lần. Đến lần thứ tư, hắn nghe ra một âm thanh rất nhỏ ở đầu đoạn. Hai tiếng gõ ngắn, một tiếng dài, rồi tiếng rít như gió lùa qua ống trúc.
-
-Mỗi sáng đi phát lệnh, chính hắn vẫn gõ như thế trước miệng ống truyền âm trong phòng mình.
-
-Hắn lần theo ống đồng dưới sàn. Một nhánh dẫn tới hang. Nhánh kia đi xuống nhà bếp.
-
-### 2. Dưới bếp nhà mình
-
-Bà Từ kê cái vại muối dưa lên một phiến đá xanh. Hồi nhỏ Cảnh Dương với Tiểu Mãn thường lăn vại sang bên tìm dế. Giờ phiến đá có thêm một lỗ khóa.
-
-Chiếc chìa nhặt trong tro vừa khít.
-
-Dưới phiến đá là một cầu thang. Cuối cầu thang có bảy căn phòng, trên cửa lần lượt khắc tên bảy cảnh giới. Trong mỗi phòng có một cái bát mẻ, một túi đậu, một cuộn chỉ đỏ và một giá gỗ phơi áo.
-
-Dưới đáy mỗi bát có khắc từ năm đến bảy vạch. Trong đống giấy nháp bên cạnh, hắn nhận ra nét chữ thiếu một nét ở chữ *cứu*. Bên dưới là hàng chục con cá thiếu đuôi, con sau giống nét tay Kim hơn con trước. Mấy mẩu phấn trắng còn dính vụn vỏ đàn.
-
-Hắn tìm được áo của Kỷ Liệt. Mặt trong cổ áo may một hàng khuy để buộc chỉ. Ở chỗ sườn trái có đính một miếng đồng nhỏ dập hình con chim.
-
-Trên bàn là mô hình đèo Gió. Bốn cây kim ghim xuống hai bên một hình nhân áo xám, mỗi bên chừa đúng một đốt tay. Cảnh Dương dịch hình nhân sang trái. Bốn mũi kim cũng dịch sang trái.
-
-Hắn nhớ cái cách người kia nằm sấp trên mép vực, đưa đúng cánh tay bị thương ra cho hắn nắm.
-
-Hắn sang phòng bên. Trên giá phơi ba bộ áo xám giống hệt nhau. Một bộ bị kiếm chém đứt ngang lưng. Phía trong vạt áo, tên chủ cũ thêu bằng chỉ xanh.
-
-*Chấp sự ngoại viện, Phùng Kính.*
-
-Phùng Kính là người dẫn đoàn lên Huyền Giang mời ba vị kiếm chủ dự lễ. Chính ông ta từng khoe với hắn rằng ba người ấy dù có hóa thành tro cũng nhận ra kiếm khí của mình.
-
-Dưới chân giá áo có một cái đầu gỗ đội tóc thật. Hắn xoay thử. Khuôn mặt Phùng Kính trong gương đồng biến thành Hành Chu. Một cái đuôi cáo nhỏ thò ra sau gương, quét bụi trên mũi hắn.
-
-— Ngứa không?
-
-Cửu Vĩ.
-
-Nó ngồi trên bàn, ngậm một nửa quả lê. Hắn nhìn vào gương. Phía sau hắn có thêm một người.
-
-— Ngươi đã ăn sáng chưa? — Hành Chu hỏi.
-
-Cảnh Dương quay lại.
-
-— Ba vị kiếm chủ chém trúng Phùng Kính?
-
-— Ừ. Ta mượn cái xác. Ông ấy chết từ đêm rằm rồi.
-
-— Ai bẻ kiếm của lão đại?
-
-— Ta. Lão chỉ chịu nói tên những đứa trẻ bị mang đi sau khi ta bẻ đến thanh thứ chín.
-
-— Còn đoản đao của Tiểu Mãn?
-
-— Nàng cắm ở đó từ mùa xuân, lúc cứu người dưới sông. Chính ngươi giữ dây cho nàng.
-
-Cảnh Dương phải vịn vào bàn. Một việc đơn giản như thế, tại sao hắn lại quên?
-
-— Sáu sợi bạc là gì?
-
-— Sáu đoạn trí nhớ của ngươi. Bạch Ly lấy ra đêm ấy. Mỗi lần ngươi chạm được vào một nút chỉ, nó trả ngươi một đoạn. Tiểu Mãn từng dặn ngươi điều này. Ta phải nhờ nó lấy lại ngay một câu.
-
-— Câu gì?
-
-— “Hắn ở sau lưng đệ.”
-
-Cảnh Dương nhìn thẳng vào mắt Hành Chu qua gương đồng. Người kia đã lấy con dao nhỏ trong tay áo ra, đang thong thả gọt lê. Quả lê trong gương còn nguyên cuống. Quả lê cạnh chân hắn đã bị gọt mất cuống từ lúc nào.
-
-Hắn hiểu ra vì sao Hoài Sơn pha ba chén trà. Vì sao lời thú tội của huynh chọn trúng bát mì trong bếp, chuyện hắn chỉ vừa kể cho một người bên đống lửa. Vì sao từng mảnh giấy, từng nét phấn đều đưa hắn đến đúng nơi cần đến, theo đúng thứ tự.
-
-— Ngươi đã ở đây suốt. Người ta cõng từ hang ra cũng là một cái xác?
-
-Hành Chu ngừng gọt.
-
-— Hôm ấy là ta. Cả đêm ngươi sờ mạch ta năm lần. Ngươi tưởng ta dám lấy người chết ra lừa ngươi lúc ấy sao?
-
-— Ta đã mừng đến thế…
-
-— Ta biết.
-
-— Ngươi cũng biết ta sẽ xuống đây?
-
-— Ta đã chờ ngươi từ canh ba. Cháo nấu lại hai lượt rồi.
-
-Cửu Vĩ nhảy khỏi bàn. Trong gương, chiếc đuôi cuối cùng quét ngang mặt đồng.
-
-Cảnh Dương vừa nhận ra từ khi xuống đây, mặt tủ đồng sau lưng cũng là một tấm gương, và người gọt lê đứng ở tận đầu kia gian hầm, thì một mũi kiếm đã xuyên qua bụng hắn từ phía sau.
-
-### 3. Chữa cho nó đi
-
-Cơn đau đến chậm. Trước hết hắn cảm thấy lạnh, sau đó ngượng một cách kỳ quặc vì mình đã làm rơi đèn ngay trước mặt người quen.
-
-Một bàn tay đỡ trán hắn, tránh cho mặt hắn đập vào cạnh bàn. Hành Chu thật đứng sát sau lưng, cằm gần chạm vai hắn.
-
-— Ngươi cứ thích nhìn vào mắt người nói chuyện. Sư phụ dạy thế à?
-
-Cảnh Dương khuỵu xuống. Người trong gương vẫn gọt lê. Mãi đến khi Hành Chu rút kiếm, lớp da mặt của người ấy mới chùng xuống, để lộ đường chỉ dưới tai Phùng Kính.
-
-Trong bóng tối có tiếng người kéo ghế.
-
-Đèn lần lượt cháy lên dọc hai bên tường. Mười người ngồi ở đó, người mặc áo phường thợ, người vận triều phục, người xắn quần còn dính bùn ruộng. Trẻ nhất là cậu bé đầu trọc đang tô đen cái mai rùa trên một mẩu giấy.
-
-Một con rồng trắng bé bằng cổ tay trườn từ xà nhà xuống. Chim đỏ đậu trên miệng vại. Dưới nền đá vọng lên nhịp thở nặng nề của Huyền Quy. Cả gian hầm vốn đã chật, bỗng có thêm những cánh, vảy, đuôi và những cặp mắt nhìn hắn từ thuở còn bé.
-
-Cảnh Dương giơ tay về phía Bạch Ly. Nó theo thói quen dụi đầu vào ngón tay hắn.
-
-— Sao… ngươi…
-
-Hành Chu cúi xuống nghe. Cảnh Dương cố lấy hơi.
-
-— Sao phải tự làm đau mình trong hang?
-
-Lần đầu tiên từ lúc bước vào căn phòng ấy, Hành Chu có vẻ lúng túng.
-
-— Hồi trước ngươi từng nói, hễ ai chịu đau thay ngươi một lần, ngươi sẽ tin người ấy cả đời. Ta muốn thử xem có đúng không.
-
-— Đúng rồi đấy.
-
-Hành Chu cười nhẹ. Hắn lấy ngón cái lau vết máu trên cằm Cảnh Dương rồi quay sang người đàn bà áo vải ngồi đầu bàn.
-
-— Chữa cho nó đi.
-
-Nàng không nhúc nhích.
-
-— Người đã hứa với ta, từ nay trong nhà này ai muốn cứu người nào thì tự mình quyết định.
-
-— Ta nhớ.
-
-— Thế thì tránh ra. Đừng để ta phải bước qua chân người.
-
-Nàng quỳ xuống, cắt áo Cảnh Dương. Trên mu bàn tay nàng có một vết bỏng tròn bằng đồng tiền, giữa vết bỏng còn lờ mờ một chữ *Lâm* viết lối triện.
-
-Hắn từng đóng con dấu ấy lên hàng nghìn tờ công văn.
-
-Xích Vũ xòe cánh. Một sợi lửa luồn qua tay người đàn bà, khép dần miệng thương. Bạch Ly áp trán vào hắn. Hắn hoảng hốt níu tay nàng.
-
-— Đừng cho nó lấy nữa.
-
-— Nghe chưa, Ly? Lần này người bệnh muốn nhớ.
-
-Con rồng con rụt cổ lại.
-
-Trong cơn mê, hắn nghe mười người cãi nhau xem nên làm gì với hắn. Có người đòi cắt gân tay. Có người bảo giao cho các nhà mất con dưới núi. Cậu bé vẽ rùa chỉ hỏi liệu có được lấy đôi ủng của hắn không.
-
-Cuối cùng Hành Chu nói.
-
-— Đem vứt nó ở bến Cỏ Lau. Để cả kiếm lẫn ủng lại. Nó sợ nhất là mở mắt ra chẳng có ai cần đến mình. Rồi nó sẽ tự tìm về.
-
-Khiêng hắn đi được một quãng, cậu bé hỏi người đàn bà.
-
-— Tỷ tỷ, người xấu cũng biết sợ à?
-
-— Có. Đỡ cao chân lên, để thế hắn đau.
-
-***
-
-Hắn tỉnh giữa một bãi lau trắng. Kiếm bên phải, ủng bên trái. Một con cua đồng đang cố bò ra khỏi bát cháo đặt gần đầu.
-
-Bát có hai nửa quả trứng. Dưới đáy giấu thêm một quả.
-
-Hắn hất bát xuống sông.
-
-Đến chiều, đói quá, hắn lội xuống mò lại.
-
-### 4. Người thứ nhất · Kẻ trộm giày
-
-Vết kiếm mất bốn mươi chín ngày mới liền. Bà lão chèo đò cho Cảnh Dương nằm nhờ dưới mui, đổi lại hắn phải ngồi tước cói đan dép. Mỗi ngày được ba đôi. Bà bán hai, còn một treo lên cây đa đầu bến.
-
-Cứ ba đêm lại mất cả ba đôi.
-
-Đêm thứ năm mươi, Cảnh Dương chăng dây câu ngang đường. Cậu bé vẽ rùa lộn nhào xuống bãi, thoắt cái đã cắt dây, đạp lên cọc buộc thuyền chạy ra sông. Nó bước trên mặt nước nhẹ như chuồn chuồn. Hắn chèo ngược dòng đón đầu, giật tung tấm lưới phơi giữa hai cột buồm.
-
-Cậu bé rơi vào lòng lưới, bực tức nhận thua.
-
-Nó tên **A Thập**, mười bốn tuổi, coi đường liên lạc của Hành Chu. Nó trộm dép cho những đứa bé mới được đưa từ dưới khoang thuyền lên. Đứa nào lên bờ cũng chân trần.
-
-— Thất Hình phát giày cho từng đứa. Ta tận tay phát.
-
-— Thúc tháo đế ra xem chưa?
-
-A Thập lôi từ túi áo ra một chiếc giày vải. Giữa hai lớp đế có một lá phù tìm dấu. Nó đặt giày xuống, đi cách mười bước. Chiếc la bàn trên thắt lưng Cảnh Dương lập tức quay mũi về phía chiếc giày.
-
-Hồi đi tìm trẻ lạc, hắn từng tự hào vì chưa để sổng một đứa nào.
-
-— Có đứa nào đi nhầm đường thật không?
-
-— Có chứ. Đệ đây. Lần đầu đệ muốn chạy về phía biển. Thúc bắt đệ, xách cổ đệ quay lại. Lần sau đệ mới biết biển ở hướng kia.
-
-Nó chỉ cho hắn xưởng đóng giày. Trước khi đi, nó vẫn xin đôi ủng.
-
-Lần này hắn đưa.
-
-### 5. Người thứ hai · Khế ước của người chết
-
-Chủ xưởng **Ninh Tú** dùng kéo đánh kiếm. Ba nhát đầu cắt đứt đai lưng, dây áo và túi tiền của hắn. Nhát thứ tư lẽ ra cắt được gân cổ tay nếu hắn không kịp xoay chuôi kiếm kẹp hai lưỡi kéo lại.
-
-— Ta muốn xem sổ lĩnh giày.
-
-— Ngươi đã xem đủ rồi. Thử đọc cái người ta viết dưới sổ xem.
-
-Nàng lấy giấy lót bàn của xưởng cũ, rắc than mịn lên. Những nét hằn do ngòi bút tì mạnh hiện ra. Hàng trên là tên đứa trẻ, hàng dưới là số bạc bên nhận phải trả. Cột cuối ghi tiền bồi hoàn nếu đứa trẻ chết dọc đường.
-
-Cảnh Dương tìm thấy A Đào. Mười hai lạng. Bên dưới có dấu tay của mẹ nó.
-
-— Bà ấy đã ký bán con?
-
-Ninh Tú đưa hắn đi gặp mẹ A Đào.
-
-Ngôi mộ đắp từ bốn năm trước. Cây táo trồng bên mộ đã qua hai mùa quả. Dưới chân bia còn hàng chữ do đích thân Cảnh Dương khắc thay đứa con trai lớn lúc ấy chưa biết viết.
-
-Hắn bẻ một quả táo bỏ túi. Dọc đường đến nha môn, hắn đổi tay cầm quả táo tới năm lần. Đến nơi, hắn mới nhận ra mình đang cố cầm sao cho khỏi in dấu ngón tay.
-
-### 6. Người thứ ba · Một vụ kiện ở Thủy Trấn
-
-**Cao Bình**, người mặc triều phục trong gian hầm, là huyện lệnh Thủy Trấn. Cảnh Dương ném tờ khế lên công đường, xin bắt toàn bộ thuyền buôn của Đông Châu.
-
-Cao Bình đồng ý, với một điều kiện. Hắn phải thắng kiện trước.
-
-Tông môn đã đổ, thương hội vẫn còn. Họ đưa tới ba mươi hai lá thư báo bình an, mỗi lá một nét chữ trẻ con, kèm ba mươi hai món tiền công gửi về quê. Dân chúng chen chật công đường. Có người xin Cảnh Dương đừng phá mất đường sống của con họ.
-
-Hắn đọc từng lá. Đến lá thứ mười chín thì xin một bát nước.
-
-Tờ giấy mỏng dần dưới nước, để lộ hình chìm của xưởng giấy Thất Hình. Hình chìm có bảy ngọn tháp. Ngọn thứ tư bị sứt mái sau vụ sét đánh tháng Hai, đám thợ nghịch ngợm khắc lại y hệt trên khuôn mới. Hắn từng phạt họ quét sân.
-
-Mười chín lá thư đề tháng Chạp năm trước đều có cái mái sứt ấy.
-
-Cao Bình đập ấn xuống lệnh phong tỏa bến. Trước khi cho giải người đi, ông đứng dậy vái Cảnh Dương một vái.
-
-— Ba lần trước ta xử cho thương hội thắng. Lần này ngươi thắng ta. Ngày mai, nếu ngươi còn muốn kiện, xin viết thêm tên ta vào đơn.
-
-Ông giao cho hắn một hòm thư thật bị giữ ở trạm dịch.
-
-Lá nào cũng có hàng chữ *đã hồi âm* do Chấp Luật đường phê. Hắn nhận ra nét bút của mình từ lá đầu tiên.
-
-### 7. Người thứ tư · Lòng thuyền
-
-Lệnh phong tỏa chỉ giữ được thuyền nổi. Đêm đến, nước dưới chân cầu vẫn dâng đều hai lần, mỗi lần kéo dài vừa đủ một tuần trà.
-
-Cảnh Dương buộc đá vào lưng lặn xuống.
-
-Dưới đáy sông có một chiếc thuyền úp ngược chạy bằng linh lực. Người lái là **La Tứ**, gã xắn quần dính bùn. Gã lật mái chèo, cuốn Cảnh Dương vào dòng xoáy. Hai người giành nhau một túi khí suốt nửa dặm sông. Sau cùng Cảnh Dương chém dây neo, dùng sức nổi của thân thuyền ép gã lên bãi.
-
-Lúc mở khoang, hắn suýt bị một đám trẻ dùng gậy đánh chết.
-
-La Tứ đang đưa chúng trốn về quê bằng chính con đường xưa kia gã chở chúng đi bán.
-
-— Hàng có linh căn đưa sang các nhà luyện đan. Đám khỏe mạnh vào mỏ. Còn đám mang dấu son hai vòng thì thuyền đi một đêm, đến sáng lại quay về Vân Đài.
-
-— Về đâu?
-
-La Tứ thò tay vào lỗ thoát nước, lôi ra một đoạn xích có đóng dấu hình bông lúa.
-
-Hầm chứa lương cứu tế bên dưới Dưỡng Tế đường.
-
-Cảnh Dương biết cái hầm ấy. Năm mười bảy tuổi, hắn từng giành giải nhất hội thiết trận nhờ nghĩ ra cách giữ cho tiếng chuột dưới hầm khỏi vọng lên làm kinh động người già ở bên trên.
-
-Hắn đã được thưởng một thanh kiếm.
-
-Thanh kiếm ấy vẫn nằm trong tay.
-
-### 8. Người thứ năm · Một canh giờ không tiếng động
-
-Muốn vào hầm phải thắng được **Bùi Nhạn**, người dựng lại những trận pháp bị phá trong đêm diệt môn. Nàng đặt một nén hương trên miệng giếng, cho hắn đúng một canh giờ tìm được mình.
-
-Dưới hầm, hắn gọi lớn đến đau cổ mà chẳng nghe nổi tiếng mình. Kiếm đập vào tường cũng câm bặt. Nửa canh giờ trôi qua, hắn cứ quay về cùng một căn phòng có bảy hàng giường đá.
-
-Đến lần thứ tư hắn mới để ý trên mỗi vách đều có những vết cào rất thấp, vừa tầm tay trẻ lên năm. Vết cào tụ lại ở một góc rồi đột ngột biến mất.
-
-Hắn nằm xuống, áp má sát nền. Qua khe giữa hai viên gạch có hơi ấm thổi ra theo nhịp thở của một người.
-
-Hắn cạy viên gạch, chạm mũi kiếm vào trán Bùi Nhạn đúng lúc nén hương tàn.
-
-Nàng gỡ bùa trên cửa. Hàng nghìn âm thanh ập vào cùng lúc. Trận pháp của hắn giữ tiếng trong đá, suốt mười năm chưa ai từng xả ra.
-
-Tiếng ho. Tiếng gọi mẹ. Tiếng đọc thuộc lòng điều thứ nhất môn quy.
-
-*Phàm trẻ nhỏ không nơi nương tựa, đều có thể lên núi.*
-
-Rồi tiếng một nữ đệ tử đọc số giường. Cứ sau bảy số là một tiếng chuông. Sau mỗi hồi chuông, phía trên đầu lại có tiếng đám đông reo hò chúc mừng một vị trưởng lão vừa phá cảnh.
-
-Bùi Nhạn đợi hắn tự bịt tai mới thu trận.
-
-— Năm ấy ta nằm giường thứ sáu. Người đọc số giường là chị ta. Ngươi muốn biết vì sao đến lượt ta chuông không kêu, đi hỏi chị ấy.
-
-### 9. Người thứ sáu · Bàn tay thầy thuốc
-
-**Bùi Chỉ** là người đã cứu mạng hắn dưới bếp.
-
-Khi hắn tìm đến, nàng đang mổ lấy mảnh thép trong phổi một đứa trẻ. Nàng dùng khuỷu tay đẩy cho hắn cái khay, bảo giữ đèn. Hắn đứng suốt hai canh giờ, đến lúc đứa bé thở đều trở lại mới rút kiếm.
-
-Nàng cầm ba cây kim dài.
-
-— Ngươi thắng, ta cho xem hồ sơ người bệnh. Ngươi thua, ngươi ở đây trực đêm cho ta một tháng.
-
-Hắn thua ngay trong nhịp thở đầu tiên. Vết thương dưới bụng co rút, hai chân mất lực. Nàng đã đặt một cây kim trong đường sẹo từ hôm cứu hắn.
-
-Hắn ở lại đủ một tháng.
-
-Đêm cuối, hắn dùng chiếc nam châm lấy mạt sắt trong mắt bệnh nhân hút cây kim khỏi sẹo, đặt nó lên mặt bàn. Bùi Chỉ sờ vào búi tóc. Hai cây kim còn lại cũng đã nằm ngay ngắn cạnh cây đầu tiên.
-
-Nàng bật cười, mở tủ thuốc.
-
-Trong tủ có hai tập hồ sơ. Một tập ghi bảy đứa trẻ mất linh căn, tắt thở trong cùng một đêm. Tập kia ghi một trưởng lão hồi phục bảy đường kinh mạch đúng đêm ấy. Những trang tiếp theo cứ thế ghép thành từng đôi.
-
-Thất Hình gọi phép hiến tế ấy là *Thất Mạch Quy Nhất*.
-
-— Ta đọc số giường để đổi lấy mạng em mình. Đến lượt nó, ta đọc số của một đứa khác. Con bé ấy tên A Tú, thích ăn mận muối. Ta nhớ rõ vì trước khi đi nó nhờ ta cất dùm hai quả.
-
-Nàng lật đến trang có tên Hoài Sơn. Hai mươi năm trước, huynh từ chối nhận bảy phần linh mạch, tự phế một nửa tu vi để cứu bảy đứa trẻ. Trong số đó có Bùi Chỉ.
-
-— Vậy sao huynh ấy còn ở lại?
-
-— Chính ngươi đã trực đêm một tháng ở đây. Ngươi đi rồi, đêm nay ai thay?
-
-Hắn ngồi lại đến sáng.
-
-### 10. Người thứ bảy · Kẻ cao hơn chưởng môn
-
-Trên đỉnh núi Huyền Giang, vị kiếm chủ già hôm nọ đang luyện kiếm bằng một cành trúc. Tên ông là **Tề Mặc**. Cảnh Dương nhận ra cái túi đựng chín thanh kiếm gãy. Đêm dưới hầm, ông đã ngồi trong bóng tối, hai chân gác lên chiếc túi ấy.
-
-— Ta tưởng ông đi bắt Hành Chu.
-
-— Ta cũng tưởng thế cho tới khi biết vật tế bị cướp là cháu ngoại mình.
-
-Tề Mặc cho hắn xem chín vết kiếm trên vách đá. Bảy vết đầu giống hệt bảy thức trấn phái Thất Hình. Vết thứ tám chém đứt đường khí nối bảy thức. Vết thứ chín mảnh như sợi tóc, luồn giữa hai thớ đá, tách một con sâu non còn sống ra khỏi kén.
-
-— Vết thứ tám, chưởng môn nhà ngươi luyện cả đời chưa thành. Ta khắc lại theo trí nhớ. Vết thứ chín mới là bút tích của Tạ Hành Chu năm mười sáu tuổi. Hắn tới đây xin ta dạy cách bóc vỏ một quả trứng mà khỏi làm đau con chim bên trong.
-
-Ông đưa cành trúc cho hắn.
-
-— Đánh gãy được cành trong tay ta, ta kể hết chuyện bờ sông.
-
-— Cành đang ở tay ta.
-
-— Thế thì giữ lấy.
-
-Tề Mặc dùng hai ngón tay đoạt lại cành trúc. Suốt bảy ngày, Cảnh Dương giành được rồi lại mất, đến ngày thứ tám mới hiểu ý. Hắn để ông đoạt cành, nhân khoảnh khắc ông phải đổi chiều vận khí mà bẻ gãy nó.
-
-— Phải. Có một sát na khi giao vật từ tay này sang tay khác, cả hai đều phải buông lỏng.
-
-Tề Mặc kể lúc chém trúng Phùng Kính, ông đã thấy một đường chỉ nối bóng dưới chân cái xác với bóng một người sống. Khi đổi thế thân, hai cái bóng nhất định phải chạm nhau. Huyền thuật của Cửu Vĩ lừa được mắt, còn Mặc Lân cần bóng thật để đưa thân xác qua.
-
-— Vậy lúc bốn ngọn thương tránh hắn trên đèo?
-
-— Hắn có thể bẻ cả bốn bằng tay. Nhưng làm thế thì ngươi còn cho hắn dựa vai xuống núi nữa không?
-
-### 11. Người thứ tám · Bữa cơm có mặt tất cả
-
-Người thứ tám gửi thiệp mời hắn ăn cơm.
-
-**Dư Hạnh** là người đàn bà bị Kỷ Liệt bẻ gãy hai tay ở bến đò. Hai cổ tay liền lệch, bà phải kẹp đũa vào giữa ngón cái và ngón trỏ. Bà ngồi đầu bàn. Dọc hai bên là hai mươi bảy người đã được Hành Chu cứu khỏi mỏ, lò đan và những chiếc thuyền đi trong lòng sông.
-
-Cảnh Dương nhận ra đứa nhỏ chạy bàn được Kim mua giày. Nhận ra anh trai A Đào. Nhận ra cả người thợ mộc vừa xin hắn lĩnh gỗ xây lại sơn môn.
-
-— Ta muốn phục dựng cái cổng. — Người thợ mộc nói. — Ta muốn người ta được trông thấy tận mắt cái then cài bên ngoài.
-
-Dư Hạnh lấy ra hai thanh đoản côn, bảo Cảnh Dương cứ đứng giữ cửa phòng ăn. Chỉ cần bà bước được ra sân thì hắn phải nghe hết lời từng người ở đây, dù mất bao nhiêu ngày.
-
-Bà đánh thấp, nhắm vào đầu gối. Hắn khép chân, đỡ ba lượt rồi gạt cả hai thanh côn khỏi tay bà. Theo thói quen, hắn xoay người, vặn hai tay đối phương ra sau lưng, ép mặt xuống bàn.
-
-Cả phòng đồng loạt lùi một bước.
-
-Một cô gái chui xuống gầm bàn. Cái bát trong tay nàng còn xoay mấy vòng trên sàn.
-
-Hắn buông tay.
-
-— Ta thua rồi. — Dư Hạnh ngồi dậy. — Ngươi đi đi.
-
-Hắn đóng cửa, đặt kiếm ngoài hiên, tự ngồi xuống chỗ gần gầm bàn nhất.
-
-Mất sáu ngày mới nghe hết.
-
-Đến ngày thứ bảy, A Đào về. Con bé đã mọc chiếc răng mới. Nó chạy qua hắn, ôm chầm lấy người áo xám đang bước vào sân, gọi một tiếng *Hành Chu ca*.
-
-Hành Chu cúi xuống cho nó trèo lên lưng. Con bé dúi hai bàn tay vào cổ áo hắn cho ấm. Hắn cõng nó ra ngoài mua bánh như thể trong phòng chẳng có ai đang muốn giết mình.
-
-— Hắn cứu được bao nhiêu người? — Cảnh Dương hỏi.
-
-— Ba trăm tám mươi mốt đứa có tên. Còn mấy đứa bé quá, chưa biết nói, bọn ta ghi theo ngày nhặt được.
-
-— Thế tại sao còn đòi giết bà Từ?
-
-Dư Hạnh đặt đũa xuống.
-
-— Chuyện đó ngươi phải hỏi người đã chứng kiến. Ta mang ơn hắn đến chết. Hắn có làm chuyện thất đức, ta cũng chẳng thể thay người chết mà tha cho hắn.
-
-### 12. Người thứ chín · Năm, sáu, bảy
-
-Người chứng kiến là **Mạnh Cửu**, đệ tử chuyên coi sổ sinh tử. Gã trốn trong nghĩa địa phía bắc, lấy tên từng người chết đặt lên mộ, đêm ngủ giữa những tấm bia chưa kịp khắc chữ.
-
-Gã sợ Cảnh Dương. Vừa thấy hắn, gã đã rung chuông gọi ba trăm xác chết đứng dậy.
-
-Cảnh Dương suýt chém vào người đầu tiên. Nhìn thấy đôi giày cỏ vá bằng dây gai của bà Từ, hắn xoay kiếm đâm vào chính cái bóng dưới chân mình. Lưỡi kiếm ghim đường chỉ dẫn xuống đất. Hắn chạy dọc theo đường chỉ, giằng chuông khỏi tay Mạnh Cửu trước khi gã kịp đổi sang cái xác khác.
-
-— Bà chết thế nào?
-
-— Chắn cửa bếp. Sau lưng bà có mười một đứa học việc. Chủ nhân bốc được bảy hạt. Bà xin lấy mạng bà đổi cho bốn đứa còn lại.
-
-— Hắn chịu không?
-
-Mạnh Cửu lắc đầu.
-
-Gã bảo Hành Chu học Độc Cốt Tâm trong cấm thất dưới Dược đường. Chính các đời chưởng môn dùng thuật ấy giữ xác những người vừa hiến tế còn cử động được đến buổi điểm danh, để gia đình đến thăm nhìn qua rèm vẫn thấy con mình đang ngồi học.
-
-Đêm rằm, sau khi đưa hết trẻ trong hầm ra, Hành Chu giết chưởng môn cùng các trưởng lão chủ tế. Đến lúc ấy gã vẫn theo hắn rất vui lòng.
-
-Rồi Hành Chu ngồi xuống bậc cửa, nhặt cái bát mẻ.
-
-— Hắn bảo ngày trước ở đây, một người sống được thì phải có bảy người chết. Hôm nay đổi luật cho vui. Mỗi cảnh giới hắn bốc từ năm đến bảy hạt, để bấy nhiêu người sống. Ta hỏi bọn học việc thì có tội gì. Hắn bảo ta cứ hỏi dưới mộ xem bọn trẻ có tội gì.
-
-— Tại sao ngươi còn theo hắn?
-
-Mạnh Cửu chỉ vào ba trăm tấm bia.
-
-— Hắn hứa mỗi tháng trả ta ba mươi cái xác để chôn. Ta còn thiếu mười bốn cái.
-
-Gã mở cuốn sổ cuối. Sáu cái tên đứng liền nhau, giờ chết sớm hơn lúc Hành Chu giết chưởng môn gần một canh. Cột ghi hung thủ bị cạo nhẵn.
-
-Ở mép giấy có một dấu son hình đầu chó.
-
-Cảnh Dương từng nghe bọn buôn người ở bến nhắc đến một con chó giữ cửa. Hễ nó còn ở đấy, có cánh cũng chẳng ai bay ra được.
-
-Hắn tháo găng tay phải. Trên chiếc nhẫn chưởng môn ban khi hắn nhận chức Chấp Luật, con nghê bằng ngọc há miệng ngậm một hạt châu.
-
-Hắn tháo hạt châu ra, úp mặt nhẫn xuống giấy.
-
-Hai cái đầu chó chồng khít lên nhau.
-
-### 13. Người thứ mười · Sư phụ
-
-Người cuối cùng ngồi dưới hầm hôm ấy đội mũ trùm, hai tay đút trong ống tay áo. Cảnh Dương chưa thấy mặt ông ta, nhưng từ lúc nhìn thấy bản in chiếc nhẫn, hắn đã biết mình phải đi đâu.
-
-Trong từ đường họ Lâm ở chân núi có một cỗ quan tài rỗng. Hắn từng quỳ trước nó ba ngày đêm hồi sư phụ qua đời.
-
-Hắn đẩy nắp quan. Một bàn tay thò lên bóp lấy cổ hắn.
-
-**Hàn Kính Đình**, nguyên đường chủ Chấp Luật, vẫn thích đánh lén học trò ngay khi vừa mở cửa.
-
-— Lại quên bài rồi, Cún.
-
-Chỉ có ông ta gọi hắn bằng cái tên ấy sau ngày Hoài Sơn đổi tên cho hắn.
-
-Ông ta đã giả chết để đem sổ giao dịch trốn sang Đông Châu. Hành Chu bắt được, giữ cho sống bằng một viên đan mỗi tháng, đổi lại ông ta phải khai cho hết tên khách mua. Người cuối cùng trong mười kẻ dưới trướng Hành Chu vẫn đeo cùm dưới áo.
-
-Hai thầy trò đánh nhau giữa những tấm bài vị. Kính Đình biết thói quen lấy vai che sườn trái của hắn, biết hắn luôn ngừng thở trước khi xuất kiếm, biết chỉ cần quát *quỳ xuống* thì đầu gối hắn sẽ khuỵu đi nửa tấc.
-
-Đến lần thứ ba nghe tiếng quát, Cảnh Dương quỳ hẳn xuống, lăn qua chân sư phụ, rút then sắt khỏi cùm đâm xuyên bàn tay đang kết ấn.
-
-Hắn thắng bằng miếng vật học lỏm ở hội làng.
-
-Kính Đình nhìn bàn tay bị ghim vào cột, thở dài.
-
-— Ta dạy ngươi bao nhiêu thứ, rốt cuộc vẫn chơi với đám ấy vui hơn.
-
-— Ai giết sáu người bọn họ?
-
-— Ngươi còn giữ cái thẻ tên Hoài Sơn làm cho chứ?
-
-Mặt sau tấm thẻ có sáu lỗ mọt nhỏ. Kính Đình bảo hắn đặt ngón cái đeo nhẫn lên đó rồi vận khí. Sáu đường sáng chạy từ những lỗ mọt lên cánh tay, hợp thành dấu ấn của người mở trận.
-
-Có một chi tiết trong ký ức thứ năm hắn chưa từng hiểu. Sau khi mở chốt dưới bậc thứ ba, hắn đã bước xuống một đoạn cầu thang. Vậy mà khi rẽ hết khúc quanh, trong tay hắn đã là cuốn cấm thư, xung quanh toàn đá vỡ. Cả một canh giờ giữa hai bước chân biến đi đâu mất?
-
-Kính Đình cười khục khục.
-
-— Ngày ngươi vào Chấp Luật đường, ta đã yểm phép vào thẻ tên của ngươi. Nó có thể giữ hộ chủ nhân một đoạn ký ức. Hôm ấy chính tay ngươi niêm nó lại. Ngươi còn xin ta đừng bao giờ chỉ ngươi cách mở.
-
-Sáu lỗ nhỏ nóng rực. Hắn đã nhớ ra mình nhặt cuốn cấm thư để tìm cách gọi người chết sống lại.
-
-Rồi hắn nhớ ra vì sao mình cần cuốn sách ấy.
-
-***
-
-Khi ấy, chiếc thuyền chở A Đào vừa cập bến ngầm dưới Dưỡng Tế đường sau một vòng giả vờ xuôi sông. Sáu người của hắn đã chiếm được cửa khoang. Kim phát hiện số cân trong sổ dùng để chia giá bán. Trường Phong lấy được đơn kiện. Vãn nghe thấy tiếng trẻ con trong đá. Liệt, sau khi biết người đàn bà mình vừa đánh gãy tay là mẹ một đứa trên thuyền, đã tự bẻ gãy tay trái trước mặt bà.
-
-Hoài Sơn đưa cả sáu xuống chặn cửa hầm.
-
-Cảnh Dương đến sau. Hắn đã đọc hết đơn trên đường đi. Đã xem ba lá thư A Đào nhờ anh trai viết hộ. Đã nhận ra tiếng người sau vách đá trước khi Vãn gỡ trận.
-
-Sư phụ truyền âm bảo nếu chuyện vỡ lở, mười ba châu sẽ kéo lên núi. Bảy nghìn người ăn cơm Thất Hình sẽ ra sao? Bệnh xá đóng cửa, ai phát thuốc? Mùa đông năm sau, lũ trẻ sẽ lên đâu xin cháo?
-
-Hoài Sơn túm lấy cổ áo hắn.
-
-— Nghe cho rõ đây. Ta với đệ đi gõ từng nhà xin gạo cũng được. Cùng lắm bán kiếm. Mẹ kiếp, ngần này người, chẳng lẽ đến nồi cháo cũng không nấu nổi hay sao?
-
-Hắn nhìn qua vai đại sư huynh. A Đào đang cố luồn bàn tay buộc dây ngũ sắc qua khe cửa.
-
-Kính Đình ra lệnh khóa trận. Trên cửa hiện lên sáu chấm sáng. Cảnh Dương biết rõ đó là sáu người đang giữ trận từ bên trong. Hắn cũng biết thu hồi linh lực lúc ấy sẽ đánh nát kinh mạch của họ.
-
-Hắn còn hỏi lại một lần.
-
-— Sư phụ bảo đảm giữ được sơn môn chứ?
-
-— Ta bảo đảm.
-
-Hắn ấn nhẫn xuống.
-
-Từ trong hầm vọng ra tiếng Tiểu Mãn gọi ca ca.
-
-Hắn giữ tay trên ấn cho đến khi cả sáu chấm sáng đều tắt.
-
-***
-
-Cảnh Dương nôn khan. Kính Đình dùng bàn tay còn lành vỗ nhè nhẹ lên lưng hắn, dịu dàng như ngày hắn lên chín ăn quá nhiều bánh nếp.
-
-— Nghe ta này. Chưởng môn ký giấy, ta chọn người, các nhà kia trả tiền. Ai cũng có việc của mình. Việc của ngươi là giữ cửa. Con chó giữ cửa mà suốt ngày nghĩ xem chủ nhà làm gì trong buồng thì còn giữ được cho ai?
-
-— Bao nhiêu lần rồi?
-
-— Ngươi tự khắc một vạch vào mặt trong nhẫn mỗi lần lĩnh thưởng. Tháo ra đếm đi.
-
-Hắn phải nhờ Kính Đình chỉ cách tháo. Suốt mười một năm hắn chưa từng tháo nó ra, kể cả lúc ngủ. Mỗi lần lĩnh thưởng, hắn chỉ việc truyền một tia kiếm khí vào mặt ngọc. Chưa bao giờ hắn muốn nhìn xem mặt trong đã chi chít đến đâu.
-
-Bốn mươi sáu vạch.
-
-Lần thứ bốn mươi bảy, hắn chưa kịp lĩnh thưởng.
-
-### 14. Đòi nợ
-
-Cảnh Dương giải Kính Đình đến công đường, đặt chiếc nhẫn và tấm thẻ tên cạnh nhau trên bàn Cao Bình. Hắn ngồi viết từ sáng tới tối. Chỗ nào không nhớ thì để trống. Chỗ nào chỉ nghe kể lại thì ghi tên người kể. Riêng đoạn hắn ấn tay xuống cửa hầm, hắn viết đi viết lại ba lần vì hai lần đầu cứ vô thức thêm vào mấy chữ *phụng mệnh ân sư*.
-
-Cao Bình cho sao mười ba bản, gửi mỗi châu một bản.
+— Mắt trận!
 
 — Còn ngươi?
 
-— Ta đi lấy mười bốn cái xác về.
+— Ta đếm đến ba.
 
-— Ngươi nghĩ làm thế là đủ à?
+Đến hai, Minh Thu đã lao ra. Muôn mũi kiếm chuyển hướng đuổi theo người áo xám. Cảnh Dương dùng khúc gỗ chèn bánh xe, chạy ngược trên dãy kiếm đang rơi, dồn cả thân mình vào một nhát chém.
 
-— Ta ngồi đây từ sáng tới giờ, chẳng nghĩ ra được việc nào là đủ cả.
+Bảy bánh đồng vỡ cùng lúc. Chưởng môn ngã xuống. Cảnh Dương đỡ lấy ông, bàn tay ép lên vết thương, vẫn làm theo điều được dạy từ ngày đầu học cứu người.
 
-Hắn chìa cổ tay.
+Ông nhìn qua vai hắn. Nỗi sợ hiện lên rõ đến mức hắn phải ngoảnh lại.
 
-Cao Bình đóng lên đó một đạo truy ấn, cho hắn ba ngày. Quá hạn, quan sai mười ba châu đều có thể lần theo dấu mà bắt. Ngày xưa Cảnh Dương từng đề nghị đóng thứ ấy vào đế giày trẻ con vì da chúng quá non, dễ để sẹo.
+— Ngươi… còn muốn gì nữa?
 
-Hắn cúi nhìn vết bỏng tròn, giữa có chữ *Lâm*.
+Minh Thu đứng cách đó bảy bước, tay chống gối thở dốc. Trên đỉnh đầu hắn, thanh kiếm cuối cùng cắm nghiêng vào xà gỗ.
 
-Hắn chợt nhớ cổ tay Bùi Chỉ. Năm xưa, nàng cũng từng là một đứa bé bị săn đuổi bằng chính đạo ấn này.
+Chưởng môn tắt thở. Những sợi chỉ dẫn qua tường hóa tro. Trong ngực áo ông có cuốn sách đề ba chữ **Độc Cốt Tâm**.
+
+Trang đầu vẽ mũi kim xuyên qua đốt sống cổ. Xương giữ thói quen. Chỉ giữ một niệm. Đá xanh dẫn lực. Ve ngọc bắt chước hơi người.
+
+Trang cuối bị xé.
+
+### 23. Ngày dựng lại sơn môn
+
+Họ chôn sáu người dưới gốc lê. Sáu cái tên Hải Nguyệt viết ngay ngắn trên sáu tấm giấy trắng. Chưởng môn được đặt trong quan đá biệt viện, chờ các chi phái đến đối chất về cuốn cấm thư.
+
+Người sống sót tin kẻ chủ mưu đã đền mạng. Bảy bánh đồng, đường chỉ, cuốn sách và chính miệng ông nói về người giữ cửa. Các trưởng bối còn sống bàn xem ai nên nhận chức chưởng môn. Tiểu sư đệ của Thất Kiệt được đề cử đầu tiên.
+
+Hắn xin một đêm.
+
+Bà con mang gỗ lên dựng lại bếp. Người thợ mộc hỏi muốn chạm con nghê giống cũ hay đổi kiểu mới. Cảnh Dương vào kho tìm bản vẽ.
+
+Đi ngang nhà ăn, hắn dừng chân. Trên vách còn mấy vạch than bà Từ kẻ đo chiều cao bọn trẻ. Dưới cùng có hai vạch sát nhau ghi *Mãn đứng thẳng* và *Mãn ăn gian*.
+
+Hắn cười được một tiếng. Rồi ngồi xuống đất khóc.
+
+Minh Thu ngồi bên đến lúc hắn tự lau mặt. Cả hai chia nhau một củ khoai nướng, chỗ cháy cắt riêng để dành cho Xích Vũ nếu nó có ngày tìm về.
+
+— Sáng mai ngươi có giúp ta lợp bếp không?
+
+— Xem trời đã.
+
+— Nếu mưa?
+
+— Thì phải lợp ngay chứ sao. Ngươi định nấu cơm dưới mưa à?
+
+Đêm ấy trong kho, Cảnh Dương tìm được bản vẽ đường chở đá. Hang Tàng Phong có hai cửa. Cửa phải ra thẳng quan đạo. Cửa trái vòng mười tám dặm qua ba khe suối và một bến đò, cuối đường dừng đúng trước kho thóc của Đỗ Kim.
+
+Hắn nhớ người sợ nước trên lưng mình đã than suốt đường về đôi giày không có thật.
+
+Lần này hắn trải bản đồ xuống sàn, lấy nghiên mực chặn bốn góc.
+
+### 24. Đổi vai
+
+Đến canh ba hắn đã vẽ xong một con đường khác, bắt đầu từ chỗ Đỗ Kim, ngược qua ba khe suối, đi cửa trái vào hang.
+
+Nếu hắn là kẻ muốn đưa một người đến kho thóc mà không để người đó sinh nghi, hắn sẽ phải làm gì?
+
+Hắn sẽ đứng ở ngã rẽ chỉ đường.
+
+Nếu người kia không tin?
+
+Hắn sẽ để người kia cõng mình.
+
+Cảnh Dương đặt bút xuống.
+
+Hắn về phòng, nhìn người nằm cuộn trong chăn, nhặt đôi giày mới mua cho Minh Thu lên. Dưới đế còn dính một ít bùn khô từ bờ Hắc Lâm.
+
+Hắn nhớ lúc mình trượt chân ngoài vực. Một bàn tay ghì chặt mình. Bốn mũi thương lướt qua người đang nằm sấp, cách cổ mỗi bên đúng một đốt ngón tay.
+
+Hắn đã mừng đến mức nào vì cả bốn mũi đều trượt.
+
+Thử đổi vai thêm một lần nữa.
+
+Nếu hắn là Kỷ Liệt, cần phóng bốn ngọn thương sát một người đang động đậy trên bờ vực mà tuyệt đối không được chạm vào người ấy, hắn có làm được không?
+
+Không.
+
+Trừ phi cả cánh tay ném thương lẫn người nằm trên vực cùng nghe một hiệu lệnh.
 
 ***
 
-Đêm ấy, hắn lên Vân Đài bằng đường chính.
+Sáng ra hắn mang chìa khóa tới lò rèn.
 
-Trước cổng có một đứa trẻ đang trèo lên lưng nghê đá. A Đào. Nó cầm hai nửa quả táo, nửa to hơn chìa về phía hắn.
+Người thợ rèn đang nướng bánh trên than. Nghe hắn hỏi có làm được một bộ xích như trong hang không, y dẫn hắn ra sau nhà. Đống sắt vụn Hải Nguyệt cho người thu về đã chất đến ngang đầu gối. Hai vòng khóa hắn chém đứt vẫn còn đấy.
 
-— Hành Chu ca bảo nếu thúc còn nhớ mẹ con thì thế nào thúc cũng ghé thăm mộ bà.
+Y luồn chìa vào. Hai nửa vòng sắt tách ra. Y lắc đầu.
 
-Hắn lấy quả táo héo trong túi ra. Con bé cắn thử một miếng, nhăn mặt.
+— Hôm ấy ta ngồi đối diện, rõ ràng thấy hắn mở được rồi. Ta tưởng hắn định cứu cả bọn. Lúc lính vào hắn lại tự bấm vào tay.
 
-— Chua quá.
+— Sao ngươi không kể?
+
+— Ta có kể. Bạn ngươi bảo lúc kéo cái lồng lên ngươi bị thương ở tai. Hắn nói để hôm sau nhắc lại.
+
+Cảnh Dương mua một cái bánh. Ăn nửa đường mới phát hiện chưa trả tiền. Hắn quay về.
+
+Lúc nhận tiền người thợ rèn hỏi nhỏ.
+
+— Hắn cũng bảo ngươi rằng ta bị điếc à?
+
+### 25. Sáu lần đứng giữa
+
+Trên đường về hắn ghé võ đường cũ. Quả lắc chuông khảo hạch đã được tháo xuống, đặt trên bệ đá. Hắn gõ bằng chuôi kiếm.
+
+Giọng đại sư huynh năm mười chín tuổi dội xuống từ xà nhà.
+
+— Đã đến được tận đây rồi à?
+
+Một con chim cu gáy hai tiếng rưỡi.
+
+— Giỏi đấy. Còn một lượt cuối. Tiểu sư đệ, đỡ huynh một kiếm!
+
+Chân trái hắn đã bước ngang nửa thước.
+
+Hắn ngồi xuống ngay bậc thềm. Hồi ấy hai đứa đã cãi nhau cả buổi xem ai phải trèo lên mái đuổi chim. Cuối cùng đứa nào cũng lười, đành để nó ở đấy đẻ một ổ trứng.
+
+Hắn ngồi nghe cho tới khi chuông phát hết tiếng cười của bọn trẻ con.
+
+Rồi đi tìm cái cửa sau Tiểu Mãn đã dặn.
+
+Dưới bậc thứ ba, ngay đầu đường hầm sang biệt viện, có một cái giá đựng sáu cuộn giấy. Góc cuộn cuối bị xé mất nửa nét móc. Bụi trên giá còn nguyên dấu năm ngón tay thon từng dính mực. Trước đây Tiểu Mãn đến tìm thứ gì ở đây?
+
+Hắn đem cả sáu cuộn về phòng ăn, trải tranh của Vãn ra bên cạnh. Ngày tháng trùng khít. Hắn tính nhẩm theo thói quen ngày trước, khi phải tìm đúng dòng giữa để gấp bảng.
+
+Chín mươi ba người. Dòng bốn mươi bảy.
+
+Tám mươi bảy người. Dòng bốn mươi bốn.
+
+Một trăm lẻ bảy người. Dòng năm mươi tư.
+
+Bảy mươi bảy người. Dòng ba mươi chín.
+
+Một trăm lẻ một người. Dòng năm mươi mốt.
+
+Cuối cùng là một trăm mười lăm.
+
+Hắn còn thiếu số năm mươi tám.
+
+Cảnh Dương đổ túi đựng mảnh sứ ra bàn, lấy ngón tay đẩy từng mảnh vào chỗ, năm cũ bên trái, năm mới bên phải. Chỗ trống duy nhất dành cho ngọn lửa dưới cổ Hoài Sơn.
+
+| Bảng năm trước | Bảng năm sau | Ghép lại |
+| --- | --- | --- |
+| 47 · 氵 | 44 · 工 | 江 |
+| 54 · 日 | 39 · 月 | 明 |
+| 51 · 禾 | 58 · 火 | 秋 |
+
+Hắn không cần mở sáu tờ giấy nữa.
+
+Năm nào cũng chính hắn viết lại ba chữ ấy, thật nhỏ, để sau này gấp giấy khỏi mất tên người ta.
+
+— Giang Minh Thu.
+
+— Ơi.
+
+Người kia ngồi ngay bên kia bàn, đang lấy móng tay cạo một vết cơm cháy dính trên đáy nồi.
+
+Cảnh Dương không biết hắn đến từ lúc nào.
+
+— Năm cuối ngươi thi thứ mấy?
+
+— Năm mươi tám.
+
+— Sau cổ đại sư huynh ta cũng là năm mươi tám?
+
+Minh Thu thò tay vào túi áo. Nửa miếng sứ rơi xuống bàn, quay tít một vòng rồi đổ nghiêng trên mặt gỗ.
+
+— Ta tưởng ngươi phải về tận hang mới đoán ra.
+
+### 26. Người thứ tám
+
+Ngoài sân có người hỏi trên mái còn thiếu mấy viên ngói. Minh Thu ngửa cổ đáp thiếu ba viên góc, dặn đừng quên mua vôi.
+
+Hắn quay lại, thấy Cảnh Dương vẫn nhìn mình.
+
+— Ngươi muốn hỏi câu nào trước?
+
+— Hôm ấy trong hang… ngươi đau thật à?
+
+Đến lượt Minh Thu ngẩn ra.
+
+— Đau chứ.
+
+— Ta cõng ngươi mười tám dặm. Ngươi tựa vào vai ta khóc.
 
 — Ừ.
 
-— Mẹ con trồng cây này đấy. Bà bảo táo chua nấu với cá mới ngon.
+— Ngươi khóc cái gì?
 
-Hắn định xin lỗi. Con bé đã nhảy xuống, chạy về phía nhà bếp có ánh lửa. Bên trong, A Thập đang ngồi thổi bếp bằng cái ống đồng từng dẫn tiếng người xuống tận hang Tàng Phong.
+Minh Thu đưa tay che miệng. Vai hắn bắt đầu run.
 
-Cảnh Dương đứng ngoài sân một lát rồi đi vòng sau núi.
+Một tiếng cười lọt qua kẽ ngón tay. Rồi hắn gục hẳn xuống bàn, cố nói mấy lần mới tròn câu.
 
-### 15. Vò thứ tám
+— Ta bảo ướt giày đến lần thứ ba… ngươi còn dỗ ta qua bến sẽ mua đôi khác!
 
-Tạ Hành Chu ngồi dưới gốc lê. Trên đùi hắn đặt một vò rượu mới, nét khắc xiêu vẹo. Bên cạnh là bảy vò cũ còn nguyên sáp niêm.
+Cảnh Dương chém ngang.
 
-— Hồi ấy ta đợi các ngươi đi hết mới dám xuống chôn. Đào trúng gốc cây, sứt mất hai cái móng.
+Cái nồi vỡ đôi. Minh Thu đã ngồi xổm trên thành cửa sổ. Mặt hắn đỏ bừng, nước mắt giàn giụa, hai bàn chân đung đưa trong đôi giày mới.
 
-Hắn lấy chân đẩy cho Cảnh Dương cái ghế thấp.
+— Đúng rồi! Lúc ấy ta còn nghĩ, lỡ ngươi cúi xuống nhìn thì sao? Ta đã chuẩn bị sẵn bảy câu. Bảy câu đấy, Cảnh Dương! Ngươi chẳng cho ta dùng lấy một câu!
 
-— Ngồi đi. Còn hai ngày rưỡi mới hết hạn.
+Hắn tung người ra sân, tiện tay rút cây sào phơi áo. Một đầu sào gõ vào chuông báo cơm, đầu kia hất mũi kiếm Cảnh Dương đi đúng nửa tấc.
 
-Cảnh Dương ngồi xuống. Hắn đã tưởng tượng cuộc gặp này hàng trăm lần suốt đường lên núi. Trong đầu hắn lúc nào cũng có tiếng gào, tiếng kiếm rời vỏ. Rốt cuộc câu đầu tiên hắn hỏi là một chuyện rất tầm thường.
+— Đỗ Kim còn nhận ra ta không?
 
-— Hôm ở Hắc Lâm, con cá có thật bị mèo tha không?
+— Có. Hắn đòi tiền.
 
-— Ta làm rơi xuống giếng. Sợ ngươi mắng.
+— Trường Phong?
 
-— Ta biết ngay. Rừng ấy làm gì có mèo.
+— Nhận ra trước cả ngươi. Hắn đã bảo ngươi về chuyện thứ hạng rồi mà.
 
-Hai người ngồi nghe gió lay cành lê. Hành Chu xé niêm vò thứ tám. Hắn uống một ngụm, nhăn nhó đưa sang. Rượu chua loét.
+— Còn đại sư huynh?
 
-— Sao ngươi không cứu họ? — Cảnh Dương hỏi.
+Nụ cười tắt đi một thoáng.
 
-— Lúc ngươi khóa trận, ta đang ở dưới đáy hầm, giữ cho trần đá khỏi sập. Bảy con nhà ta mỗi đứa chống một đường mạch. Ta buông tay thì ba mươi hai đứa chết. Ta nghĩ, trên kia có ngươi rồi.
+— Hỏng ngay lần đầu. Phí công ta nhất.
 
-Hành Chu lấy ngón tay cọ đi vệt rượu trên miệng vò.
+Cảnh Dương đâm liền mười chín kiếm. Minh Thu lùi đúng mười chín bước. Đến bước cuối, gót chân hắn đặt vào vết lõm trên bậc thềm nơi mười chín năm trước Hoài Sơn từng đặt đứa trẻ ướt sũng xuống đất.
 
-— Ta thật sự đã nghĩ, may quá, trên kia có ngươi rồi.
+— Chậm quá. Đến lượt ta nhé?
 
-Cảnh Dương đợi hắn nói tiếp.
+Hắn quẳng cây sào lên.
 
-— Lúc lên đến nơi, Hoài Sơn vẫn còn một hơi. Huynh ấy nhờ ta đưa đệ về. Ngươi biết không, đến lúc ấy huynh ấy vẫn còn gọi ngươi là đệ.
+Trong khoảnh khắc cây sào còn ở trên trời, Cảnh Dương đã lần lượt trúng chưởng của Đỗ Kim, khuỷu tay Kỷ Liệt, cước pháp Trường Phong. Hai ngón tay nhấn vào dây buộc tóc, đúng chỗ Vãn hay kéo để bắt hắn cúi đầu. Cuối cùng một bàn tay lạnh áp lên má hắn.
 
-— Nên ngươi chặt đầu huynh ấy, khâu lại, bắt huynh ấy nhận hết tội thay ta?
+— Đệ cứ giành việc khó — Minh Thu nói bằng giọng Tiểu Mãn.
+
+Cảnh Dương cắn thẳng vào tay hắn.
+
+Cây sào rơi xuống. Hắn đạp gãy, dùng nửa đầu nhọn rạch một đường qua chân mày Minh Thu.
+
+Máu chảy vào mắt.
+
+Giữa đám người vừa xuất hiện trên mái, gã có vết sẹo chẻ môi tuốt kiếm. Minh Thu giơ một ngón tay. Gã vẫn nhảy xuống.
+
+Minh Thu liếc sang.
+
+Gã đáp đất bằng hai đầu gối. Tiếng ngói xê dịch trên cả bốn mái hiên cùng im bặt. Người đang đứng trên thang cũng giữ nguyên tư thế giơ một viên ngói lên quá đầu, đến thở cũng không dám thở mạnh.
+
+Minh Thu lấy tay áo lau mắt, ngắm vết máu một lúc rồi toe toét cười.
+
+— Cái này mới. Nào, lại đây. Lần này ta nhắm mắt.
+
+Hắn nhắm thật.
+
+Cảnh Dương vừa bước lên, một lưỡi kiếm đã xuyên từ sau lưng ra trước bụng.
+
+### 27. Đến giờ rồi
+
+Cảnh Dương nhận ra sợi dây tết trên cổ tay người cầm kiếm. Suốt những đêm ở y quán, chính đôi tay ấy đã dạy hắn cách buộc tóc cho một người chỉ còn cử động được một tay.
+
+— A Cửu!
+
+Minh Thu mở choàng mắt.
+
+Ôn Sơ Cửu đỡ Cảnh Dương ngồi xuống. Nàng rút kiếm, đặt tay lên vết thương. Hắn đau đến nỗi những viên gạch dưới chân bỗng dựng đứng lên trước mặt.
+
+— Ta đã dặn là để ta chơi cơ mà!
+
+— Ta nghe rồi.
+
+— Ta còn chưa chơi đủ mà…
+
+Hắn phụng phịu, cúi xuống định đỡ Cảnh Dương dậy. Ôn Sơ Cửu đổi tay giữ miếng băng, tay kia túm lấy tai hắn kéo về phía bếp.
+
+— Chơi thế thôi. Đến giờ ăn cơm rồi. Ăn muộn lại đau dạ dày bây giờ.
+
+— Ái! Từ từ! Tai ta còn vướng tóc!
+
+Nàng dừng lại gỡ mấy sợi tóc cho hắn, rồi cầm đúng cái tai ấy kéo tiếp.
+
+Trên mái, gã mặt sẹo vẫn chưa dám đứng lên.
+
+Cảnh Dương cố giữ mắt mở. Qua khe giữa hai cánh tay, hắn thấy một vệt nắng vàng trên cổ áo Minh Thu. Người ấy đang ngoái đầu nhìn hắn.
+
+— Sáu người… ai giết?
+
+— Ta với bọn họ. Ngươi còn muốn biết ai ra tay với ai thì lần sau hỏi tiếp nhé.
+
+— Tại sao lại chừa ta?
+
+Minh Thu nghĩ một lát.
+
+— Lúc ta đếm đến tám mươi lăm, ngươi đáp hộ ta. Ta thích lắm.
+
+— Trước đấy cơ…
+
+— À. Lúc ấy ta muốn xem ngươi mất bao lâu mới tìm được ta.
+
+Hắn quay sang Ôn Sơ Cửu.
+
+— Chữa cho nó đi. Khỏe được rồi thì vứt ra đâu đấy.
+
+— Chỗ cũ à?
+
+— Ừ. Lần này nhớ kê cái gì dưới đầu. Bến Cỏ Lau nhiều đá dăm lắm.
+
+***
+
+Bữa tối hôm ấy có cá hấp gừng.
+
+Minh Thu ngồi giữa chín người khác, lặng lẽ lựa xương cho đứa bé sún răng ngồi bên cạnh. Ôn Sơ Cửu vào muộn, dúi cho hắn cái bát. Hắn xới cơm, lấy phần cháy ở đáy nồi để riêng ra đĩa.
+
+— Ngói mua đủ chưa? — nàng hỏi.
+
+— Rồi.
+
+— Vôi?
+
+Đôi đũa khựng lại.
+
+— Quên.
+
+A Đào thở dài như bà cụ non. Nó kéo tay áo lên cho khỏi chạm canh. Cái vòng ngũ sắc trên cổ tay đã nối thêm một đoạn dây gai.
+
+*Hết phần một.*
+
+
+## Phần hai · Những người ở phía trong
+
+### 28. Tiền giường
+
+Lần thứ hai tỉnh dậy ở bến Cỏ Lau, Cảnh Dương nằm trên một cái gối thêu đôi chim uyên ương.
+
+Bà lái đò bảo hắn nằm xuống. Hắn nằm xuống.
+
+— Thế còn biết nghe.
+
+Năm ngày sau hắn mới tự đi được từ giường ra cửa. Mười hai ngày mới nhấc được kiếm. Đến ngày thứ mười ba hắn tìm thấy dưới gối một tờ giấy gấp tư.
+
+*Tiền giường trả rồi. Đừng để bà ấy thu hai lần.*
+
+Chữ nhỏ xíu nằm gọn ở nếp gấp.
+
+Hắn đem tờ giấy ra hỏi bà lái đò ai đã đưa mình tới. Bà chỉ mười dấu tay đủ màu in trên mạn thuyền. Đám ấy đi chung một chuyến, đứa nào cũng tranh trả tiền. Bà bắt chúng nó nhúng tay vào sơn đánh dấu chỗ ngồi để sau này biết đứa nào làm gãy ván thì đòi.
+
+— Còn thằng mua gối?
+
+— Nó đứng trên bờ. Nó bảo cậu thích hoa mẫu đơn. Tôi hết mẫu đơn rồi.
+
+Hắn xé tờ giấy thành những mảnh nhỏ bằng móng tay.
+
+Chiều ấy Hải Nguyệt tìm đến. Từ hôm hắn mất tích, mười người lạ đã đến trạm thuốc, chia nhau lấy đi sổ sách, vật chứng, cả chuông khảo hạch. Mỗi người ký tên nhận một món. Minh Thu ngồi ăn hạt dẻ ngoài cửa.
+
+— Hắn để danh sách lại cho ta?
+
+— Hắn đốt. Ta viết hai bản, hắn lấy bản trên.
+
+Nàng đưa hắn bản lót giấy than.
+
+— Ta muốn biết em trai ta đi Đông Châu ba năm nay sao một lá thư cũng không có. Nếu ngươi còn định gặp ai cũng giết thì trả đây.
+
+Cảnh Dương đọc hết mười cái tên.
+
+— Ta đi với cô.
+
+### 29. A Thập và chuyến đò ngược nước
+
+Họ bắt được người đầu tiên nhờ một con rùa.
+
+Cứ mười cột chỉ đường dọc sông lại có một con rùa vẽ than. Đến con thứ tư, Cảnh Dương trèo lên cây, đợi thằng bé đi đôi giày đế ngược chạy qua mới nhảy xuống.
+
+A Thập quẳng túi thư cho một bóng người dưới nước. Huyền Quy ngoạm lấy, lặn mất.
+
+— Ngươi đuổi kịp ta tới cầu trước khi nó sang bờ, ta trả thư.
+
+Thằng bé giẫm lên bèo chạy như bay. Cảnh Dương đuổi được trăm bước thì bụng đau như xé. Hắn dừng lại, thọc kiếm qua dây buộc đò, mượn sức nước xoay cả con thuyền ngang sông. A Thập vừa nhảy khỏi bụi lau đã rơi vào lòng hắn.
+
+Trong túi thư có ba mươi hai tấm vé đi Đông Châu, mặt sau in dấu bến nhận hàng ở chân núi Vân Đài.
+
+Hắn lấy ngón tay lần theo đường sông trên bản đồ. Qua khúc ngoặt sau đền Hà Bá, một nhánh nước chui vào lòng núi, dẫn thẳng tới bậc đá thứ chín trăm.
+
+— A Đào rơi từ đâu xuống?
+
+— Từ tay ta. Con bé thấy ngươi, nó vùng ra. Suýt nữa cả hai đứa cùng rơi. Bạch Ly cứu ngươi, ta tóm được cái áo nó.
+
+— Trong hang cũng là ngươi vẽ rùa?
+
+— Ca ca bảo vẽ cho dễ đếm. Ta đếm hộ xem ngươi mất bao nhiêu ngày mới tìm đến. Đến hôm thứ ba hắn chê buồn, tự nghĩ trò nối tay.
+
+A Thập bỗng thôi cười.
+
+— Đến giờ A Đào vẫn nghĩ ngươi lên cứu nó. Gặp thì cứ nhận đi.
+
+— Con bé ở đâu?
+
+— Ta thua ngươi một túi thư thôi.
+
+Hắn thả nó xuống. Nó chạy đi mấy bước, ngoái lại nhìn Hải Nguyệt vẫn đang lật từng cái vé tìm tên em.
+
+— Chị tìm mấy chuyến cũ thì đi hỏi người may áo. Hồi bé em cũng được phát một bộ.
+
+### 30. Ninh Tú tháo gấu áo
+
+Tiệm may đóng cửa khi mặt trời còn trên đỉnh sào. Bên ngoài treo một cái áo trẻ con đã bạc màu.
+
+Hải Nguyệt nhận ra miếng vá tay áo. Nàng vừa chạm vào, hàng trăm sợi tơ bật khỏi khung cửi, ghìm cả hai người vào vách.
+
+Ninh Tú cầm kéo bước ra.
+
+— Lâm thiếu hiệp. Ngươi còn nhớ ta không?
+
+Hắn cố nhớ. Nàng đợi thật lâu rồi đưa kéo cắt đứt sợi tơ trước cổ Hải Nguyệt.
+
+— Lần trước ta cũng nói chừng ấy tiếng. Ngươi đã sai người bịt miệng ta.
+
+Hắn nhớ ra. Trước cổng thành, một người đàn bà tóc ngắn cố chen qua hàng lính, quan phủ đang sửa mũ để ra đón hắn. Hắn đã sợ nàng làm giật mình con ngựa của quan lớn.
+
+Ninh Tú giật khung. Cảnh Dương co chân đạp con thoi chạy ngược, đảo sợi ngang xuống dưới sợi dọc như hồi phải dệt vải phạt. Tơ chùng xuống. Hắn giữ được cổ tay cầm kéo, rồi buông ra, lùi khỏi cửa.
+
+— Bây giờ ta nghe.
+
+— Ta kể cho chị ấy. Ngươi muốn nghe thì ra ngoài hiên ngồi.
+
+Hắn ngồi ngoài hiên tới lúc hàng đèn bên kia phố lần lượt sáng lên.
+
+Năm ấy Ninh Tú hai mươi bốn tuổi, làm chủ tiệm may cùng chị dâu. Hai người về kho lấy lại số vải lính Thất Hình vừa chở đi. Đỗ Kim và Lục Trường Phong đã cưỡng hiếp họ. Kỷ Liệt giữ cửa, đánh gãy tay người hàng xóm chạy tới cứu. Khi Ninh Tú tìm được tam sư tỷ Tô Vãn, nàng được cho thuốc, áo sạch và một lá đơn để điểm chỉ.
+
+Sáng hôm sau lá đơn ấy biến thành giấy xác nhận hai người đã được Thất Kiệt cứu khỏi tay sơn tặc.
+
+— Ta giữ cả hai bản. Chị dâu ta không muốn ai biết tên. Các người có đem lên công đường cũng phải che tên chị ấy đi.
+
+Hải Nguyệt đáp lời. Một lúc sau mới đến lượt Cảnh Dương.
+
+— Được.
+
+Ninh Tú tháo gấu áo treo trước tiệm. Bên trong có dải vải ghi cân nặng, tuổi, tình trạng răng và giá tiền tính theo lượng bạc. Nàng đã mất hai năm lần theo những đứa trẻ mặc áo do chính mình may.
+
+— Em cô còn sống. Đang học đóng thuyền ở bãi Nam. Mai ta đưa cô đi.
+
+Hải Nguyệt cúi mặt xuống cái áo. Từ ngoài hiên Cảnh Dương nghe nàng hỏi một câu rất khẽ.
+
+— Nó còn thuận tay trái không?
+
+### 31. Bốn hòm bạc
+
+Hải Nguyệt ở lại bãi Nam. Cảnh Dương một mình tới Bạch Sa, đem lá đơn đã che tên đặt lên công đường.
+
+Cao Bình, viên quan năm ấy hắn từng đứng đón, đang tự tháo tấm biển trên nha môn. Thấy hắn, ông nhảy xuống, sai đóng cửa. Tám nha dịch mang khiên vây lại. Ông hứa ai giữ được hắn tới khi thuyền chở sổ rời bến sẽ được miễn đi dịch ba năm.
+
+Cảnh Dương đá văng cái trống kêu oan xuống thềm, lăn một vòng trên mặt trống, vượt qua hàng khiên. Cao Bình vừa châm đuốc đã bị hắn đóng tay áo vào cột buồm.
+
+— Ngươi định đốt sổ?
+
+— Ta định đốt dây neo. Suốt sáu năm ta chép trộm từng tờ, ngươi về giở trò cướp lại lần nữa à?
+
+Ông mở một quyển, lấy ra tờ biên nhận do chính tay Cảnh Dương viết.
+
+Bốn hòm bạc thu của cướp.
+
+Cao Bình gọi bốn lão ngư ngồi vá lưới tới. Mỗi người đọc đúng số bạc trong một hòm, cả những đồng bị cắt dở. Đó là tiền làng góp đắp đê. Đỗ Kim lấy đi khi dân phu đang dồn sức cứu ba xe lương sa lầy. Kỷ Liệt cầm thương chắn đầu đê. Trường Phong giết hai người đuổi theo.
+
+Năm sau vỡ đê, Thất Hình xuống phát cháo. Hai làng con nước cuốn sạch. Trong số bốn mươi sáu người được ghi công cứu năm trước, hai mươi chín người có tên trên bia mộ.
+
+— Bốn đứa trẻ hôm đó…
+
+— Sống ba. Chị của đứa mất đang giữ lái cho ta. Năm ấy nó ngồi cạnh ngươi ở bến, ngươi còn gấp lá dong dỗ nó nín.
+
+Cô gái trên đuôi thuyền không quay đầu.
+
+Cao Bình trải thêm sáu bản tường trình. Chữ viết khác nhau. Người lĩnh công đầu đều là Lâm Cảnh Dương. Bên dưới, quan phủ xác nhận đã tận mắt trông thấy vị thiếu hiệp ở ngoài cổng thành, ngoài bến nước, ngoài lều thuốc suốt thời gian xảy ra án.
+
+— Năm ấy chính ông ký.
+
+— Phải. Ta lấy hai trăm lượng. Sáu năm qua cứ tưởng giúp người kia lật được Thất Hình thì sẽ khỏi ra tòa.
+
+— Giờ thì sao?
+
+— Giờ hắn đem cả cái ấn quan của ta cho trẻ con chơi. Ngươi thấy ta còn trông vào hắn được không?
+
+Cảnh Dương nhổ kiếm. Hai người cùng kéo buồm lên trước khi toán lính của chi phái dưới huyện đuổi kịp.
+
+Lúc thuyền ngang qua cọc tiêu cuối cùng, cô gái giữ lái mới hỏi hắn có còn nhớ cách gấp con cá bằng lá dong.
+
+Hắn gấp cho nàng một con. Nàng đặt nó xuống sông.
+
+### 32. La Tứ chở người
+
+Ở bến nhận hàng trong núi, La Tứ đang điều khiển một đoàn xe không ngựa lao xuống dốc. Đúng cái dáng gù lưng từng cúi chào Cảnh Dương năm lần bên năm cái xác.
+
+Hắn nhảy lên xe cuối, chém rời móc nối. La Tứ ở xe đầu giậm chân, cả đoàn tách thành ba nhánh. Tiếng trẻ con khóc ré lên trong các hòm gỗ.
+
+Cảnh Dương bỏ kiếm, vịn dây cương trượt xuống gầm xe. Hắn giật cái chốt đồng dưới bụng xe đầu tiên. Toàn bộ bánh sau quay ngang, ghì đoàn xe đứng lại sát cửa hầm.
+
+La Tứ bị hất vào đống rơm. Cảnh Dương đè gối lên lưng gã, lật nắp hòm.
+
+Một đứa trẻ chớp mắt nhìn hắn. Trên trán có hai chấm son. Bên cạnh nó là mười mấy cái hòm trống.
+
+— Chuyến cuối — La Tứ thở hổn hển. — Còn ba đứa sốt cao, bọn ta giấu ở trạm cũ. Chi phái phía nam đang cho người về thu dọn. Ngươi chậm một ngày xem có còn ai ở đây cho ngươi bắt.
+
+Hai người kéo xe ra nắng. Gã lưng gù mở khoang bí mật dưới chỗ ngồi, lôi ra cuốn sổ giao hàng bọc da dầu.
+
+Một chấm son đưa vào nhà giàu làm gia nô. Hai chấm chuyển xuống lò luyện linh thạch. Ba chấm giữ lại trên núi. Cột tiền trả cho người môi giới dài bốn trang. Dòng đầu mỗi trang đều có tên La Tứ.
+
+— Ta chở đi bốn trăm mười ba đứa. Mới chở được về một trăm hai mươi. Ngươi tính giết ta thì chờ thêm ít lâu.
+
+— Còn năm người ta giao cho ngươi?
+
+— Ta thay đá, đem về biệt viện. Người ngồi bên cạnh ngươi trên xe đã viết giấy nhận đủ năm. Ngươi cúi xuống buộc dây giày cho hắn lúc hắn ký.
+
+Cảnh Dương nhớ cả nút thắt mình đã buộc. Hai vòng tai thỏ. Minh Thu bảo buộc kiểu khác hắn không tự cởi được.
+
+Đứa bé sốt gọi mẹ. Hắn đưa tay đỡ nó. Nó trông thấy nhẫn đầu nghê, sợ đến rúc đầu vào hòm.
+
+Hắn tháo nhẫn bỏ vào túi.
+
+### 33. Bùi Nhạn và căn phòng yên tĩnh
+
+Bùi Nhạn bị điếc một tai. Trong căn phòng dưới Dưỡng Tế đường, nàng quay lưng về phía cửa, dùng ngón tay gõ nhịp lên bảy bát nước.
+
+Cảnh Dương đặt chân qua ngưỡng. Sàn nhà biến thành trần. Hắn rơi thẳng vào một rừng chông, lộn người bám lấy xà ngang, vừa kịp thấy mặt nước trong bát thứ tư gợn lên trước khi căn phòng lại đảo chiều.
+
+Đến lượt thứ ba hắn nhổ chiếc đinh trên xà, búng vỡ bát thứ tư.
+
+Bùi Nhạn bị trận pháp hất khỏi ghế. Hắn chụp lấy tay nàng. Từng mảng tường giả bong xuống, để lộ những vạch móng tay ngang tầm đầu gối.
+
+Hắn nhận ra cách đặt bảy viên đá cách âm ở chân tường.
+
+Năm mười sáu tuổi, sư phụ bảo trẻ trong nhà thường giật mình vì sấm. Hắn mất ba tháng nghĩ ra cách khiến căn phòng không lọt tiếng động. Thử xong, Tiểu Mãn còn chui vào trong hét mắng cả sáu người mỗi người một câu. Ra ngoài nàng cười suốt buổi.
+
+— Trận này đảo được trong ngoài — hắn nói.
+
+— Ta biết. Bên trong nghe rõ lắm. Mỗi lần ngươi dẫn đám nhỏ trên sân tập đọc, ta đọc theo. Nhờ thế ta mới biết chữ.
+
+Nàng cúi xuống bẩy một viên gạch. Bên dưới chằng chịt những chữ khắc vụng về. *Thiên. Địa. Nhân.* Rồi đến tên từng đứa trẻ, ngày bị mang đi, bao nhiêu lần nghe tiếng cửa mở.
+
+Bùi Nhạn đặt ngón tay lên dòng cuối cùng.
+
+*Nhạn ra ngoài. Quay lại đón Út.*
+
+— Ta về muộn mất bốn năm. Ngươi giúp ta mở cửa bên kia được chứ?
+
+Hắn lần theo vách, tháo từng viên đá mình từng đánh dấu bằng một mặt trời nhỏ. Cánh cửa mở ra một cầu thang đi xuống. Hơi nóng từ lòng núi phả mùi tro cốt vào mặt.
+
+Bùi Nhạn cầm đèn đi trước. Bàn tay còn lại nàng nắm chặt vạt áo hắn.
+
+Hắn đi thật chậm.
+
+### 34. Tề Sóc giữ lò
+
+Cuối cầu thang là một cái lò lớn bằng tòa chính điện. Bảy ống đồng dẫn lên bảy đỉnh núi. Cảnh Dương từng ngồi trên đỉnh thứ ba tu luyện suốt mùa đông, thích nhất lúc hơi ấm từ dưới bồ đoàn dâng lên dọc sống lưng.
+
+Một người đeo mặt nạ bạc đang đục những cái tên trên thành lò.
+
+Bùi Nhạn gọi “Út” rồi chạy tới. Gã giơ kiếm cản đường.
+
+— Đợi ta lấy xuống. Động vào lúc này hồn phách còn sót lại sẽ tan hết.
+
+Cảnh Dương nhận ra vết sẹo ở môi dưới.
+
+— Lần này có ai ra hiệu cho ngươi dừng tay không?
+
+Tề Sóc tháo mặt nạ, ném sang một bên.
+
+— Lần này ta cũng muốn biết.
+
+Kiếm bạc đánh liền tám chiêu giống hệt hôm ở Tàng Phong. Đến chiêu thứ tám gã nhắm mắt tránh ánh phản chiếu từ mảnh sứ. Cảnh Dương đã đợi sẵn. Hắn rút đoản đao Tiểu Mãn, ghim ống tay gã vào khe hẹp giữa hai viên gạch.
+
+Mũi kiếm của hắn chạm vết sẹo. Gã cười, vết sẹo tách ra thành hai nửa trắng bệch.
+
+— Hôm đó ngươi chậm hơn bây giờ nhiều.
+
+— Hôm đó ta còn phải cứu người.
+
+Sau lưng họ, Bùi Nhạn đã trèo lên thành lò.
+
+Hai người cùng buông kiếm chạy tới đỡ nàng.
+
+***
+
+Họ mất một đêm gỡ những tấm bài vị bị nung đỏ. Mỗi tấm mang tên một đứa trẻ ba chấm son. Khi đặt vào nước, hơi nóng tan dần, thấp thoáng hiện ra bóng một đứa trẻ đang ngủ. Đến bình minh, Bùi Nhạn mới tìm được em mình.
+
+Út còn thiếu một chiếc răng cửa. Bóng nó nhỏ đến mức nàng có thể dùng hai tay che hết ánh mặt trời cho nó.
+
+— Tháng nào? — Cảnh Dương hỏi.
+
+— Mỗi năm hai lần. Rằm tháng ba và rằm tháng tám. Đổi một lứa trẻ lấy nửa năm linh khí cho bảy đỉnh. Năm nay tháng tám lò tắt sớm. Bọn ta đến kịp.
+
+Rằm tháng ba, bảy người chôn rượu. Dưới chân họ, Út đã nằm đây.
+
+— Thế còn người mẹ ở bến?
+
+— Liệt nhốt bà ấy vào kho. A Đào nghe thấy tiếng bà đập cửa, nhất quyết bắt bọn ta quay lại. Mất thêm một chuyến đò.
+
+— Ai giết Trường Phong?
+
+— Ta. Cả Đỗ Kim nữa. Ninh Tú nhận mặt, ta ra tay. Kỷ Liệt chết dưới búa La Tứ khi cố giành lại mẻ cuối. Tô Vãn giữ trận cho tới khi Nhạn đảo được nó. A Cửu cho nàng uống thuốc độc.
+
+— Tiểu Mãn?
+
+— Tự đi mở cửa thả đám nhỏ. Xong quay lại đâm chết hai người chèo thuyền để khỏi có kẻ kể chuyện ra ngoài. Minh Thu giết nàng ngay trên thuyền.
+
+Tề Sóc lấy lưỡi đục gõ xuống một hàng chữ khảm bạc bên thành lò. Bên cạnh dấu ấn Thất Hình còn có mười một dấu ấn khác.
+
+Cảnh Dương nhận ra ba thanh kiếm bắt chéo của phái Huyền Giang.
+
+### 35. Người thầy của ba kiếm chủ
+
+Ông cụ quét lá trước cổng Huyền Giang bảo hắn chờ. Hắn chờ từ sáng đến chiều, thấy ông cụ quét đi quét lại chín chiếc lá trên chín viên đá, bèn bước tới giẫm lên chiếc thứ mười vừa rụng.
+
+Cán chổi quất ngang mắt cá. Hắn bật lên, mượn cây cột cổng đổi hướng giữa không trung, dùng vỏ kiếm gõ vào cán chổi đúng chín lần. Đám lá bay ngược vào sân, chiếc cuối dính trên trán ông già.
+
+— Ta còn tưởng thằng Sóc khoác lác — ông nói. — Ngươi phá được thật.
+
+Người thứ bảy trong danh sách của Hải Nguyệt là Tề Mặc, cha của Tề Sóc, sư phụ ba vị kiếm chủ từng vây giết Minh Thu bên bờ Hắc Lâm.
+
+Ông mở cổng. Chín thanh kiếm gãy cắm thành một hàng trên sân.
+
+— Ta dạy chúng nó ba mươi năm. Chúng nó đem cháu nội ta đi làm vật tế khi ta bế quan. Đến lúc ta ra ngoài, một thằng nhóc mặc áo xám đang ngồi trên bậc này, để con bé bện tóc cho nó. Ta hỏi nó muốn gì. Nó bảo muốn học kiếm.
+
+— Mất mấy ngày?
+
+— Một buổi. Tám thanh sau là ta không phục.
+
+Ông đưa hắn xem khế ước chia linh khí giữa mười hai phái. Tên người làm chứng là Hàn Kính Đình. Chính thầy hắn đem lò đầu tiên từ Huyền Giang về Thất Hình.
+
+Vật tế bị cướp bên bờ Hắc Lâm là ba chị em đang ngồi trong sân sau học vót diều. Tề Mặc dẫn hắn tới nhìn từ xa rồi đóng cổng lại.
+
+— Ta thấy hắn bị chém làm đôi.
+
+— Ngươi thấy cái bóng của hắn.
+
+Ông huýt sáo. Mặc Lân chui ra dưới bóng chổi. Ông đặt hai quân cờ trên bậc đá. Bóng chúng nối liền nhau. Con thú lắc đầu, quân đen đổi chỗ với quân trắng.
+
+Cảnh Dương bẻ một cành cây, gạt một quân ra nắng.
+
+Lần này Mặc Lân ngoạm luôn quân trắng chạy mất.
+
+— Phải có bóng liền nhau — hắn nói.
+
+— Và phải có vật đổi lấy. Hôm ấy là một khúc gỗ. Thằng nhóc đã bẻ gãy kiếm của cả ba đứa trước lúc ngươi sang đến bờ.
+
+Cảnh Dương lấy mẩu nhựa khô trong khăn ra. Lưỡi đao Tiểu Mãn đã cắm trên cây từ mùa lũ năm trước. Một câu nói dối sơ sài đến thế. Hồi ấy hắn còn tự tìm thêm bằng cớ để tin.
+
+— Sư phụ ta chết thế nào?
+
+— Hỏi người đã giữ đèn trong phòng ông ấy đêm đó. Nàng chờ ngươi lâu rồi.
+
+### 36. Dư Hạnh xin xét lại
+
+Dư Hạnh từng đến tìm hắn bốn lần.
+
+Lần đầu ở bến thuyền, hắn mời nàng về làm đơn. Lần thứ hai, đơn thiếu dấu lý trưởng. Lần thứ ba nàng đem đến cả cái dấu, bọc trong mảnh khăn có máu của lý trưởng.
+
+Lần thứ tư chính tay hắn bẻ kiếm, phế võ công của nàng trước Dưỡng Tế đường vì tội vu cáo đồng môn.
+
+Giờ nàng ngồi sau bàn giấy trong đại điện vắng, tay phải không nhấc nổi chén trà. Trước mặt nàng là chiếc hộp đựng bảy chiếc ấn. Một chiếc còn thiếu viên ngọc đầu nghê.
+
+— Ta muốn đấu lại trận ấy. Ngươi ngồi chỗ sư phụ ngươi. Ta ngồi chỗ ta.
+
+Cảnh Dương ngồi xuống. Nàng đặt đồng hồ cát giữa hai người.
+
+— Ta làm thư lại. Ta nói tông môn bán trẻ. Ngươi hỏi đi.
+
+— Người mua là ai?
+
+— Phủ thành chủ. Đây là biên nhận.
+
+— Ai đưa đi?
+
+— La Tứ. Đây là lệnh điều xe.
+
+— Có ai trông thấy?
+
+— Mười hai người. Đây là tên, quê quán và ngày họ bị bắt đi trừ phỉ. Mười một người không về. Còn một người ngồi trước mặt ngươi.
+
+Cát chảy hết. Dư Hạnh lật đồng hồ.
+
+— Đến lượt ngươi. Năm ấy ngươi dựa vào đâu xử ta?
+
+Hắn mở tập hồ sơ. Bản cung của nàng có đủ mọi thứ hắn vừa hỏi. Trang cuối viết tám chữ bằng nét bút rất mạnh của hắn.
+
+*Đại lễ tới gần. Không được tái thẩm.*
+
+— Ta sợ các chi phái lấy cớ rút khỏi đại lễ.
+
+— Còn gì nữa?
+
+— Ta tưởng qua ngày ấy sẽ cho người tra.
+
+— Sau đại lễ thì sao?
+
+Hắn nhớ rõ buổi chiều sau đại lễ. Dư Hạnh ngồi dưới mưa chờ hắn ở chỗ rẽ về nhà ăn. Hắn đã vòng qua vườn lê vì nghe tiếng Tiểu Mãn gọi về ăn cá.
+
+— Ta thấy cô. Ta đi đường khác.
+
+Dư Hạnh lật đồng hồ thêm một lần. Bàn tay phải run lẩy bẩy. Cảnh Dương định đỡ, nàng rút về.
+
+— Hồi ta đợi ngươi, cứ nghĩ giá mà võ công ngươi kém đi một chút thì tốt. Bọn ta có thể đánh lén, có thể cướp người. Chỉ có ngươi giữ cửa thì mấy chục người cùng lên cũng vô ích.
+
+Hắn cúi đầu viết lời khai của mình. Từng trang một. Viết xong, hắn đóng ấn, đẩy qua bàn.
+
+Dư Hạnh xoay mặt trong chiếc nhẫn ra ánh đèn, bảo hắn đếm số vạch. Mười một. Nàng mở sổ lĩnh thưởng năm ấy. Bên cạnh mỗi chuyến xe chở trẻ đều có một dòng ghi phần của hắn. Vừa đủ mười một dòng.
+
+— Trận này ta thua.
+
+— Ta biết. Có điều lần trước ngươi thua, người bị bẻ tay lại là ta.
+
+***
+
+Dư Hạnh thắp ngọn đèn lưu ảnh của Chấp Luật đường.
+
+Trong quầng sáng, Hàn Kính Đình ngồi viết những tờ lệnh trống. Cảnh Dương trẻ hơn mấy tháng tự tay đóng dấu vào từng tờ. Hắn đang vội xuống núi xem hoa đăng, sư phụ bảo cứ để đó thầy điền tên sau.
+
+Dư Hạnh vặn bấc đèn đến vạch ghi đêm cuối. Trên cùng xấp lệnh chỉ còn một tờ. Minh Thu bước qua xác hai hộ vệ, lấy tờ ấy nhét vào tay Phó đường chủ đã ngừng thở.
+
+Thế là đủ giấy đi nhận khớp sứ ở chỗ Bạch Cốt Y. Cũng đủ để dụ Cảnh Dương đi tìm người đã lấy trộm chiếc nhẫn chưa từng rời tay hắn.
+
+Hàn Kính Đình ngồi trên ghế, tóc bạc rủ xuống vai.
+
+— Ngươi muốn thay ta? — ông hỏi.
+
+— Chép sổ mất mấy canh giờ một ngày?
+
+— Hai.
+
+— Thôi.
+
+Ông đánh trước. Vạn kiếm xuyên thủng cả mái điện. Minh Thu chờ đến khi lưỡi kiếm cuối cùng tới trước đồng tử mới giơ tay búng vào sống kiếm.
+
+Tất cả quay đầu.
+
+Kiếm rơi như mưa. Hàn Kính Đình gục xuống sau án thư.
+
+Ngọn đèn tắt. Cảnh Dương ngồi im rất lâu. Hắn nhớ bảy bánh xe đồng. Nhớ mình đã chém đứt trục cuối cùng và tin rằng bằng cách nào đó hai người đã thắng được thầy.
+
+— Đêm ấy còn ai giữ cửa?
+
+Dư Hạnh kéo bấc đèn lên.
+
+Trong bóng sáng lờ mờ, hắn thấy chính mình đứng chắn trước khoang thuyền. Người mẹ bị Kỷ Liệt lôi đi vẫn cố chỉ vào một dòng chữ sau tấm vé.
+
+Bến nhận hàng ở chân núi Vân Đài.
+
+Hắn đã lật mặt có chữ ấy úp xuống.
+
+Hắn nhớ. Hắn nhớ từ đầu.
+
+### 37. Mạnh Vô Thanh và bát đậu
+
+Người thứ chín đang tắm cho người chết ở bãi tha ma.
+
+Mạnh Vô Thanh treo một cái chuông nhỏ trên cổ chân mỗi thi thể, dặn Cảnh Dương vào lấy sổ sinh tử thì đi cho khéo. Động một tiếng chuông, người nhà đang ngủ ngoài lều sẽ thức.
+
+— Ta hứa đêm nay họ được ngủ yên. Ngươi làm họ thức thì mai hẵng tới.
+
+Cảnh Dương cởi giày. Qua ba dãy cáng, sợi chỉ đầu tiên quấn vào ngón chân. Hắn cúi xuống gỡ. Ba cái xác ngồi dậy. Những ngón tay đã lạnh chộp lấy cổ tay hắn.
+
+Hắn từng chém vỡ đá xanh, từng giật đứt chỉ. Bây giờ người mẹ của một trong ba người đang ngủ bên ngoài, dưới đầu còn gối chiếc áo liệm vừa khâu xong.
+
+Hắn dùng tay áo bọc những chiếc chuông lại rồi đỡ từng người nằm xuống. Vô Thanh kéo thêm chỉ. Hắn lần theo sức kéo, trở bàn tay, chậm rãi quấn từng vòng vào cổ tay mình. Đến khi Vô Thanh nhận ra, mười ngón lão đã bị buộc chặt như người chắp tay vái.
+
+Chuông vẫn im.
+
+— Ngươi học cái này ở đâu?
+
+— Hồi còn nhỏ ta hay trốn xuống núi. Bà Từ buộc chuông vào chân giường.
+
+Vô Thanh đưa mắt về cái bát mẻ trên bàn.
+
+Bên trong còn năm hạt đậu khô.
+
+***
+
+Đêm rằm, sau khi đứa trẻ cuối cùng rời núi, Giang Minh Thu bảo chia người theo cảnh giới. Hắn nhờ A Thập tìm ba cái túi, một đựng năm hạt, một sáu, một bảy. Hắn nhắm mắt chọn túi, trút vào bát, rồi bốc thăm bằng thẻ nhập môn.
+
+Bà Từ được đứng bên trái.
+
+Bốn đứa phụ bếp đứng bên phải. Đứa nhỏ nhất mới lên núi được hai hôm, chưa kịp lấy áo.
+
+Bà hỏi có thể lấy suất của bà đổi cho bốn đứa kia không.
+
+Minh Thu bảo được.
+
+— Hắn giữ lời chứ? — Cảnh Dương hỏi.
+
+— Cả bốn đứa đang ở trong lều. Đứa nhỏ nhất đòi ngủ cạnh bà tối nay. Ta phải dỗ mãi nó mới chịu ra ngoài.
+
+— Bà chết thế nào?
+
+— Hắn tự tay giết. Ta đứng cạnh. Ta đã có thể kéo bà đi.
+
+Vô Thanh tháo những vòng chỉ. Hai người ngồi bên nhau đến khi ngoài lều có tiếng trẻ nghiến răng.
+
+— Có lần ta hỏi hắn tại sao lại năm, sáu, bảy. Hắn bảo ít quá chẳng đủ người kể chuyện. Nhiều quá hắn lười nhớ mặt.
+
+Cảnh Dương nhặt một hạt đậu lên, đặt vào chỗ mẻ trên miệng bát.
+
+— Ngươi theo hắn bao lâu rồi?
+
+— Từ khi hắn tìm được xương con ta trong lò. Ta hứa giúp hắn ghép lại sáu người. Ta định hỏi con ta một câu.
+
+— Hỏi được không?
+
+Vô Thanh lắc đầu.
+
+— Ta hỏi nó có lạnh không. Nó bảo lần sau đi ngang chợ nhớ mua đường. Câu ấy nó nói lúc còn sống, hôm ta đưa nó lên núi.
+
+Lão trao hắn quyển sổ. Kẹp giữa những trang ghi tên người chết là tờ giấy bị xé khỏi cuốn Độc Cốt Tâm.
+
+*Người chết sẽ nói cả những lời ta chưa từng nghe. Đừng vì thế mà tin mình đã gọi được họ về.*
+
+### 38. Ôn Sơ Cửu thu tiền thuốc
+
+Cảnh Dương tìm thấy người cuối cùng ở căn bếp mới lợp.
+
+Ôn Sơ Cửu đặt hai quả trứng vào nồi. Trên bàn có hai thanh kiếm gỗ, một ống thuốc, một tấm thẻ nhập môn mỏng tang.
+
+— Ta thắng, ngươi uống thuốc rồi nghỉ đủ một tháng. Ngươi thắng, ta cho ngươi xem đêm đại sư huynh ngươi chết.
+
+— Cả hai đi.
+
+— Biết mặc cả rồi cơ à?
+
+Nàng đánh toàn vào những chỗ từng chữa cho hắn. Vết thương dưới bụng, vai trái, đầu gối phải. Đến khi hắn quen tay che chỗ đau, nàng xoay cán kiếm gõ vào chỗ cách vết thương một đốt ngón tay. Cả nửa người tê dại.
+
+— Lần ấy cô có thể giết ta.
+
+— Ta ăn lương để ngươi sống. Ngươi chết, ai nuôi cả nhà?
+
+— Hắn trả cô bao nhiêu?
+
+— Hai bữa cơm. Bữa sáng hắn ngủ.
+
+Hắn bật cười. Vết thương nhói lên. Nàng đâm tới đúng lúc ấy. Hắn buông kiếm, lấy thành bàn làm điểm tựa nhấc cả hai chân, quặp lấy cánh tay nàng. Kiếm gỗ văng vào bếp.
+
+Nước sôi trào. Ôn Sơ Cửu vội vớt trứng, dội một gáo nước lạnh.
+
+— Đại sư huynh ngươi thích lòng đào. Đun quá một khắc là hắn đem đổi cho người khác. Hôm nào không đổi được thì chạy sang chỗ ta nhờ luộc lại quả mới.
+
+Nàng bóc một quả đặt trước tấm thẻ gỗ đề tên Lâm Cảnh Dương. Hắn nhận ra nét khắc xiêu vẹo của Hoài Sơn. Thẻ cũ hắn đánh mất từ hồi thay áo đệ tử thân truyền.
+
+— Huynh ấy giữ à?
+
+— Ừ. May trong lần áo phía ngực trái. Ta mất một cây kim vì nó.
+
+Nàng huýt sáo. Bạch Ly từ trên xà nhà thả mình xuống, cuộn tròn trong lòng hắn.
+
+— Ta đứng đấy từ đầu tới cuối. Ngươi mượn mắt ta mà xem.
+
+***
+
+Hoài Sơn đứng giữa cầu treo, kiếm chống xuống ván. Sau lưng là một đoàn xe tù. Trước mặt là Minh Thu đi chân đất, tay bưng cái vại muối dưa.
+
+— Cho ta đem người đi — Minh Thu nói.
+
+— Được. Để sổ lại.
+
+— Sổ ghi tên người mua. Không đem theo thì ta đến nhà ai đòi người?
+
+— Cho ta xé một trang.
+
+Hoài Sơn lật đến trang có dấu đầu nghê.
+
+— Nó không biết dưới đó có gì. Các ngươi muốn treo đầu ta trước cổng cũng được. Chừa nó ra.
+
+— Ừ. Ta chừa nó lâu rồi.
+
+— Vậy đưa sổ đây.
+
+— Không.
+
+Hoài Sơn đâm liền ba kiếm. Kiếm thứ nhất chặt đứt dây cầu, kiếm thứ hai mượn sức cầu nghiêng đẩy đoàn xe trượt sang bờ an toàn. Kiếm thứ ba đã kề cổ Minh Thu.
+
+Thôn Thiên hắt hơi.
+
+Đèn tắt. Linh lực trên cầu tiêu tán. Hoài Sơn bỏ luôn thanh kiếm nặng, rút con dao róc trái cây bên hông, chém trúng mu bàn tay đang ôm vại.
+
+Minh Thu nhìn máu trên tay, kinh ngạc đến nỗi suýt đánh rơi cả vại lẫn con thú.
+
+— Thảo nào nó thích ngươi nhất.
+
+Hắn đặt cái vại xuống. Lúc đứng thẳng dậy, con dao đã ở trong tay hắn.
+
+Hoài Sơn ngã xuống cầu.
+
+***
+
+Cảnh sau ở một căn hầm. Tiếng kim gãy. Ôn Sơ Cửu chửi thề rất nhỏ. Trên bàn gỗ, Hoài Sơn mở mắt.
+
+Minh Thu đặt trước mặt huynh một hình nhân khoác áo Cảnh Dương. Cửu Vĩ thổi qua nó một hơi. Hình nhân nhăn mặt cười, cúi xuống xắn ống quần theo đúng kiểu tiểu sư đệ sắp lội ruộng bắt cá.
+
+— Giết nó.
+
+Hoài Sơn đứng dậy, cầm kiếm.
+
+Hình nhân gọi “huynh”.
+
+Thanh kiếm trở ngược, xuyên qua vai Minh Thu, đóng hắn vào cột.
+
+Ôn Sơ Cửu lao tới. Bàn tay Minh Thu giơ lên ngăn nàng. Hắn cười đến sặc, một tay giữ mũi kiếm, tay kia ghi lia lịa vào quyển sổ kê trên đầu gối.
+
+Đến lần thứ bảy, sợi chỉ giữ cái đầu trên cổ Hoài Sơn đứt gần hết. Hình nhân vẫn đứng đấy, hai ống quần xắn cao thấp khác nhau.
+
+— Thôi — Minh Thu bảo. — Để hắn ngồi. Kiếm cho ta cái ghế đẹp một chút.
+
+***
+
+Bạch Ly tỉnh giấc trước. Nó dùng lưỡi liếm nước mắt trên tay Cảnh Dương.
+
+— Năm người sau, hắn chọn mỗi người một ý niệm đủ mạnh, nuôi nó đến khi lấn hết những ý muốn khác. Tham tiền, đố kỵ, muốn người ta yêu mình, giận dữ, sợ phải chia lìa. Vậy mà lúc sắp hỏng, người nào cũng tìm cách giúp ngươi. Hắn ngồi sửa đến phát cáu.
+
+— Còn thầy?
+
+— Luồn chỉ dưới chân tóc, dùng bảy ổ ve thay nhau giữ từng phần. Chưa tháo cái nào ra khỏi xác cả. Ngươi có thể tự về mở quan tài xem.
+
+— Những câu thầy nói với ta…
+
+— Có câu của lão. Có câu Minh Thu nói qua sợi chỉ. Ta không phân biệt nổi. Chắc cả đời ngươi cũng thế.
+
+Cảnh Dương ngồi bóc nốt quả trứng còn lại. Lòng đỏ sóng sánh chảy trên ngón tay.
+
+— Khi nào hắn biết chuyện ở dưới núi?
+
+— Năm mười sáu hắn hỏi sao bếp phát một trăm bát cơm mà đêm về chỉ rửa tám mươi hai cái. Năm mười bảy hắn tìm được đường sông. Năm mười chín hắn biết cả tên người đúc lò lẫn giá một cái răng sữa. Khi ấy gặp thầy ngươi, hắn còn phải trốn.
+
+Trong những năm kế tiếp, ban ngày Minh Thu ngủ trên mái võ đường. Đêm hắn theo Thanh Loan băng qua mười hai ngọn núi, tìm người giỏi nhất từng nơi để học. Có người chịu dạy. Có người sáng mở cửa thấy cả vách đá đối diện chép đầy chỗ sai trong kiếm phổ bí truyền của mình, tức quá đuổi theo đánh hắn mấy trăm dặm.
+
+— Hắn thích loại thứ hai hơn. Học nhanh, đỡ tốn tiền.
+
+— Còn cô?
+
+— Ta là người bảo hắn mười tám cái bát thiếu vì trẻ đi học nghề. Hắn dắt ta đi xem. Từ hôm ấy ta theo hắn.
+
+— Cô có thể kéo tai hắn giữa bao nhiêu người. Hôm bà Từ chết, sao cô không kéo hắn đi?
+
+Ôn Sơ Cửu lấy tăm khều một mẩu vỏ trứng trong bát. Nàng khều trượt hai lần.
+
+— Ta ở bến cứu ngươi. Về đến nơi, ta hỏi hắn có muốn nghe ta mắng không. Hắn bảo hôm nay thôi. Ta cũng thôi thật.
+
+Nàng đặt tăm xuống.
+
+— Hồi nhỏ ta kéo tai nó về ăn cơm, nó cũng kêu oai oái như hôm nọ. Ta biết nó thương ta. Cái ta sợ là có hôm ta bảo nó dừng, nó vẫn cười với ta, vẫn để ta kéo tai, mà tay kia cứ thế giết người.
+
+Cảnh Dương uống hết thuốc. Lúc đi ra, hắn cầm theo tấm thẻ gỗ.
+
+— Một tháng nữa ta về. Cô bảo hắn cứ ăn cơm trước.
+
+### 39. Một tháng
+
+Ngày thứ nhất, Cảnh Dương mở quan tài đá. Bên trong chỉ có bộ áo đại lễ xếp vuông vức. Trong nếp áo một con ve vỡ đã nguội lạnh.
+
+Hắn không đi tìm Minh Thu.
+
+Ngày thứ hai hắn về Bạch Sa, cùng cô gái giữ lái chèo đò đến từng nhà có người chết trong trận lụt. Hắn xin phép chép tên họ. Có nhà cho vào. Có nhà hắt nước rửa cá ra thềm. Một ông cụ mời hắn ngồi ăn bữa cơm rồi đóng cửa, đến tận hôm sau mới cho hay cả ba người con đều đã chết, ông chẳng muốn tên đứa nào đứng chung một tờ giấy với Thất Hình.
+
+Hắn để trống ba dòng.
+
+Ngày thứ bảy, lời khai của Ninh Tú được đọc ở bốn nha môn cùng lúc. Chị dâu nàng tự mang bản thứ năm đến bến chợ, đứng đợi cho người chép thuê che kín tên mình mới cho đóng lên ván. Cao Bình giao nộp ấn quan. La Tứ vẽ từng cái bến gã từng ghé. Hải Nguyệt ghi thêm tên những đứa trẻ chưa có người đến nhận.
+
+Ngày thứ mười hai, ba chi phái đưa kiệu tám người khiêng đến mời Cảnh Dương kế nhiệm chưởng môn. Họ mang cả áo mới, vừa đến mức hắn biết người đưa số đo nhất định là thợ may cũ của tông môn.
+
+— Sáu người đã khuất. Mọi việc cứ đẩy cho họ. Có ai tận mắt thấy thiếu hiệp bước vào lò đâu?
+
+Hắn nhìn bộ áo hồi lâu. Từ năm lên tám, mỗi lần qua chính điện hắn đều tưởng tượng có ngày mình được mặc nó. Trong tưởng tượng, Hoài Sơn sẽ lấy hai ngón tay chỉnh cổ áo cho hắn. Trường Phong đứng bên cạnh nhất định sẽ nói trông đệ vẫn còn lùn lắm.
+
+Hắn mời họ ngồi, gọi người chép lời khai vào.
+
+— Phiền ba vị nói lại từ chỗ sáu người đã khuất.
+
+Ngày thứ mười chín hắn ra trước công đường. Người mẹ bị kéo khỏi khoang thuyền ngồi hàng đầu. Con bà ngồi cạnh, tay vẫn ôm chặt cột nhà.
+
+— Ngươi có biết chúng đem con ta đi đâu không?
+
+— Lúc ấy tôi không biết.
+
+— Ta đã bảo ngươi đọc mặt sau tờ vé.
+
+— Tôi có đọc.
+
+— Vậy ngươi nghĩ gì?
+
+Hắn đã chuẩn bị câu trả lời suốt đường đi. Rằng bến ấy có thể là nơi đổi thuyền. Rằng sổ ghi rõ Đông Châu. Rằng chính hắn cũng từng được nuôi lớn trong căn nhà ấy.
+
+— Tôi nghĩ nếu bà cứ nói nữa, người trên bến sẽ nghe thấy.
+
+Người đàn bà gật đầu, quay sang bảo thư lại chép đúng từng chữ.
+
+Tối đó, trong gian nhà tạm giữ, hắn nghe hai người áp giải nói chuyện.
+
+— Kiếm pháp thế ấy mà chịu đi làm chó cho người ta.
+
+— Chó còn biết chủ nó trông thế nào.
+
+Cảnh Dương nằm quay mặt vào tường. Ngày đầu lên núi, thầy thư lại từng hỏi tên. Hắn đã trả lời rất to, sợ người ta nghe không rõ tên mẹ đặt cho mình.
+
+Hắn vẫn nhớ giọng mẹ đứng bên kia ruộng gọi Cún ơi về ăn cơm.
+
+Đêm ấy hắn ngủ được lần đầu sau nhiều ngày.
+
+***
+
+Ngày thứ hai mươi chín, Dư Hạnh đem tới một tờ công văn. Hai người áp giải sẽ đưa hắn về Vân Đài chỉ đường vào kho cấm. Xong việc phải trở lại chịu xét xử.
+
+— Có người gửi cho ngươi.
+
+Trong gói là một củ khoai nướng đã nguội, nửa cháy bị bẻ mất. Một mảnh giấy nhỏ viết giờ hẹn. Mặt sau có thêm một dòng, nét chữ tròn hẳn, chắc phải nhờ người khác viết hộ.
+
+*Lần này ta đến đón ngươi.*
+
+### 40. Bảy vò rượu
+
+Giang Minh Thu ngồi dưới gốc lê, xắn tay áo đến khuỷu, đang đào đất bằng cái muôi thủng.
+
+— Mười bảy bước từ giếng. Ta nhớ rõ ràng thế mà đào mãi chẳng thấy.
+
+— Ngươi đếm từ phía nào?
+
+— Phía bếp.
+
+— Hồi ấy giếng chưa xây lại. Miệng cũ còn ở dưới chân ngươi.
+
+Minh Thu ngó xuống. Quả nhiên có một vòng đá lấp dưới rêu.
+
+— Thảo nào con sói cứ đi đâm đầu vào cửa. Ta lấy đúng bước chân năm ấy đấy.
+
+Hắn cúi xuống đào tiếp. Cảnh Dương dẫn hai người áp giải mở kho, khiêng ba hòm khế ước còn nguyên niêm phong ra sân, nhờ họ mang xuống núi trước.
+
+— Ngươi đi cùng bọn ta — một người nói.
+
+— Lát nữa ở đây sẽ có người rút kiếm. Hai vị đứng gần, ta sẽ phải đỡ thay.
+
+Họ nhìn người đang nhăn nhó vì gãy cán muôi, rồi nhìn cái hố đã sâu quá đầu người chỉ trong vài câu nói. Cuối cùng họ mang hòm ra đứng đợi ngoài cổng.
+
+Cảnh Dương nhảy xuống giúp. Hai người chuyền tay nhau bảy vò rượu lên bờ. Trên thẻ tre của hắn có thêm một hàng chữ nhỏ. Sáu nét bút khác nhau, mỗi người viết một chữ.
+
+*Đừng cho thằng út uống nhiều.*
+
+Hắn phủi đất, đặt vò xuống.
+
+— Bữa ấy ngươi cũng có mặt.
 
 — Ừ.
 
-— Còn những chuyện họ nói?
-
-— Có câu ta đặt vào miệng họ. Có câu ta cũng mới nghe lần đầu. Ta chỉ cần lựa lấy một niệm là đủ. Kim muốn đòi lại công bằng, Trường Phong muốn thắng ngươi, Vãn muốn giữ người đã chết ở bên mình. Liệt muốn có người nhận tội. Tiểu Mãn muốn cả nhà cùng ăn hết một bữa cơm.
-
-— Đại sư huynh thì sao?
-
-— Muốn ngươi sống. Chỉ có mỗi niệm ấy. Ta kéo thế nào huynh ấy cũng chừa đường cho ngươi. Cuối cùng đành phải để huynh ấy nghĩ rằng nhận hết tội thì ngươi sẽ được sống yên.
-
-Một quả lê rụng trúng nắp vò mang tên Hoài Sơn.
-
-— Sao ta vẫn nhớ mình đưa trẻ lên núi, lại quên đã đưa chúng đi đâu?
-
-— Bạch Ly cất sáu đoạn nó lấy được, từ lúc ngươi xuống bến đến lúc ta lôi ngươi ra khỏi đống đá. Riêng cái giờ ngươi tự khóa trong thẻ, ta cũng phải chờ sư phụ ngươi mở hộ. Còn mười một năm trước đó, ngươi thử nhớ kỹ xem mình có thật sự quên không?
-
-Cảnh Dương nhớ những lá thư. Hắn đã ký hàng trăm lần dưới dòng *đã hồi âm* mà chưa đọc một chữ. Nhớ tiếng đập dưới sàn, mùi thuốc, những lần đích thân dẫn người đuổi bắt trẻ bỏ trốn. Tất cả vẫn ở nguyên đấy. Mỗi chuyện đều có một lời giải thích hắn từng rất vừa ý.
-
-— Ngươi muốn ta đi lại con đường ấy để biết mình đã làm gì?
-
-— Lúc đầu thì thế. Sau đó ta thấy ngươi ngồi khâu tay cho ta, vừa khâu vừa xin lỗi vì không đến cứu ta sớm hơn.
-
-Hành Chu cười. Cảnh Dương chợt nhớ tới người ngồi nhai lê trên cây, hỏi mình có được uống rượu cùng không.
-
-— Ta bắt đầu mong đường dài thêm một chút.
-
-— Còn bà Từ? Bốn đứa học việc?
-
-— Ta giết.
-
-— Ngươi cũng có thể bảo là phụng mệnh ai đó. Ta biết một người rất giỏi dùng câu này.
-
-Nụ cười trên môi Hành Chu nhạt dần.
-
-Cảnh Dương đặt vò rượu xuống.
-
-— Đưa ta mười bốn người còn lại. Rồi xuống núi với ta. Dưới ấy có người đợi cả hai chúng ta ra hầu tòa.
-
-— Nếu ta không đi?
-
-— Thì ta lôi ngươi xuống.
-
-— Được. Câu này nghe giống ngươi hồi xưa.
-
-### 16. Một kiếm sau lưng
-
-Hành Chu búng ngón tay. Bảy ngọn đèn dưới chân núi đồng loạt tắt.
-
-Cảnh Dương đã đi khắp mười ba châu, từng được mời xem kiếm của ba đời minh chủ. Bấy giờ hắn mới biết một người có thể rút kiếm nhanh đến mức nào.
-
-Vạt áo hắn đứt trước khi cành lê trên đầu kịp lay. Đến khi hắn đỡ được nhát thứ hai, trên ngực đã có ba đường máu mảnh. Hắn phải thả mình lăn xuống dốc, mượn trọng lực kéo cả hai qua lan can đá.
-
-Hành Chu vừa chạm đất đã biến thành ba người.
-
-Cảnh Dương nhắm mắt. Hắn nghe tiếng giày chạm đất, tiếng vải quệt lá, tiếng một hơi thở đứt quãng khi đổi chiều vận khí. Hắn xoay người, dùng chuôi kiếm đánh vỡ tấm gương đồng giấu trong tay áo kẻ bên phải.
-
-Cửu Vĩ kêu ăng ẳng, cụp đuôi chạy mất.
-
-Người bên trái rút song đao của Tiểu Mãn. Kẻ chính giữa cầm trọng kiếm Hoài Sơn. Hai gương mặt giống hệt nhau, hai cái bóng chụm dưới chân. Cảnh Dương ném kiếm ghim bóng thứ nhất, quật ngã kẻ thứ hai. Một cái đầu lăn khỏi cổ áo xám.
-
-Phùng Kính. Vẫn cái xác cũ ở Hắc Lâm.
-
-Sau lưng có tiếng vỗ tay.
-
-— Tề lão dạy ngươi khá đấy.
-
-— Ông ấy còn dạy ta một chuyện.
-
-Cảnh Dương rút từ tay áo ra nửa thanh trúc gãy, đánh thẳng vào cổ tay vừa đổi kiếm của Hành Chu. Thanh kiếm bật lên. Hắn chộp lấy, trở mũi đâm qua ngực đối phương rồi kéo cả hai ra giữa sân đầy trăng, cách xa những cái bóng trên tường.
-
-Lần này hắn cảm thấy nhịp tim qua sống kiếm.
-
-Hành Chu nắm lấy vai hắn. Máu nóng chảy xuống mu bàn tay. Đồng tử giãn ra, hơi thở tắt dần.
-
-Cảnh Dương đỡ người ấy nằm xuống. Trong thoáng chốc hắn muốn gọi Bùi Chỉ.
-
-Rồi hắn thấy trên bàn tay đang nắm vai mình có một vết chai hình bán nguyệt ở ngón trỏ.
-
-Vết chai do mấy chục năm ép bút vào sổ sách. Hồi nhỏ, mỗi lần dạy hắn viết, bàn tay ấy vẫn phủ lên tay hắn, chỗ chai cứng cọ vào đúng kẽ ngón cái.
-
-Hắn giật cổ áo người vừa bị đâm.
-
-Dưới lớp áo xám là áo tế của chưởng môn Thất Hình. Giữa ngực có một con ve ngọc đang đập cánh, phát ra nhịp tim cuối cùng rồi vỡ vụn.
-
-Từ trên mái nhà có tiếng Hành Chu.
-
-— Ngươi đã ghim cái bóng dưới chân. Quên xem trên đầu mình có gì rồi.
-
-Thanh Loan dang đôi cánh khổng lồ lướt qua mặt trăng. Cả khoảng sân chìm trong cùng một cái bóng.
-
-Cảnh Dương đứng dậy. Hắn đã tính đến chuyện có thế thân thứ hai. Dưới lớp áo trong, hắn khâu một mảnh gương vỡ vào cổ tay trái. Qua gương hắn thấy Hành Chu đáp xuống sau lưng, mũi kiếm nhắm đúng vết sẹo cũ.
-
-Hắn đã tập động tác này mỗi tối kể từ ngày đủ sức ngồi dậy dưới mui đò. Chỉ cần xoay nửa bước sang phải, khóa khuỷu tay, mượn đà đối phương đẩy ngược kiếm về.
-
-Gót chân vừa nhấc, từ nhà bếp vọng ra hai tiếng gõ ngắn, một tiếng dài.
-
-Rồi tiếng Hoài Sơn trong ống đồng.
-
-— Tiểu sư đệ, đỡ huynh một kiếm!
-
-Cơ thể hắn tự động bước sang trái, về đúng vị trí sau lưng đại sư huynh trong thế kiếm hai người cùng sáng tạo.
-
-Lưỡi kiếm từ phía sau xuyên qua vết sẹo dưới bụng.
-
-Hệt lần trước.
-
-Sợi chỉ buộc gương đứt phựt. Trong mảnh gương rơi, hắn thấy A Thập ôm chiếc chuông đồng ghi tiếng khảo hạch, mặt tái mét. Có lẽ đứa bé cũng vừa hiểu vì sao người ta dặn nó phải gõ đúng lúc ấy.
-
-Hành Chu đỡ trán hắn. Vẫn bàn tay ấy, vẫn cẩn thận tránh cho hắn đập mặt xuống nền.
-
-— Lần trước ngươi hỏi sao ta chịu đau trong hang. Thế lần này ngươi biết giọng nói ấy là giả, sao vẫn quay về đỡ kiếm cho huynh ấy?
-
-Cảnh Dương ho ra một ngụm máu.
-
-— Nhỡ… có một lần là thật thì sao?
-
-Hành Chu không đáp.
-
-Trong bóng tối, Bùi Chỉ đã mở hòm thuốc. Nàng nhìn hai người, bàn tay dừng trên nắp hòm.
-
-— Lần này bao lâu?
-
-Hành Chu cúi xuống, nhặt tấm thẻ gỗ đã rơi khỏi cổ áo Cảnh Dương trong lúc giao đấu. Hắn lấy tay áo lau từng nét chữ mà năm xưa Hoài Sơn đã dặn người ta viết cho thật to.
-
-Rồi hắn cười nhẹ.
-
-— Chữa cho nó đi.
-
-Bùi Chỉ vẫn đợi.
-
-— Cứ chữa cho nó. Ta sẽ chơi với nó cả đời này.
-
-### Vĩ thanh · Bên kia cửa
-
-Sáng hôm sau, dưới bến Cỏ Lau có người nằm co ro trong chiếc áo xám. Kiếm bên phải. Đôi dép cói bên trái. Một bát cháo đặt ở đầu nằm.
-
-Cảnh Dương lần tay xuống đáy bát. Vẫn có thêm một quả trứng.
-
-Đạo truy ấn trên cổ tay còn sáng. Từ đầu bến đã nghe tiếng vó ngựa của quan sai. Lần này Hành Chu bỏ hắn ở đây sớm hơn một ngày, vừa đủ để hắn kịp về trình diện.
-
-Trên cây đa treo một chiếc chuông đồng. Một đứa bé đang nhảy lên với, chân trần tím tái vì lạnh.
-
-Hắn cúi xuống xỏ dép cho nó.
-
-— Thúc ơi, trên núi có cho ăn cơm thật không?
+— Hôm vỡ đê?
 
 — Có.
 
-— Con muốn lên đó. Thúc biết đường không?
+— Ngày Dư Hạnh bị ta phế tay?
 
-Hắn nhìn con đường đá dẫn lên Vân Đài. Trong sương sớm, có người mặc áo xám ngồi trên lưng nghê, hai chân đung đưa như đã đợi từ lâu.
+— Ta ngồi trên cái trống đá bên trái. Còn nhường chỗ cho ngươi buộc ngựa.
 
-— Biết. Nhưng trước khi lên, để ta chỉ cho con đường xuống.
+— Ngươi đủ sức cản ta từ khi ấy rồi chứ?
 
-Trên cây đa, chiếc chuông bắt đầu ngân.
+— Dư sức.
 
-Cùng lúc ấy, ở trạm thuốc, Hải Nguyệt mở cổng đón mười bốn cỗ quan tài vừa được Huyền Quy chở xuống. Trên nắp mỗi cỗ đều có tên. Riêng trên nắp quan tài bà Từ, ai đó đặt một cái rá tre úp lên hai bát mì.
+Một cánh hoa lê rơi xuống miệng hố. Minh Thu ngửa mặt đợi nó rơi vào miệng, nhai thử rồi nhổ ra.
 
-*Hết.*
+— Thế sao không cản?
+
+— Hôm ấy ta muốn xem đến lúc nàng đưa ra được cái gì thì ngươi mới chịu nghe. Nàng đưa cả cái dấu dính máu rồi. Ta cứ tưởng đến đấy là đủ.
+
+— Vui không?
+
+— Lúc đầu vui. Về sau tức quá, ta đi bẻ tay lão lý trưởng bên kia sông. Sáng hôm sau mới biết hắn cũng chỉ là người mang dấu hộ. Đành bảo A Cửu đi nối lại.
+
+Hắn trèo lên, chìa tay xuống theo thói quen. Cảnh Dương nắm tay hắn, mượn sức bước lên khỏi hố.
+
+— Bà Từ thì sao?
+
+— Bà muốn đổi. Ta cho đổi.
+
+— Ngươi cho cả năm người sống cũng được mà.
+
+— Ừ.
+
+Minh Thu đáp thật nhẹ. Cảnh Dương đã đi từng ấy đường, gặp mười người, có lúc còn sợ sẽ nghe thấy một lý do nào đó lớn lao đến nỗi mình buộc phải chấp nhận cái chết của bà.
+
+Chỉ có một tiếng ừ.
+
+— Thế sao ngươi lại cứu A Đào?
+
+— Nó đang mắc trên thuyền, khóc đòi anh. Ta nghe thấy thì cứu.
+
+— Ngươi ghét Thất Hình đến thế nào?
+
+— Ghét nhất cái hôm họ bắt đám nhỏ quỳ xuống cảm ơn. Bán được một đứa lấy hai mươi lượng, bỏ ra ba đồng nấu cháo, còn bắt nó dập đầu. Chướng mắt quá.
+
+Hắn nhặt một cành lê rơi, vẽ lên đất cái mặt người có hai hàng lông mày dựng ngược.
+
+— Còn ngươi thì hay lắm. Chính tay ngươi khóa cửa. Xong chạy một mạch chín trăm bậc lên cứu đứa nhỏ. Ta muốn biết nếu để ngươi làm lại, ngươi sẽ làm thế nào.
+
+— Ngươi đã thấy rồi đấy.
+
+— Phải. Ngươi bỏ cả cái ghế chưởng môn. Ta thua A Cửu ba tháng rửa bát.
+
+Cảnh Dương rút kiếm.
+
+— Ta đến đòi xác thầy. Còn ngươi phải xuống núi với ta. Những người đang chờ ở dưới có chuyện muốn hỏi.
+
+— Ngươi định bắt ta?
+
+— Ừ.
+
+Minh Thu ngước lên. Cái cười chậm rãi lan từ khóe miệng đến tận đuôi mắt.
+
+— Ngươi vừa nói gì cơ? Ta muốn nghe lại lần nữa.
+
+### 41. Lần này nhớ rồi
+
+Kiếm thứ nhất Cảnh Dương chém đổ giàn đèn.
+
+Kiếm thứ hai cắt phăng tấm bạt che nắng trên sân.
+
+Đến kiếm thứ ba, ánh mặt trời đã rọi kín khoảng đất giữa hai người. Mặc Lân lao từ bóng cây ra, vồ hụt cái bóng vừa bị Cảnh Dương bỏ lại dưới bờ tường.
+
+— Tề lão đầu dạy ngươi à?
+
+Minh Thu cười vang, bẻ cành lê đỡ kiếm. Cành cây cong tới mức hai đầu suýt chạm nhau rồi bật thẳng, hất cả người Cảnh Dương lên tận mái. Ngói dưới chân hắn vỡ thành bụi. Hắn trượt theo dốc mái, dùng vỏ kiếm móc lấy xà hiên, vòng ra sau lưng Minh Thu.
+
+Lần này hắn chém trúng vai.
+
+Minh Thu lùi lại nhìn áo, há miệng cười. Chưa kịp buông tiếng nào, kiếm đã trở ngược, chém trúng đúng chỗ cũ.
+
+— Này!
+
+— Hai lần — Cảnh Dương nói. — Còn năm.
+
+Minh Thu thôi cười.
+
+Trong bảy bước tiếp theo, mỗi bước một thế kiếm của một phái khác nhau. Đến bước thứ bảy, cả gốc lê bật rễ. Cảnh Dương chống kiếm dưới thân cây, ghì cho nó đổ nghiêng ra ngoài sáu nấm mộ. Một vệt lạnh lướt sát gáy. Hắn thả người rơi xuống, hất đất cát vào mắt đối thủ, rút đoản đao đâm lên.
+
+Lưỡi đao ngập tới chuôi.
+
+Hắn thấy một bàn tay quen thuộc đặt lên cổ tay mình. Ngón trỏ bị lõm ở đốt cuối vì mấy chục năm cầm bút. Mùa đông nào hắn cũng phải đi mua cao về cho người ấy xoa tay.
+
+Hàn Kính Đình đứng giữa hai cánh tay hắn. Sau gáy ông, bảy sợi chỉ lộ ra dưới chân tóc. Bóng cây lê vừa đổ đã nối liền với bóng biệt viện.
+
+— Trả thầy cho ngươi đấy.
+
+Giọng Minh Thu vọng xuống từ trên tường.
+
+Cảnh Dương đỡ Hàn Kính Đình nằm xuống. Hắn luồn tay vào sau gáy ông, tháo lần lượt bảy mối chỉ theo cách từng tháo chuông khỏi chân người chết. Ở mối cuối cùng, hai ngón tay ông khẽ động, như muốn sửa lại thế cầm đao của hắn.
+
+Hắn chờ. Bàn tay rơi xuống đất.
+
+Bên kia tường có tiếng chân rất nhẹ.
+
+Cảnh Dương đổi kiếm sang tay trái, để hở đúng khoảng trống Ôn Sơ Cửu từng đâm xuyên qua. Hắn biết lần này ai sẽ đứng ở đó. Hắn đã tập suốt một tháng, ngay cả những đêm tay bị xích vào chân giường.
+
+Tiếng áo lướt qua sau vai phải.
+
+Hắn xoay cổ tay. Mũi kiếm bắt trúng lưỡi kiếm thứ hai đang đâm tới, ép trượt dọc sườn. Chỉ cần tiến nửa bước, hắn sẽ khóa được tay Minh Thu.
+
+Từ trên cành cây đổ, một giọng người rất đỗi thân quen gọi lớn.
+
+— Tiểu sư đệ, đỡ huynh một kiếm!
+
+Chân trái hắn bước ngang.
+
+Lưỡi kiếm phía sau xuyên thẳng qua người.
+
+***
+
+A Thập ngồi ôm chiếc chuông khảo hạch giữa đám lá lê. Thấy máu, nó luống cuống chặn hai tay lên miệng chuông. Tiếng chim cu vẫn lọt ra, hai tiếng rưỡi rồi im.
+
+Minh Thu đỡ lấy Cảnh Dương. Hắn cười vùi mặt vào vai người kia, cười đến mức cả hai cùng ngã ngồi xuống đất.
+
+— Thấy chưa! Ta đã bảo nó chỉ cần gọi một câu thôi! A Cửu cứ nhất quyết bảo lần này ngươi nhớ rồi!
+
+— Ta nhớ.
+
+— Nhớ mà vẫn đỡ?
+
+Cảnh Dương thở dốc. Mỗi lần lấy hơi hắn lại trông thấy một đốm sáng trắng nở ra rồi tắt ngấm.
+
+— Ta biết là chuông. Ngay từ tiếng đầu.
+
+— Thế sao còn bước?
+
+Hắn nhìn sang sáu nấm mộ. Một nhánh lê gãy nằm vắt qua tấm bia đầu tiên. Trên cành còn sót đúng một nụ hoa chưa nở.
+
+— Nhỡ có một lần là thật thì sao?
+
+Giang Minh Thu nhìn hắn.
+
+Đến khi Ôn Sơ Cửu xách hòm thuốc chạy vào, hai người vẫn ngồi nguyên như vậy. Nàng gạt Minh Thu ra, cắt áo Cảnh Dương, thấy vết thương mới liền ngẩng phắt đầu.
+
+— Lần trước ai bảo ta phải khéo tay?
+
+— Ta.
+
+— Ngươi thử tự làm một lần xem!
+
+Minh Thu nhìn bàn tay dính đầy máu của mình. Hắn đưa lên sau gáy, chợt nhớ ra tay bẩn, lại đặt xuống.
+
+— A Cửu.
+
+Nàng đang cúi đầu, không đáp.
+
+— Chữa cho nó đi.
+
+— Rồi lại đem vứt à?
+
+Hắn cúi sát xuống, đến khi biết chắc Cảnh Dương còn nghe thấy mới cười khẽ.
+
+— Lần này đưa nó về tận nơi nó muốn đến.
+
+— Còn sau đó?
+
+— Ta sẽ chơi với nó cả đời này.
+
+### 42. Cánh cửa
+
+Hai người áp giải khai rằng hôm ấy một thanh niên áo xám cõng phạm nhân xuống tận chân núi, hỏi chỗ nào nhận người rồi còn đứng đợi lấy biên lai.
+
+Quan huyện hỏi có nhớ mặt người ấy không.
+
+Hai người nhìn nhau. Một người nhớ đôi giày mới. Người kia nhớ hắn có vết xước nơi chân mày. Bảo tả mặt thì chẳng ai tả được.
+
+***
+
+Mùa đông năm ấy, khi phiên xét xử thứ ba mở lại, tuyết rơi dày đến mức xe tù phải dừng ở trạm phát cháo cũ. Chân Cảnh Dương còn yếu, hai người áp giải cho hắn xuống ngồi bên bếp.
+
+Hải Nguyệt và em trai đang kê lại cánh cửa làm bàn. Đầu bên trái bị cập kênh. Cảnh Dương nhặt miếng gỗ định chèn vào thì A Đào từ dưới gầm bàn bò ra, đập vào tay hắn.
+
+— Đừng. Đó là thẻ tên người ta.
+
+Hắn lật lại. Mặt sau quả có tên một đứa trẻ. Dòng dưới để trống quê quán. A Đào cất nó vào cái túi đeo trước bụng, lấy viên gạch kê chân bàn.
+
+— Con tìm được anh chưa?
+
+— Rồi. Anh ở bãi Nam. Anh không nhớ con. Con cũng chẳng nhớ anh. Hai đứa cãi nhau mãi mới nhận được.
+
+Nó cười toe. Răng cửa đã mọc lên một chút.
+
+— Hôm ấy chú lên cứu con à?
+
+Bên kia bếp, A Thập đang dỡ củi xuống xe. Nó đặt ngón tay lên môi.
+
+Cảnh Dương ngồi xuống cho vừa tầm mắt đứa trẻ.
+
+— Hôm ấy chú nghe chuông nên chạy lên cứu sư phụ. Chú không biết con ở đấy.
+
+— Nhưng chú đỡ được con.
+
+— Ừ. May quá.
+
+A Đào suy nghĩ một lát, lấy trong túi ra quả trứng luộc, bóc một nửa vỏ rồi đặt vào tay hắn.
+
+Có tiếng gọi tập hợp ngoài sân. Người giữ xe hỏi đám trẻ đã vào đủ chưa để đóng cửa đi cho đỡ rét.
+
+Cảnh Dương nhìn hai cái bản lề trống trơn trên khung gỗ. Gió thổi tuyết bay đầy bậc đá. Qua màn tuyết hắn thấy một đứa bé đứng nép dưới gốc cây, tay bưng cái bát sứt, cứ nhích tới một bước rồi lại lui.
+
+Hắn nhờ người áp giải nới sợi xích dài thêm một chút.
+
+Rồi bưng nồi cháo ra ngoài.
+
+*Hết phần hai.*
 
 ---
 
-## Chú thích về tên và những điều giấu trong truyện
+## Chú thích tên và cách đọc
 
-**Thất Hình — Người Giữ Cửa** là tên chung của hai phần. “Hình” trong tên môn phái là hình thế vận khí, về sau còn gợi bảy hình hài bị người khác sai khiến. Sáu người chết mang chỉ ở cổ. Người thứ bảy vẫn sống, vẫn tự tay thi hành mệnh lệnh. “Người giữ cửa” là ước mơ của A Đào, chức phận của Cảnh Dương và việc hắn phải học lại từ đầu ở bến Cỏ Lau.
-
-**Bảy vò rượu** mang tên một lời hẹn giữa bảy người. Vò thứ tám do người đứng ngoài cuộc tự chôn. Hành Chu đã muốn có chỗ trong nhóm từ rất lâu trước khi hắn nghĩ ra cách giữ một người bên mình suốt đời.
-
-**Tạ Hành Chu (A)**. “Hành Chu” gợi hình ảnh con thuyền đang đi trên sông. Hắn đưa những đứa trẻ qua bến để chúng được tự chọn nơi mình muốn đến. Riêng với Cảnh Dương, hắn muốn cầm lái đến hết đời.
-
-**Lâm Cảnh Dương (B)**. “Cảnh Dương” gợi nắng sớm trên núi Vân Đài. Hoài Sơn đặt cho đứa trẻ lạc trong tuyết một cái tên ấm áp. Sau này, người sáng chói nhất trên bảng vàng lại có những việc không dám đem ra ánh sáng. Tên ở nhà “Cún” vốn là một tiếng gọi thương của mẹ. Kính Đình lợi dụng sự thân thuộc ấy để biến việc phục tùng thành bản năng.
-
-### Sáu người cùng bàn
-
-| Tên | Ý tên | Điều Độc Cốt Tâm bám vào |
-|---|---|---|
-| Tần Hoài Sơn | Mang cả ngọn núi trong lòng | Gánh thay phần tội của người mình thương |
-| Lục Trường Phong | Ngọn gió đi xa | Mong một lần vượt qua người bạn thân nhất |
-| Tô Vãn | Buổi chiều muộn | Mong níu thêm một khắc trước khi phải chia tay |
-| Kỷ Liệt | Mạnh mẽ, dữ dội | Muốn có người nhận tội, kể cả chính mình |
-| Đỗ Kim | Vàng, thứ có thể cân đếm | Muốn tính cho sòng phẳng những gì đã cho đi |
-| Diệp Tiểu Mãn | Hạt lúa vừa đầy, còn chưa chín hẳn | Muốn giữ cả nhà trong một buổi cơm chưa tàn |
-
-### Mười người dưới trướng Hành Chu
-
-| Tên | Gợi nghĩa | Điều người ấy giữ |
-|---|---|---|
-| A Thập | Đứa thứ mười trong chuyến thuyền năm ấy | Đường chạy của những đứa trẻ |
-| Ninh Tú | Đường thêu | Tờ khế dưới sổ giày |
-| Cao Bình | Sự công bằng mà vị quan từng đánh mất | Thư thật và quyền mở án |
-| La Tứ | Tay chèo thứ tư trên thuyền | Lối về dưới lòng sông |
-| Bùi Nhạn | Chim nhạn đưa tin | Tiếng người còn mắc trong đá |
-| Bùi Chỉ | Bạch chỉ, một vị thuốc | Hồ sơ hai phía của lễ hiến tế |
-| Tề Mặc | Mực đen | Bí mật về nơi hai cái bóng giao nhau |
-| Dư Hạnh | Phần may mắn còn sót lại | Lời kể của những người thoát nạn |
-| Mạnh Cửu | Chín, con số sát mười | Danh tính những người còn thiếu mộ |
-| Hàn Kính Đình | Lòng kính trọng dành cho chốn công đường | Mệnh lệnh cuối cùng và người đã chấp hành |
-
-### Bảy linh thú
-
-Bạch Ly và Xích Vũ nở từ hai quả trứng bị bỏ đi. Một con giữ ký ức, một con giữ hơi ấm của sự sống. Năm con còn lại đến với Hành Chu qua năm lần gặp gỡ. Huyền Quy gánh sức nặng, Thanh Loan che trời, Mặc Lân bước qua bóng, Cửu Vĩ đổi khuôn mặt mà người ta nhìn thấy, Thôn Thiên nuốt linh khí. Đêm hoa đăng, cả bảy cùng giữ hầm cho lũ trẻ sống. Đến trận cuối, chính những khả năng từng cứu người ấy lại giúp Hành Chu tiếp tục cuộc chơi.
+- **Thất Hình — Người Giữ Cửa**. Thất Hình là tên tông môn. Bảy đứa trẻ lớn lên trong cùng một nhà, bảy ngọn núi cùng hưởng linh khí của một cái lò. “Người giữ cửa” là lời khen Cảnh Dương đã muốn nghe suốt thời thơ ấu.
+- **Giang Minh Thu (江明秋)** là A trong bản bàn cốt truyện. *Giang* là sông, *minh* là sáng, *thu* là mùa thu. Sáu mảnh sứ ghép thành tên bằng hình chữ. Thứ hạng cho biết mảnh nào thuộc năm nào. Dòng giữa trên sáu bảng là cách kiểm tra độc lập. Có thể đọc tên hắn trước khi hắn đáp lời.
+- **Lâm Cảnh Dương (林景陽)** là B. *Lâm* là rừng, *cảnh* gợi ánh sáng và cảnh sắc, *dương* là mặt trời. Hoài Sơn đặt cho hắn một cái tên có nắng. Cún là tên mẹ gọi thuở nhỏ.
+- **Tần Hoài Sơn**, **Lục Trường Phong**, **Tô Vãn**, **Kỷ Liệt**, **Đỗ Kim**, **Diệp Tiểu Mãn**, **Lâm Cảnh Dương** là thứ tự nhập môn của Thất Kiệt. Tiểu Mãn đến trước Cảnh Dương ba ngày, nhỏ tuổi hơn hắn hai năm. Thứ bậc ấy cũng quyết định cách bảy người xưng hô.
+- **Ôn Sơ Cửu**, thường gọi **A Cửu**. Sơ cửu là ngày mồng chín âm lịch. Nàng và Minh Thu thân nhau như anh em. Câu nhắc ăn muộn đau dạ dày là lời trêu thường ngày của hai người.
+- **Độc Cốt Tâm** giữ được động tác, ký ức rời rạc và một ý niệm của người đã khuất. Câu hỏi còn bỏ ngỏ là trong khoảnh khắc Hoài Sơn quay kiếm, bao nhiêu phần của người từng cõng Cảnh Dương lên núi vẫn còn ở đó.
