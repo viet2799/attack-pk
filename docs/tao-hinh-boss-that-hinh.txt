@@ -1,0 +1,124 @@
+THẤT HÌNH — HỒ SƠ TẠO HÌNH NHÂN VẬT VÀ BOSS
+Bản thiết kế để duyệt asset. Có tiết lộ cả hai phần truyện.
+
+ĐỊNH HƯỚNG CHUNG
+
+Tạo hình dùng cho camera chéo từ trên cao. Mỗi nhân vật có một dáng đứng và một vật nhận diện đọc được ở kích thước nhỏ. Hoa văn mảnh và biểu cảm tinh tế dành cho chân dung, đối thoại và cảnh quay gần. Thú, người còn sống và người bị điều khiển có chuyển động khác nhau. Thú dồn sức qua bốn chân. Người còn sống đổi nhịp, thăm dò và tự lùi. Người bị điều khiển đôi khi khựng hoặc lặp động tác với cùng một nhịp. Với cơ thể đã bị tái tạo, chỉ đỏ chạy qua mép nối ở vai, khuỷu tay, đùi và đầu gối. Khi nhìn gần phải thấy mũi chỉ bắc qua khe nối. Khi nhìn từ trên cao, ưu tiên để đường khâu lộ qua những khoảng áo rách hoặc khe giáp.
+
+Các địa điểm, chi tiết tạo hình và cơ chế dưới đây là thiết kế đề xuất cho game dựa trên story.md. Hai thay đổi cốt truyện cần duyệt cùng nhau gồm Sơn Lộc thay Thiết Diện ở cối xay và việc chuyển mảnh sứ đầu tiên sang Sơn Lộc. Trong bản truyện hiện tại Thiết Diện vẫn ở cối xay và mang mảnh sứ đó. Trâu kéo guồng là boss tùy chọn mới.
+
+PHẦN MỘT
+
+THẤT HÌNH TÔNG · SÂN KIẾM VÀ CỔNG ĐÈN
+
+Lâm Cảnh Dương — Nhân vật người chơi
+Dáng cao, vai thẳng, tóc đen buộc cao. Áo trắng ngà, hai vạt xanh đen, viền vàng tập trung ở cổ và thắt lưng. Trường kiếm thẳng với bao tối màu. Khi nhìn từ trên cao, tóc buộc cao và mảng trắng ở vai phải đọc được ngay. Tư thế thủ gọn, ra đòn bằng bước chân rõ. Có thể làm bản áo sờn sau thảm sát trên cùng bộ động tác.
+
+Tần Hoài Sơn — Đại sư huynh và đối thủ tập kiếm
+Vai rộng, áo xanh sẫm, đai thắt cao, trọng kiếm có chuôi dài. Trước khi ra đòn thường đặt chân trái thật chắc. Bản còn sống dùng tay trái ra hiệu cho Cảnh Dương che sườn. Bản sau thí nghiệm ngồi trong bóng tối, giữ nguyên dáng người và áo. Cảnh phát hiện sau rèm là cảnh diễn xuất, không cần bộ chiêu boss riêng.
+
+Giang Minh Thu — Đệ tử áo xám và boss cuối
+Rất cao, vai hẹp, áo xám sạch và đơn giản, cổ chéo, dấu núi nhỏ. Khi giấu tài, mái dài che mắt, vai khom, tay giấu trong tay áo. Khi lộ mặt, vuốt tóc ra sau, lưng thẳng, mắt sáng và cười lệch. Vẫn dùng cùng bộ áo và khuôn mặt. Sợi chỉ đỏ mảnh chỉ hiện khi hắn gọi rối hoặc chuẩn bị đổi thế. Asset quan trọng nhất là động tác vuốt tóc và hai bộ dáng đứng trên cùng thiết kế.
+
+Bà Từ — Bếp Vân Đài
+Áo nâu ấm, tay áo xắn, tạp dề vải và vá gỗ. Thường đứng hơi nghiêng về phía người nhận cháo. Chân dung và vài động tác múc cháo, bê bát đủ cho những lần xuất hiện chính.
+
+CHÂN NÚI · LÀNG TRO TÀN VÀ BẾN CỎ LAU
+
+Hải Nguyệt — Trạm thuốc
+Áo xanh chàm bạc màu, khăn buộc tóc gọn và túi đựng thẻ tìm thân nhân. Dấu nhận diện là ngọn đèn cầm tay khi đi dọc bến. Tạo hình cần đọc được giữa các cáng tre và bảng tên. Đây là vùng nghỉ và nhận tin, không bố trí boss chính ở lượt đầu.
+
+A Đào — Bến hoa đăng
+Đứa bé tóc buộc gọn, áo mới có hai túi bánh, răng cửa sún. Vòng ngũ sắc phải ở cổ tay trái và đủ rõ khi Cảnh Dương đỡ nó sau tiếng chuông. Ở Phần Hai dùng lại chiếc vòng đã nối thêm dây gai.
+
+RỪNG CỔ ĐẠI · CẦU ĐÁ VÀ CỐI XAY
+
+Sơn Lộc Giữ Suối — Thần thú, boss rừng đề xuất
+Hươu lớn bốn chân, lông xám lam, ngực sáng, gạc đen tỏa như rễ cây, dải vải đỏ buộc đúng một nhánh. Một bên gạc gãy ở ngọn và ngắn hơn bên kia. Hai khóa đồng cũ ở cổ và bả vai, có mũi khâu đỏ quanh cổ và chân. Mắt đỏ máu, lông vương vài vệt máu nhỏ. Chỉ một chân trước bị mục cục bộ khoảng 30% chiều dài, phần còn lại vẫn chịu lực. Hai hoặc ba con sói đi theo có mắt đỏ, đường khâu đỏ ở khớp và lông sẫm cục bộ. Dáng chân trước ghìm lại khi chống lệnh. Dấu báo húc là cú hạ đầu, chân cào đất và gạc hướng rõ vào trụ cầu. Cảnh Dương né ngang, chờ gạc mắc, tháo khóa rồi cứu người đánh xe. Cuối trận cần dáng đứng thở và rời cầu để cho thấy thần thú còn sống. Mảnh sứ 氵 · 47 có thể chuyển sang ổ khóa nếu chốt thay đổi này cho truyện.
+
+Phó đường chủ Chấp Luật — Phân đà trong rừng
+Quan phục màu chàm ám khói, đao một tay, tay còn lại giữ sổ hoặc ném chìa. Dáng báo đòn quan trọng là tay cứu người và tay chém đi hai hướng trái nhau. Ánh lửa chỉ chiếu từ tủ hồ sơ và cửa lò, tránh che màu áo. Trận kết thúc khi giữ lại được chứng cứ và ngắt cơ cấu điều khiển.
+
+QUAN ĐẠO · TRẠM BỎ HOANG
+
+Thiết Diện Lang Quân — Đầu lĩnh sơn trại bị dựng dậy
+Thân người vai rộng, tay chân rõ hình người. Mặt nạ sắt hình sói để lộ phần mặt đỏ sẫm. Giáp than đen, vài tấm đồng mòn, dây vải đỏ ở hông và hai tay cơ bắp. Chỉ đỏ nối các khớp lộ qua khe giáp. Búa hai tay nặng, đầu lệch, bản lưỡi nhỉnh hơn bản concept đầu, kéo xước nền khi tuần tra. Một con vẹt đen ánh xanh thường đậu trên vai. Bước đều như đếm nhịp, dừng một gót trước khi bổ. Nếu dời từ cối xay sang quan đạo, dùng cổng trạm làm mục tiêu của động tác lặp mười bảy bước. Chi tiết mảnh sứ ở gối chỉ giữ nếu nó chưa được chuyển sang Sơn Lộc.
+
+THỦY TRẤN · SÂN KHẤU, BẾN SÔNG, Y QUÁN VÀ KHO THÓC
+
+Hồng Y — Rối sân khấu giấy
+Áo đỏ dài tay, giấy trắng xếp lớp quanh sân khấu. Cổ tay giật từng nấc trước khi dải tay áo quét ngang. Dây treo chỉ hiện rõ khi giấy ướt và rách. Mảnh sứ 月 · 39 nằm trong tóc. Phải đọc được hướng kéo từ mái lúc đang chơi.
+
+Trưởng lão Trấn Sơn — Người trên thuyền
+Áo đi đường xám sáng, vai thẳng, tay để trần khi vận chưởng. Ban đầu nhìn vẫn ấm và tỉnh táo. Ngọc hình ve nằm ở ngực, chỉ lộ khi ông tự chỉ cho Cảnh Dương đánh. Mỗi chưởng mở bằng một động tác tay lớn và đường nước rõ hình. Gương mặt phải thể hiện ông đang cố giúp người mình bị ép tấn công.
+
+Bạch Cốt Y — Thầy thuốc còn sống
+Người gầy, áo sẫm phủ tạp dề màu xương, tay áo buộc để làm việc. Mười hai tay gỗ gắn trên vách, đầu gỗ và khớp lộ rõ. Có thể dùng chung vài mẫu tay và đổi đầu binh khí. Ấm trà là vật nhìn rõ trong phòng và không nằm trong quỹ đạo của tay gỗ. Ông có dáng né sau bàn khi bị áp sát.
+
+Đỗ Kim — Người giữ kho thóc
+Áo vàng đồng, thân tròn chắc, vai giáp vuông, bàn tính cầm gần ngực. Khi thủ, thu khuỷu tay và hạ trọng tâm. Khi phản kích, mở giáp và bước nặng. Bao gạo, bàn tính và hai giỏ giày trẻ con là đạo cụ nhận diện cảnh. Bản hồi ức giữ khăn thắt lưng và bàn tính, giảm giáp.
+
+Trâu kéo guồng — Boss tùy chọn đề xuất
+Trâu thân bè, thấp hơn Sơn Lộc, sừng mòn lệch và ách gỗ vuông. Xích nối thật với guồng nước. Báo đòn bằng vai nghiêng, xích căng và nước dâng qua vạch đá. Đích trận là tháo ách và khóa cửa xả. Chuyển động cần thể hiện con vật kiệt sức khi áp lực trên xích giảm.
+
+HANG TÀNG PHONG
+
+Kiếm sĩ mặt nạ bạc — Tề Sóc
+Dáng vừa người, áo bó tay màu than, kiếm mảnh và mặt nạ bạc có mép thấp che môi. Bước chân tiết kiệm, đổi hướng bằng một nhịp hông, đòn báo trước qua khuỷu tay. Trận ngắn lúc giải cứu Minh Thu. Giữ cùng dáng và kiếm cho lần trở lại ở lò ngầm. Khi bỏ mặt nạ, lộ vết sẹo môi.
+
+HẮC LÂM VÀ ĐƯỜNG VÒNG QUA ĐÈO GIÓ
+
+Lục Trường Phong — Võ đài phía tây
+Tà áo lam lệch và hai thanh kiếm không dài bằng nhau. Giữ một mũi ngang mặt, mũi ngắn thấp bên hông để người chơi đọc thế phản công. Khi bắt chước chiêu Cảnh Dương, giữ nét kiếm tay trái riêng để nhận ra người đang đánh. Bản hồi ức dùng chung song kiếm và thế thu chiêu.
+
+Tô Vãn — Y quán và giếng cạn
+Áo tím tro, ngón tay quấn vải trắng, tóc cài gọn để nhìn thấy gương mặt khi cúi đàn. Dây đàn căng ngang chum nước. Ngón tay nhấc lên là tín hiệu trước khi dây rung và đổi vùng nguy hiểm. Giữ vẻ điềm tĩnh cả lúc khúc đàn làm dân làng không thức dậy.
+
+Kỷ Liệt — Đèo Gió
+Dáng dài, chân trụ rộng, áo đỏ gạch và thắt lưng than. Một cây thương cầm tay và sáu cây cắm dọc đèo. Cán thương nghiêng về trước để báo đòn quét. Sáu thương còn lại phải có vị trí rõ trước khi lao đi. Tránh khiến hắn trông như cùng bộ giáp với Thiết Diện.
+
+Diệp Tiểu Mãn — Nhà trú mưa
+Áo xanh ngọc ngắn, quần tối, tóc buộc cao có dây xanh, giữ khuôn mặt và phụ kiện từ cảnh thắp đèn. Bản sau tái tạo có hình xăm chạy qua nửa mặt và một phần cẳng tay. Áo rách nhẹ ở tay và gấu đủ để lộ chỉ đỏ khâu khớp tay, chân. Một tay cầm chĩa ngắn ba nhánh với một mũi giữa dài và hai mũi phụ cong. Vài dao găm nhỏ đeo hông để rút khi áp sát. Ở trận boss, nàng chắn đúng ngưỡng cửa, nét mặt căng nhưng còn cười. Một đèn vàng phía trong và chỗ ngồi bày đủ cho bảy người. Cần tư thế ngồi chờ, bước vòng chắn cửa, hạ thấp người trước cú lao và động tác buông đao.
+
+Ba kiếm chủ Huyền Giang — Bờ sông
+Cùng nhận diện bằng cổ áo xám lam với dấu ba kiếm. Phân biệt người thấp cầm kiếm ngang, người cao ra kiếm thẳng và vị già giữ kiếm sát thân. Một cuộc chạm trán ngắn để giới thiệu thế kiếm của Huyền Giang trước khi gặp Tề Mặc.
+
+THẤT HÌNH TÔNG · BIỆT VIỆN
+
+Năm huynh đệ — Trận phối hợp
+Giữ lại màu và vũ khí đã thấy. Kim che trước, Vãn khảy đàn, Liệt khóa đường, Trường Phong và Tiểu Mãn ép hai sườn. Dùng một pose báo trước cho mỗi người và một đội hình đủ chỗ né. Không cần may năm bộ boss mới.
+
+Hàn Kính Đình — Chưởng môn
+Áo đại lễ nhiều lớp, tóc bạc gọn, thân hình đứng yên giữa bảy bánh đồng. Kiếm pháp có đường vung rất tiết chế rồi mới bung thành nhiều kiếm. Trước lúc người chơi biết sự thật, đường chỉ giấu dưới chân tóc. Bánh đồng và nhịp xoay giúp người chơi xác định giai đoạn. Tái dùng nhận diện áo và bàn tay ở trận gốc lê Phần Hai.
+
+PHẦN HAI · MƯỜI CẬN THẦN VÀ TRẬN CUỐI
+
+A Thập — Bến Cỏ Lau và đường sông. Áo ngắn, túi thư chéo, giày đế ngược. Chạy qua bèo bằng bước nhỏ nhanh. Dùng dáng quay đầu và quẳng túi làm tín hiệu khi truy đuổi.
+
+Ninh Tú — Tiệm may. Tóc ngắn, tạp dề vải, kéo lớn, sơ đồ tơ quanh khung cửi. Một đoạn đối đầu bằng kéo và dây, sau đó nhường nhịp cho lời chứng của nàng.
+
+Cao Bình — Công đường và bến Bạch Sa. Quan phục cũ, hộp ấn và quyển sổ ôm sát người. Nha dịch dựng khiên thành hàng dễ đọc, Cao Bình chạy tới thuyền. Điểm chính là giành chứng cứ còn nguyên.
+
+La Tứ — Bến hàng bí mật. Áo gù, tay ráp, cầm dây cương. Tạo hình cả lúc đeo túi da dưới lưng và khi chiếc bướu xẹp. Đoàn xe tách ba nhánh là trọng tâm chuyển động.
+
+Bùi Nhạn — Dưỡng Tế đường. Một bên tai lộ ra, tay gõ bát nước, áo xanh xám. Bảy bát bố trí dễ nhận ra từng vị trí. Mặt nước gợn để báo lần đảo trong ngoài tiếp theo.
+
+Tề Sóc — Lò ngầm. Người cầm kiếm bạc ở Tàng Phong. Trận này tháo mặt nạ. Giữ một đòn đã thấy ở hang và thêm thay đổi cuối nhịp để người chơi nhận ra hắn đã học từ lần trước.
+
+Tề Mặc — Cổng Huyền Giang. Ông già thấp, tay áo xắn, cán chổi dài và chín chiếc lá. Lưng hơi gập lúc quét, đứng thẳng khi đỡ kiếm. Làm rõ cán chổi dùng như kiếm với chuyển động nhỏ.
+
+Dư Hạnh — Đại điện. Cổ tay phải yếu, hai tay quanh chén trà, áo thư lại, giấy và đồng hồ cát. Tập trung chân dung, ánh mắt và động tác lật từng tờ chứng cứ. Đây là cuộc đối chất.
+
+Mạnh Vô Thanh — Bãi tha ma. Dáng người khâm liệm, áo nhạt, ngón tay kéo chỉ, một bát đậu mẻ. Chuông nhỏ dưới chân người chết giúp nhận ra chỗ cần tránh. Hành động chính là gỡ chỉ và giữ chuông im.
+
+Ôn Sơ Cửu — Bếp Vân Đài. Áo hạt dẻ, tóc gọn, tay áo xắn, hộp thuốc, kiếm gỗ. Thế đánh sạch và chính xác, nhắm chỗ đối phương có thói quen che. Cần hai bộ biểu cảm, một khi chữa người và một khi trêu Minh Thu.
+
+Giang Minh Thu — Gốc lê. Dùng lại áo xám và dáng đứng thẳng. Cảnh Dương chém giàn đèn và bạt để phá bóng liên tục, nên silhouette của Minh Thu cần rõ cả ở nắng lẫn bóng cây. Chuông khảo hạch và bóng cây đổ là đạo cụ chính của trận. Có thể dùng lại tạo hình Hàn Kính Đình trong lần đổi chỗ.
+
+BA ẢNH CONCEPT — BẢN CHỈNH SỬA
+
+concept-boss/son-loc-giu-suoi-v2.png
+concept-boss/thiet-dien-lang-quan-v2.png
+concept-boss/diep-tieu-man-v2.png
+
+Dùng ảnh để duyệt hình dáng, màu chủ đạo, vũ khí và biểu cảm. Các ảnh này là tranh concept có bối cảnh. Để dựng sprite cần thêm góc trước, sau và chéo, cùng bộ khung nghỉ, báo đòn, ra đòn, thu đòn và trúng đòn.
